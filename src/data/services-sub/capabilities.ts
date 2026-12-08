@@ -10,7 +10,7 @@
  *
  * SHAPE
  * -----
- * 与既有 services-sub 数据保持一致（见 smart-factory-inventory-management.ts）：
+ * 与当前 Services 详情页模板保持一致：
  *   slug / path / seo / hero / blocks
  *   hero 只渲染 breadcrumb、eyebrow、heading、lead 四项（ServiceHero.astro），
  *   因此 hero **不挂图片**——避免把参考站的人像照挂到我们自己的页面上。
@@ -23,7 +23,7 @@
  * 也不出现「设计验证 / 实测 / TCO」等踩红线的表述。
  */
 
-import type { SubBlock } from './smart-factory-inventory-management';
+import type { SubBlock } from './types';
 import { CAPABILITY_CONTENT } from './capability-content';
 
 export interface CapabilityBreadcrumb {

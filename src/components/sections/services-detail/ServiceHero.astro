@@ -1,16 +1,18 @@
 ---
 /**
  * ServiceHero — the breadcrumb + eyebrow + h1 + lead block that opens every
- * service sub-page.
+ * current service capability page.
  *
- * MEASURED on the reference (1440×1000, 2026-11-10,
- * /services/benefits/cost-saving-rationalization/):
+ * Geometry baseline (1440×1000):
  *   breadcrumb y=255 16px #666 — 4 levels, the LAST one is the current page
  *   eyebrow     y=313 20px/28 #666
  *   h1          y=353 64px/70.4 #004975
  *   lead        24px/38.4 #333 (2 lines)
  */
-import type { BreadcrumbItem } from '@data/services-detail/benefits-cost-saving-rationalization';
+interface BreadcrumbItem {
+	label: string;
+	href?: string;
+}
 
 interface Props {
 	breadcrumb: BreadcrumbItem[];

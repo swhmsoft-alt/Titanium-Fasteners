@@ -1,19 +1,9 @@
 ---
 /**
- * /services/<family>/<slug>/ — the four CMS-style service sub-pages.
+ * /services/<family>/<slug>/ — the current titanium fastener capability pages.
  *
- * Reference: https://www.bossard.com/global-en/services/...
- *   inventory-management      /smart-factory/inventory-management/
- *   smart-assembly            /smart-factory/smart-assembly/
- *   fastening-composites      /engineering/fastening-composites/
- *   engineering-services      /engineering/engineering-services/
- *
- * MEASURED on the reference (1440×1000, 2026-11-10):
- *   body 7738–9370px, footer 517px, h-overflow 0px
- *   hero  breadcrumb y=255 | eyebrow y=313 20px | h1 y=353 64px/70.4 #004975
- *
- * The page body is a CMS block composition; the block list comes from
- * src/data/services-sub/<slug>.ts and is rendered by ServiceBlocks.astro.
+ * The page body is a block composition supplied by capabilities.ts and rendered
+ * by ServiceBlocks.astro. Only the active capability routes are generated.
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteHeader from '@components/layout/SiteHeader.astro';
@@ -23,45 +13,20 @@ import CookieConsent from '@components/layout/CookieConsent.astro';
 import BackToTop from '@components/layout/BackToTop.astro';
 import ServiceHero from '@components/sections/services-detail/ServiceHero.astro';
 import ServiceBlocks from '@components/sections/services-sub/ServiceBlocks.astro';
-import { PAGE as inventoryManagement } from '@data/services-sub/smart-factory-inventory-management';
-import { PAGE as smartAssembly } from '@data/services-sub/smart-factory-smart-assembly';
-import { PAGE as fasteningComposites } from '@data/services-sub/engineering-fastening-composites';
-import { PAGE as engineeringServices } from '@data/services-sub/engineering-engineering-services';
 import {
 	CAPABILITY_PAGES,
 	type CapabilityPage,
 } from '@data/services-sub/capabilities';
 
-type SubPage = typeof inventoryManagement;
-
 export function getStaticPaths() {
-	return [
-		{
-			params: { family: 'smart-factory', slug: 'inventory-management' },
-			props: { page: inventoryManagement },
-		},
-		{
-			params: { family: 'smart-factory', slug: 'smart-assembly' },
-			props: { page: smartAssembly },
-		},
-		{
-			params: { family: 'engineering', slug: 'fastening-composites' },
-			props: { page: fasteningComposites },
-		},
-		{
-			params: { family: 'engineering', slug: 'engineering-services' },
-			props: { page: engineeringServices },
-		},
-		/* 供给侧三大护城河的 9 个占位页（内容下一轮补齐） */
-		...CAPABILITY_PAGES.map((entry) => ({
-			params: { family: entry.family, slug: entry.slug },
-			props: { page: entry.page },
-		})),
-	];
+	return CAPABILITY_PAGES.map((entry) => ({
+		params: { family: entry.family, slug: entry.slug },
+		props: { page: entry.page },
+	}));
 }
 
 interface Props {
-	page: SubPage | CapabilityPage;
+	page: CapabilityPage;
 }
 
 const { page } = Astro.props as Props;
