@@ -33,38 +33,22 @@ import ContactValueProps from '@components/sections/contact/ContactValueProps.as
 import ContactProcessTimeline from '@components/sections/contact/ContactProcessTimeline.astro';
 import { INQUIRY, SITE } from '@config/site';
 import { CONTACT } from '@data/contact';
+import { ORGANIZATION_ID } from '@data/entity';
 
 const currentPathname = Astro.url.pathname;
 const pageUrl = new URL('/contact/', SITE.url).href;
 
 /**
- * JSON-LD —— 单个 @graph 承载 ContactPage + Organization。
+ * JSON-LD —— 单个 @graph 承载 ContactPage。
  *
- * 用 @graph 而不是顶层数组：BaseLayout 把 jsonLd 整个 JSON.stringify 成**一个**
- * <script>，顶层数组虽然也能被 Google 解析，但 @graph 是官方推荐写法，
- * 且节点之间可以用 @id 互相引用（ContactPage.mainEntity → Organization）。
+ * Organization 节点**不再在这里重复定义** —— 全站唯一的组织实体由
+ * @data/entity.ts 提供，BaseLayout 负责注入（并与本页节点合并进同一个 @graph）。
+ * 本页只用 { '@id': ORGANIZATION_ID } 引用它。
  */
-const orgId = `${SITE.url}/#organization`;
+const orgId = ORGANIZATION_ID;
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@graph': [
-		{
-			'@type': 'Organization',
-			'@id': orgId,
-			name: SITE.name,
-			legalName: SITE.legalName,
-			url: SITE.url,
-			email: INQUIRY.fallbackEmail,
-			description:
-				'Manufacturer of titanium fasteners — bolts, screws, studs, nuts and washers to DIN and ISO, M1.6–M36, with EN 10204 3.1 material certification.',
-			contactPoint: {
-				'@type': 'ContactPoint',
-				contactType: 'sales',
-				email: INQUIRY.fallbackEmail,
-				availableLanguage: ['English'],
-				areaServed: ['Europe', 'North America'],
-			},
-		},
 		{
 			'@type': 'ContactPage',
 			name: CONTACT.seo.title,

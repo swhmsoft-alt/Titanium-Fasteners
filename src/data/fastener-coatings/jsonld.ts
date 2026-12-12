@@ -9,6 +9,7 @@
  */
 import { FINISHES } from './finishes';
 import { FAQ } from './faq';
+import { ORGANIZATION_ID } from '@data/entity';
 
 const CANONICAL_PATH = '/product-solutions/components-specific-solutions/fastener-coatings/';
 
@@ -27,11 +28,7 @@ export function buildCoatingsJsonLd(site: { url: string; name: string; legalName
 				'chemical passivation to ASTM F86 and AMS 2700, anodic oxide to AMS 2488 ' +
 				'Type II and Type III, and vacuum-deposited PVD and DLC coatings.',
 			provider: {
-				'@type': 'Organization',
-				'@id': `${site.url}#organization`,
-				name: site.name,
-				legalName: site.legalName,
-				url: site.url,
+				'@id': ORGANIZATION_ID,
 			},
 			areaServed: 'Worldwide',
 			url: pageUrl,

@@ -48,7 +48,7 @@ export const PRIVACY_POLICY = {
 	seo: {
 		title: 'Privacy Policy',
 		description:
-			'How Boze Metal handles personal data submitted through this website — what the inquiry forms collect, what stays in your browser, and how to reach us.',
+			'How BOZE CNC Ti handles personal data submitted through this website — what the inquiry forms collect, what stays in your browser, and how to reach us.',
 	},
 	hero: {
 		breadcrumb: [
@@ -60,7 +60,7 @@ export const PRIVACY_POLICY = {
 		lead: 'What this website collects, where it goes, and what we do not do with it. Written for buyers and distributors who need to know before they submit an inquiry.',
 	},
 	facts: [
-		{ label: 'Controller', value: 'Boze Metal — Baoji, Shaanxi, P.R. China' },
+		{ label: 'Controller', value: 'Baoji Boze Metal Products Co., Ltd. — Baoji, Shaanxi, P.R. China' },
 		{ label: 'Contact', value: 'info@bozemetal.com' },
 		{ label: 'Site', value: 'fastener.bozemetal.com' },
 		{ label: 'Last updated', value: '26 November 2026' },
@@ -85,7 +85,7 @@ sections: [
 		{
 			heading: 'Who is responsible for your data',
 			paragraphs: [
-				'Boze Metal, located in Baoji, Shaanxi, P.R. China, operates this website and is the controller for the personal data described here. For anything relating to your data, write to info@bozemetal.com and the inquiry is handled by our engineering desk rather than an automated responder.',
+				'Baoji Boze Metal Products Co., Ltd., located in Baoji, Shaanxi, P.R. China, operates this website and is the controller for the personal data described here. For anything relating to your data, write to info@bozemetal.com and the inquiry is handled by our engineering desk rather than an automated responder.',
 			],
 		},
 		{

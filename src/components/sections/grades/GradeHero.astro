@@ -1,4 +1,5 @@
 ---
+import { h1For } from '@data/seo/tdk';
 /**
  * GradeHero — 牌号落地页首屏。
  *
@@ -32,9 +33,7 @@ const { grade, alloy, heading, lead, metrics, primaryCta, secondaryCta, requestT
 		<p class="mb-12 text-p-sm font-medium uppercase tracking-wide text-blue">
 			{grade} · {alloy}
 		</p>
-		<h1 id="grade-h1" class="text-h2 mb-16 max-w-[980px] text-blue-dark3 lg:text-h1">
-			{heading}
-		</h1>
+		<h1 id="grade-h1" class="text-h2 mb-16 max-w-[980px] text-blue-dark3 lg:text-h1">{h1For(Astro.url.pathname, heading)}</h1>
 		<p class="mb-32 max-w-[900px] text-p text-gray lg:mb-40">{lead}</p>
 
 		<ul class="mb-32 grid grid-cols-2 gap-16 border-y border-gray-vlight py-24 lg:mb-40 lg:grid-cols-4 lg:gap-24">

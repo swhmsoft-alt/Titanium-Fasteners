@@ -10,6 +10,8 @@
  */
 import '../styles/global.css';
 import { SITE } from '@config/site';
+import { buildJsonLdGraph } from '@data/entity';
+import { seoFor } from '@data/seo/tdk';
 
 interface Props {
 	title?: string;
@@ -29,9 +31,28 @@ const {
 	jsonLd,
 } = Astro.props;
 
-const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+/**
+ * TDK 覆盖 —— 业务在 new-fasteners-page-meta.csv 里定稿了全站 title / description，
+ * 由 scripts/gen-seo.mjs 生成 src/data/seo/tdk.ts。命中定稿表的页面，
+ * 标题与描述直接采用定稿原文（不再追加站点名）；未命中的页面保留原有拼接口径。
+ */
+const tdk = seoFor(Astro.url.pathname);
+
+const pageTitle = tdk?.title ?? (title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`);
+const metaDescription = tdk?.description ?? description;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).href;
 const ogImageUrl = new URL(ogImage, SITE.url).href;
+
+/**
+ * 全站结构化数据 —— 无论页面是否自带 jsonLd，都至少注入
+ * Organization（唯一）+ WebSite + 集团母体三个节点。
+ *
+ * 页面自带节点会被合并进同一个 @graph：同 @id 的 Organization / WebSite
+ * 由 @data/entity.ts 的规范版本接管身份字段（name / legalName / url /
+ * parentOrganization / sameAs），页面额外的字段（address / contactPoint）保留。
+ * 这样全站只描述**一个**组织实体，而不是每页各写一份互相打架的 Organization。
+ */
+const structuredData = buildJsonLdGraph(jsonLd);
 ---
 
 <!doctype html>
@@ -41,19 +62,19 @@ const ogImageUrl = new URL(ogImage, SITE.url).href;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
 		<title>{pageTitle}</title>
-		<meta name="description" content={description} />
+		<meta name="description" content={metaDescription} />
 		<link rel="canonical" href={canonical} />
 
 		<!-- Open Graph / Twitter -->
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={SITE.name} />
 		<meta property="og:title" content={pageTitle} />
-		<meta property="og:description" content={description} />
+		<meta property="og:description" content={metaDescription} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={ogImageUrl} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={pageTitle} />
-		<meta name="twitter:description" content={description} />
+		<meta name="twitter:description" content={metaDescription} />
 		<meta name="twitter:image" content={ogImageUrl} />
 
 		<!-- Icons / manifest. Favicon = graphite plate (#1E2225) with the white BO monogram. -->
@@ -61,7 +82,7 @@ const ogImageUrl = new URL(ogImage, SITE.url).href;
 		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="theme-color" content={SITE.themeColor} />
 
-		{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 	</head>
 
 	<body class="flex min-h-screen flex-col bg-white text-gray antialiased">

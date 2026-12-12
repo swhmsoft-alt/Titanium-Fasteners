@@ -34,6 +34,7 @@ import MapEmbed from '@components/ui/MapEmbed.astro';
 import {
 	FOOTER_COLUMNS,
 	FOOTER_CONTACT,
+	GROUP_SITES,
 	SITE,
 	SOCIAL_LINKS,
 	COMMUNITY_LABEL,
@@ -142,6 +143,54 @@ const year = new Date().getFullYear();
 					</a>
 				</div>
 			</div>
+		</div>
+
+		<!--
+			集团三站关系块 —— 告诉访客本站与另外两个兄弟站同属 BOZE CNC Ti 集团，
+			三个站各做一条业务线（钛定制件 / 钛加工中心 / 钛紧固件）。
+
+			版式：整行横排在四栏+联系栏之下、社交行之上（**不塞进上方 12 栏栅格**，
+			否则会挤掉联系栏的 4 栏宽度）。本站高亮且不渲染成链接，兄弟站为外链 +
+			新标签页打开。站名与角色说明来自 @config/site 的 GROUP_SITES（与 JSON-LD
+			的 sameAs / parentOrganization 同源，不会出现两处口径打架）。
+		-->
+		<div class="mt-64 border-t border-blue-dark2 pt-32">
+			<div
+				class="flex flex-col gap-8 md:flex-row md:items-baseline md:justify-between"
+			>
+				<h2 class="text-label text-white font-bold">Our sites</h2>
+				<p class="text-label text-blue-light">
+					Part of the BOZE CNC Ti group — one titanium manufacturing group
+				</p>
+			</div>
+
+			<ul class="mt-24 grid gap-16 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					GROUP_SITES.map((site) => (
+						<li class="flex flex-col gap-4">
+							{site.current ? (
+								<>
+									<span class="text-[1rem] text-white font-bold">{site.name}</span>
+									<span class="text-[1rem] text-blue-light">{site.role}</span>
+									<span class="text-label text-blue-light">Current site</span>
+								</>
+							) : (
+								<a
+									href={site.url}
+									target="_blank"
+									rel="noreferrer noopener"
+									class="flex flex-col gap-4"
+								>
+									<span class="text-[1rem] text-white font-bold underline decoration-blue-light transition-colors duration-300 hover:decoration-white">
+										{site.name}
+									</span>
+									<span class="text-[1rem] text-blue-light">{site.role}</span>
+								</a>
+							)}
+						</li>
+					))
+				}
+			</ul>
 		</div>
 
 		<!-- Social + copyright —— 合并为一行，减少页脚纵向堆积 -->

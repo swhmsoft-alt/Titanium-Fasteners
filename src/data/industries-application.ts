@@ -19,6 +19,7 @@
  */
 import { ALL_PRODUCTS, FAMILIES, MATERIALS } from '@data/products';
 import type { ProductCardView } from '@data/products';
+import { ORGANIZATION_ID } from '@data/entity';
 
 /** A content image with intrinsic dimensions (used for aspect-ratio hints). */
 export interface AppImage {
@@ -250,28 +251,12 @@ export interface AppPageData {
 export function buildAppJsonLd(page: AppPageData, site: { url: string; name: string; legalName: string }) {
 	const canonicalPath = `/industries/${page.slug}/`;
 	const pageUrl = new URL(canonicalPath, site.url).href;
-	const orgId = `${site.url}/#organization`;
+	const orgId = ORGANIZATION_ID;
 	const products = pageProducts(page);
 
 	return {
 		'@context': 'https://schema.org',
 		'@graph': [
-			{
-				'@type': 'Organization',
-				'@id': orgId,
-				name: site.name,
-				legalName: site.legalName,
-				url: site.url,
-				email: 'info@bozemetal.com',
-				description:
-					'Titanium fastener manufacturer producing standard and custom titanium bolts, screws, studs, nuts and washers to DIN and ISO, M1.6-M36, with EN 10204 3.1 material certification.',
-				address: {
-					'@type': 'PostalAddress',
-					addressLocality: 'Baoji',
-					addressRegion: 'Shaanxi',
-					addressCountry: 'CN',
-				},
-			},
 			{
 				'@type': 'Service',
 				name: `${page.industry} titanium fastening supply`,

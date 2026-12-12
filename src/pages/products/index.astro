@@ -5,6 +5,7 @@
  * 版式复用已验收的品类页模板：分类横滑轨 + 左侧筛选栏 + 右侧族卡网格。
  * 数据来自 data/products/*.csv（生成产物），不照抄参考站文案。
  */
+import { h1For } from '@data/seo/tdk';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteHeader from '@components/layout/SiteHeader.astro';
 import MegaMenu from '@components/layout/MegaMenu.astro';
@@ -84,7 +85,7 @@ const jsonLd = [
 				</ol>
 			</nav>
 
-			<h1 class="text-h4 mb-12 text-blue-dark3 md:mb-16">Titanium Fasteners</h1>
+			<h1 class="text-h4 mb-12 text-blue-dark3 md:mb-16">{h1For(Astro.url.pathname, 'Titanium Fasteners')}</h1>
 			<p class="mb-24 max-w-[760px] text-p text-gray">{description}</p>
 
 			<section class="pb-48 lg:pb-56">

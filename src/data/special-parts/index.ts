@@ -36,7 +36,7 @@ export const SPECIAL_PARTS = {
 		heading: 'Custom Titanium Parts and Fasteners, Made to Your Drawing',
 		/** 主描述 —— 严格控制在 40 词以内，避免首屏文字列被拉高。 */
 		lead:
-			'Boze Metal machines and forms titanium parts to your drawing in our own ' +
+			'BOZE CNC Ti machines and forms titanium parts to your drawing in our own ' +
 			'workshop — released with the same lot traceability, finish control and ' +
 			'certification as our catalogue fasteners.',
 		/** 3 枚紧凑厂方资质标签 —— 替代原先冗长的第二段文字。 */

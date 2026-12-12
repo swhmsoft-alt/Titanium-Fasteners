@@ -15,6 +15,7 @@
     "preflight": "node scripts/preflight.mjs",
     "budget": "node scripts/lib/session-budget.mjs status",
     "gen:products": "node scripts/gen-products.mjs",
+    "gen:seo": "node scripts/gen-seo.mjs",
     "products": "node scripts/products.mjs",
     "tokens:verify": "node scripts/color-tokens.mjs verify",
     "tokens:restore": "node scripts/color-tokens.mjs restore",

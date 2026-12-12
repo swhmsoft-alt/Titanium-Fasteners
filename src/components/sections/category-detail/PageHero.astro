@@ -11,6 +11,7 @@
  *
  * 12 个品类子页共用本组件，只有 data 不同。
  */
+import { h1For } from '@data/seo/tdk';
 import type { Crumb, HeroButton } from '@data/category-detail/types';
 
 interface Props {
@@ -80,7 +81,7 @@ const BTN_SECONDARY =
 		</nav>
 
 		<p class="text-label mb-8 text-gray-medium lg:mb-12">{eyebrow}</p>
-		<h1 class="text-h1 mb-24 hyphens-auto text-blue-dark3 lg:mb-32">{heading}</h1>
+		<h1 class="text-h1 mb-24 hyphens-auto text-blue-dark3 lg:mb-32">{h1For(Astro.url.pathname, heading)}</h1>
 		<p class="text-lead mb-24 text-gray sm:mb-0">{lead}</p>
 
 		<section class="container-fluid ps-0 md:pt-32">

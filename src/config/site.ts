@@ -64,10 +64,11 @@ export const SITE = {
 	/** Client-confirmed brand name. Used in the header, footer, page titles and JSON-LD. */
 	name: 'Titanium Fasteners',
 	/**
-	 * Legal/operator name. PLACEHOLDER — 待客户提供注册主体全称后替换；
-	 * Phase A 复制期沿用了参考站的公司名，此处已改回自有品牌。
+	 * Legal/operator name —— 企业实体全称（运营/签约主体）。
+	 * 线上核实：集团三站同属 Baoji Boze Metal Products Co., Ltd.；
+	 * Phase A 复制期沿用的参考站公司名（Boze Metal 占位）已全部退出前台。
 	 */
-	legalName: 'Boze Metal',
+	legalName: 'Baoji Boze Metal Products Co., Ltd.',
 	/** Deployment target — SEO and canonical URLs only, not a design signal. */
 	url: 'https://fastener.bozemetal.com',
 	/** Short descriptor used in meta descriptions and the footer strapline. */
@@ -718,8 +719,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
  * 电话行未提供（号码为 WhatsApp），因此只渲染 WhatsApp，不臆造座机号。
  */
 export const FOOTER_CONTACT = {
-	/** 公司主体名（与 SITE.legalName 同源）。 */
-	company: 'Boze Metal',
+	/** 公司主体名（与 SITE.legalName 同源 —— 企业实体全称）。 */
+	company: 'Baoji Boze Metal Products Co., Ltd.',
 	/**
 	 * 极简地址行（页脚唯一可见的地址文案）—— 只到城市/省份一级。
 	 * 极简风格：完整街道地址不占版面，改由「Get Directions」在地图中呈现。
@@ -766,6 +767,56 @@ export const FOOTER_CONTACT = {
 	/** 次级入口 —— 直接打开邮件客户端。 */
 	mailCta: { name: 'Email our engineering desk', href: 'mailto:info@bozemetal.com' },
 } as const;
+
+/**
+ * 集团三站 —— 页脚「集团旗下站点」块与全站 JSON-LD 实体关系（parentOrganization / sameAs）
+ * **共用这一份数据**，避免两处各写各的站名导致口径打架。
+ *
+ * 三站同属一个钛加工制造主体（集团品牌 BOZE CNC Ti，运营主体 Baoji Boze Metal Products Co., Ltd.），
+ * 是同一实体的三条业务线，各自独立对外，不互相冒充：
+ *
+ *   · www.bozemetal.com     → 主站 / BOZE CNC Ti（钛定制件制造）
+ *   · cnc.bozemetal.com     → CNC 站 / Boze Titanium Manufacturing Center（钛加工中心）
+ *   · fastener.bozemetal.com→ 本站（钛紧固件）
+ *
+ * 兄弟站一律外链 + 新标签页打开（`external: true`），本站不渲染为链接。
+ */
+export interface GroupSite {
+	/** 对外显示的站名（与该站线上 <title> / 页脚署名一致）。 */
+	name: string;
+	/** 一行角色说明：这条业务线做什么。 */
+	role: string;
+	/** 站点绝对 URL（JSON-LD sameAs / 父站关系用）。 */
+	url: string;
+	/** 是否为本站。 */
+	current: boolean;
+	/** 外链在新标签页打开（兄弟站为 true，本站为 false）。 */
+	external: boolean;
+}
+
+export const GROUP_SITES: GroupSite[] = [
+	{
+		name: 'BOZE CNC Ti',
+		role: 'Custom titanium parts manufacturing',
+		url: 'https://www.bozemetal.com/',
+		current: false,
+		external: true,
+	},
+	{
+		name: 'Boze Titanium Manufacturing Center',
+		role: 'Titanium machining and finishing center',
+		url: 'https://cnc.bozemetal.com/',
+		current: false,
+		external: true,
+	},
+	{
+		name: SITE.name,
+		role: 'Titanium fastener manufacturing',
+		url: `${SITE.url}/`,
+		current: true,
+		external: false,
+	},
+];
 
 /** Label shown left of the social icons. */
 export const COMMUNITY_LABEL = 'Join our Community';

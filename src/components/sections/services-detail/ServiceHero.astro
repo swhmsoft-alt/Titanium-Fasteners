@@ -1,4 +1,5 @@
 ---
+import { h1For } from '@data/seo/tdk';
 /**
  * ServiceHero — the breadcrumb + eyebrow + h1 + lead block that opens every
  * current service capability page.
@@ -70,7 +71,7 @@ const { breadcrumb, eyebrow, heading, lead } = Astro.props;
 		</nav>
 
 		<p class="text-label mb-8 text-gray-medium lg:mb-12">{eyebrow}</p>
-		<h1 class="text-h1 mb-24 hyphens-auto text-blue-dark3 lg:mb-32">{heading}</h1>
+		<h1 class="text-h1 mb-24 hyphens-auto text-blue-dark3 lg:mb-32">{h1For(Astro.url.pathname, heading)}</h1>
 		<p class="text-lead mb-24 text-gray sm:mb-0">{lead}</p>
 	</div>
 </header>

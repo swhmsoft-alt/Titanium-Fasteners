@@ -1,6 +1,6 @@
 # Mutual Non-Disclosure Agreement — Template
 
-> **Purpose.** 首发询盘邮件的附件。执行顺序：Boze Metal 先签章发出 → 客户回签 →
+> **Purpose.** 首发询盘邮件的附件。执行顺序：Baoji Boze Metal Products Co., Ltd. 先签章发出 → 客户回签 →
 > 双方各持一份 → 客户才发送图纸 / BOM。
 >
 > **Status.** English working template, drafted for the mechanical-manufacturing trade
@@ -14,7 +14,7 @@
 **This Mutual Non-Disclosure Agreement (the "Agreement")** is entered into as of
 `[DD / MONTH / YYYY]` (the "Effective Date") by and between:
 
-**Party A — Disclosing Party:** `Boze Metal`, `[Registered address]` ("Boze Metal"), and
+**Party A — Disclosing Party:** `Baoji Boze Metal Products Co., Ltd.`, `[Registered address]` ("BOZE CNC Ti"), and
 
 **Party B — Receiving Party:** `[Customer legal entity name]`, `[Registered address]` ("Customer"),
 
@@ -155,7 +155,7 @@ original and all of which together constitute one agreement.
 
 **IN WITNESS WHEREOF** the Parties have executed this Agreement as of the Effective Date.
 
-| | Boze Metal | `[Customer legal entity name]` |
+| | Baoji Boze Metal Products Co., Ltd. | `[Customer legal entity name]` |
 | --- | --- | --- |
 | **Name** | `[ ]` | `[ ]` |
 | **Title** | `[ ]` | `[ ]` |
@@ -168,7 +168,7 @@ original and all of which together constitute one agreement.
 ## Sending notes (internal)
 
 1. Export to PDF with the signature block on the final page; keep the footer wording
-   ("Confidential — Boze Metal") on every page.
+   ("Confidential — Baoji Boze Metal Products Co., Ltd.") on every page.
 2. Send as a PDF attachment (not a link) with the mail subject
    `NDA & RFQ Inquiry - Titanium Fasteners`, and reference the customer's enquiry
    address in the body.

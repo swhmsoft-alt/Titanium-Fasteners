@@ -35,7 +35,7 @@ eyebrow: 'Titanium Fastener Supply Solutions',
 heading: 'Titanium Fastener Supply Solutions for Distributors and OEM Buyers',
 /** 主描述 —— 严格控制在 40 词以内，避免首屏文字列被拉高。 */
 lead:
-'Boze Metal is a source titanium fastener factory serving distributors and OEM engineering teams. We supply DIN, ISO, and ASTM standard parts from stock and machine print-to-part components under NDA—backed by anti-galling finishes and full lot traceability.',
+'BOZE CNC Ti is a source titanium fastener factory serving distributors and OEM engineering teams. We supply DIN, ISO, and ASTM standard parts from stock and machine print-to-part components under NDA—backed by anti-galling finishes and full lot traceability.',
 /** 3 枚紧凑厂方资质标签 —— 替代原先冗长的第二段文字。 */
 credentials: [
 'DIN / ISO / ASTM · M1.6–M36',
@@ -50,7 +50,7 @@ statement: undefined,
 /** 一行极简厂方声明 — E-E-A-T 实体信任，不占片面。 */
 factoryNote:
 'Every process, tolerance and compliance parameter on this page is ' +
-'approved directly by the Boze Metal workshop production and quality team.',
+'approved directly by the BOZE CNC Ti workshop production and quality team.',
 facts: [
 { label: 'Thread range', value: 'M1.6–M36, M1–M1.5 made to order' },
 { label: 'Grades', value: 'Grade 2, Grade 5, Grade 23 (ELI)' },

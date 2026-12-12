@@ -176,7 +176,7 @@ export const SERVICES = {
 	},
 	/** Hero 之后的一段定位声明。 */
 	intro:
-		'Boze Metal supplies titanium fasteners to buyers who specify the grade, the certificate and the delivery date. The four sections below are organised the way those decisions are made: what we can make, how it is made, how it is delivered, and how each batch is checked before it is packed.',
+		'BOZE CNC Ti supplies titanium fasteners to buyers who specify the grade, the certificate and the delivery date. The four sections below are organised the way those decisions are made: what we can make, how it is made, how it is delivered, and how each batch is checked before it is packed.',
 	themes: [
 		{
 			id: 'capabilities',
@@ -414,7 +414,7 @@ export const SERVICES = {
 				label: 'Who',
 				heading: 'Who produces and reviews this page',
 				body:
-					'This page is written and reviewed by the Boze Metal production and quality team: process and material statements by the engineering and production leads, certificate and inspection statements by the quality lead. It describes our own workshops and the documents we issue — no third-party material is quoted.',
+					'This page is written and reviewed by the BOZE CNC Ti production and quality team: process and material statements by the engineering and production leads, certificate and inspection statements by the quality lead. It describes our own workshops and the documents we issue — no third-party material is quoted.',
 			},
 			{
 				label: 'How',

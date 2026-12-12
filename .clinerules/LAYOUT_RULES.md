@@ -1,6 +1,6 @@
 # BOZE TITANIUM FASTENER — CLINE & LLM STRICT EXECUTION RULES
 
-You are working on the official B2B website for **Boze Metal (BOZE Titanium Fastener)**, built with **Astro**. You MUST strictly obey all rules below in every task. Violating any rule is considered a critical failure.
+You are working on the official B2B website for **BOZE CNC Ti (BOZE Titanium Fastener)**, built with **Astro**. You MUST strictly obey all rules below in every task. Violating any rule is considered a critical failure.
 
 ---
 

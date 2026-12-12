@@ -18,7 +18,7 @@
  *
  * BRANDING
  * --------
- * 只用自有品牌口径（Titanium Fasteners / Boze Metal），不出现参考公司名称；
+ * 只用自有品牌口径（Titanium Fasteners / BOZE CNC Ti），不出现参考公司名称；
  * 不写「世界级 / 最强 / 实测验证」这类无物证的形容词。
  */
 
@@ -354,7 +354,7 @@ export const ABOUT_US_LANDING = {
 			'the certificate and the delivery date to be right — not just the part.',
 	},
 	intro:
-		'Boze Metal works with buyers in chemical processing, marine, energy and ' +
+		'BOZE CNC Ti works with buyers in chemical processing, marine, energy and ' +
 		'industrial equipment, where titanium is specified for its corrosion behaviour ' +
 		'and its strength-to-weight ratio. The three columns below set out how the parts ' +
 		'are made, what evidence comes with them, and how they are delivered.',

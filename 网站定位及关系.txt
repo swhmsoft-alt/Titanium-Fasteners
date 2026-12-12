@@ -1,0 +1,13 @@
+# 三站点命名与定位对照
+
+| 层级 / 站点 | 域名 | 建议网站名称 | 角色定位 |
+| :--- | :--- | :--- | :--- |
+| **主站** | [https://www.bozemetal.com/](https://www.bozemetal.com/) | **BZOE CNC Ti** | 企业品牌总入口、综合钛材与加工概览 |
+| **CNC 子站** | [https://cnc.bozemetal.com/](https://cnc.bozemetal.com/) | **BZOE Titanium Manufacturing Center** | 精密 CNC 机加工能力与定制制造展示 |
+| **紧固件子站** | [https://fastener.bozemetal.com/](https://fastener.bozemetal.com/) | **BZOE Titanium Fasteners** | 钛螺栓、螺母、螺柱等紧固件产品与询盘 |
+
+## 企业实体：Baoji Boze Metal Products Co., Ltd.
+## 企业品牌：BZOE CNC Ti
+## 主域名：https://www.bozemetal.com/  (BZOE CNC Ti)
+ - 子域名：https://cnc.bozemetal.com/ (BZOE Titanium Manufacturing Center)
+ - 子域名：https://fastener.bozemetal.com/ (BZOE Titanium Fasteners)

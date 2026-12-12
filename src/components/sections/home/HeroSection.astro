@@ -10,6 +10,7 @@
  * Two columns on desktop (text 7 / figures 5), stacked below 1024px.
  * Vertical rhythm: py-24 / lg:py-32 — deliberately tight, no empty strips.
  */
+import { h1For } from '@data/seo/tdk';
 import Button from '@components/ui/Button.astro';
 import { HERO } from '@data/home';
 ---
@@ -19,7 +20,7 @@ import { HERO } from '@data/home';
 		<div class="lg:col-span-7">
 			<p class="mb-16 text-xs tracking-wider text-white/80 sm:text-sm">{HERO.eyebrow}</p>
 			<h1 class="mb-24 text-4xl leading-[1.15] text-white xl:text-5xl">
-				{HERO.heading.map((line) => <span class="block">{line}</span>)}
+				{h1For(Astro.url.pathname, HERO.heading.join(' '))}
 			</h1>
 			<p class="text-p max-w-2xl leading-relaxed text-blue-50/90">{HERO.lead}</p>
 

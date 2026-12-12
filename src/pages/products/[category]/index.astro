@@ -9,6 +9,7 @@
  * 分类维度只有两层（category → family），所以「横滑轨」放的是**全部分类**（导航），
  * 右侧网格放的是**本分类下的族**。
  */
+import { h1For } from '@data/seo/tdk';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteHeader from '@components/layout/SiteHeader.astro';
 import MegaMenu from '@components/layout/MegaMenu.astro';
@@ -123,7 +124,7 @@ const jsonLd = [
 				</ol>
 			</nav>
 
-			<h1 class="text-h4 mb-12 text-blue-dark3 md:mb-16">{view.heading}</h1>
+			<h1 class="text-h4 mb-12 text-blue-dark3 md:mb-16">{h1For(Astro.url.pathname, view.heading)}</h1>
 			<p class="mb-24 max-w-[760px] text-p text-gray">{view.description}</p>
 
 			<section class="pb-48 lg:pb-56">

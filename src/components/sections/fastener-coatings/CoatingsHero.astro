@@ -9,6 +9,7 @@
  * · The figure is locked to a 16:10 landscape ratio so it can never stretch
  *   against the text column.
  */
+import { h1For } from '@data/seo/tdk';
 import type { BreadcrumbItem } from '@data/fastener-coatings';
 
 interface Props {
@@ -65,7 +66,7 @@ const { breadcrumb, eyebrow, heading, lead, primaryCta, secondaryCta, trust, ima
 		</nav>
 
 		<p class="text-label mb-8 text-gray-medium lg:mb-12">{eyebrow}</p>
-		<h1 class="text-h1 mb-24 hyphens-auto text-blue-dark3 lg:mb-32">{heading}</h1>
+		<h1 class="text-h1 mb-24 hyphens-auto text-blue-dark3 lg:mb-32">{h1For(Astro.url.pathname, heading)}</h1>
 		<p class="text-lead mb-24 max-w-rich-text text-gray sm:mb-0">{lead}</p>
 
 		<div class="mt-24 flex flex-wrap gap-12 lg:mt-32">

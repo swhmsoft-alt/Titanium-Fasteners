@@ -19,7 +19,7 @@
  *
  * BRANDING
  * --------
- * 面包屑与文案使用自有品牌（Titanium Fasteners / Boze Metal），不出现参考公司名称，
+ * 面包屑与文案使用自有品牌（Titanium Fasteners / BOZE CNC Ti），不出现参考公司名称，
  * 也不出现「设计验证 / 实测 / TCO」等踩红线的表述。
  */
 

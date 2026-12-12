@@ -11,6 +11,7 @@
  *   breadcrumb 16px #666 | eyebrow 20px #666 | h1 64px #004975 | lead 24px #333
  * 徽章是三个并排的小规格块，CTA 是一主一次两个按钮。
  */
+import { h1For } from '@data/seo/tdk';
 import Button from '@components/ui/Button.astro';
 import type { HubBadge, HubBreadcrumb } from '@data/industries';
 
@@ -67,7 +68,7 @@ const { breadcrumb, eyebrow, heading, lead, badges, cta, secondaryCta } = Astro.
 	</nav>
 
 	<p class="text-label mb-8 text-gray-medium lg:mb-12">{eyebrow}</p>
-	<h1 class="text-h1 mb-16 hyphens-auto text-blue-dark3 lg:mb-24">{heading}</h1>
+	<h1 class="text-h1 mb-16 hyphens-auto text-blue-dark3 lg:mb-24">{h1For(Astro.url.pathname, heading)}</h1>
 	<p class="text-lead mb-24 max-w-[920px] text-gray lg:mb-32">{lead}</p>
 
 	<ul class="mb-24 grid grid-cols-1 gap-12 sm:grid-cols-3 lg:mb-32 lg:gap-16">

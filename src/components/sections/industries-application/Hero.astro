@@ -9,6 +9,7 @@
  *   · 图框锁死 aspect-4/3 + object-cover → 永不拉伸、永不随文字变高；
  *   · 分栏里**只放这一张图**，绝不为了"填满高度"再叠第二张。
  */
+import { h1For } from '@data/seo/tdk';
 import Button from '@components/ui/Button.astro';
 
 interface Crumb {
@@ -72,7 +73,7 @@ const { breadcrumb, eyebrow, heading, lead, badges, cta, secondaryCta, image } =
 	<div class="grid grid-cols-1 items-center gap-32 lg:grid-cols-2 lg:gap-48">
 		<div class="min-w-0">
 			<p class="text-label mb-8 text-gray-medium lg:mb-12">{eyebrow}</p>
-			<h1 class="text-h1 mb-16 hyphens-auto text-blue-dark3 lg:mb-24">{heading}</h1>
+			<h1 class="text-h1 mb-16 hyphens-auto text-blue-dark3 lg:mb-24">{h1For(Astro.url.pathname, heading)}</h1>
 			<p class="text-lead mb-24 max-w-[720px] text-gray lg:mb-32">{lead}</p>
 
 			<ul class="mb-24 grid grid-cols-1 gap-12 sm:grid-cols-3 lg:mb-32 lg:gap-16">

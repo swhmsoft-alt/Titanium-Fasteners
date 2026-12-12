@@ -14,6 +14,7 @@
  * column (`wd:flex-row wd:gap-32`, `wd:w-1/2`), with the image FIRST in
  * the DOM (`order-1`) and the text second (`order-2`).
  */
+import { h1For } from '@data/seo/tdk';
 import type { BreadcrumbItem } from '@data/product-categories-and-brands';
 
 interface Props {
@@ -75,7 +76,7 @@ const { breadcrumb, eyebrow, heading, lead, image, imageAlt, imageWidth, imageHe
 		</nav>
 
 		<p class="text-label mb-8 text-gray-medium lg:mb-12">{eyebrow}</p>
-		<h1 class="text-h1 mb-24 hyphens-auto text-blue-dark3 lg:mb-32">{heading}</h1>
+		<h1 class="text-h1 mb-24 hyphens-auto text-blue-dark3 lg:mb-32">{h1For(Astro.url.pathname, heading)}</h1>
 		<p class="text-lead mb-24 text-gray sm:mb-0">{lead}</p>
 	</div>
 

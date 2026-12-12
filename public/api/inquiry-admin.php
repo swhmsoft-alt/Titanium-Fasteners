@@ -632,7 +632,7 @@ $loginError = $loginError ?? null;
 						<input type="hidden" name="done" value="<?= $isDone ? '0' : '1' ?>" />
 						<button type="submit"><?= $isDone ? '标为未处理' : '标记已处理' ?></button>
 					</form>
-					<?php $replySubject = 'Re: Your inquiry ' . substr($id, 0, 8); $replyBody = "Inquiry reference: " . $id . "\n\nRequirement:\n" . (string) ($r['requirement'] ?? '') . "\n\nBest regards,\nBoze Metal"; ?>
+					<?php $replySubject = 'Re: Your inquiry ' . substr($id, 0, 8); $replyBody = "Inquiry reference: " . $id . "\n\nRequirement:\n" . (string) ($r['requirement'] ?? '') . "\n\nBest regards,\nBaoji Boze Metal Products Co., Ltd."; ?>
 					<a class="dl gray" href="mailto:<?= h((string) ($r['email'] ?? '')) ?>?subject=<?= rawurlencode($replySubject) ?>&body=<?= rawurlencode($replyBody) ?>">回邮客户</a>
 				</td>
 				<td class="nw"><?= h((string) ($r['source'] ?? '')) ?><?= !empty($r['intent']) ? ' / ' . h((string) $r['intent']) : '' ?></td>
