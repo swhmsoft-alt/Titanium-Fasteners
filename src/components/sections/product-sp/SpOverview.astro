@@ -1,0 +1,39 @@
+---
+/**
+ * SpOverview — 产品概述事实卡（客户呈现）。
+ * 只呈现可核验的产品身份字段：标准号/版本、英文名、中文名、类别、族、尺寸范围、列出尺寸数。
+ * 不写用途性描述，不显示内部来源/证据/核验字样。
+ */
+interface Props {
+	standardBig: string;
+	nameEn: string;
+	nameZh: string;
+	category: string;
+	family: string;
+	sizeRange: string;
+	sizesListed: number;
+}
+const { standardBig, nameEn, nameZh, category, family, sizeRange, sizesListed } = Astro.props;
+const facts = [
+	{ label: 'Standard', value: standardBig },
+	{ label: 'Name', value: nameZh ? `${nameEn} · ${nameZh}` : nameEn },
+	{ label: 'Category', value: category },
+	{ label: 'Product family', value: family },
+	...(sizeRange ? [{ label: 'Size range', value: sizeRange }] : []),
+	...(sizesListed ? [{ label: 'Sizes listed', value: String(sizesListed) }] : []),
+];
+---
+
+<section class="container-fluid mb-32 lg:mb-40" aria-label="Product overview">
+	<h2 class="mb-16 text-lead text-blue-dark2">Product Overview</h2>
+	<dl class="grid gap-x-24 gap-y-12 rounded-lg border border-blue-light p-16 sm:grid-cols-2 lg:grid-cols-3 lg:p-24">
+		{
+			facts.map((f) => (
+				<div class="flex flex-col">
+					<dt class="text-p-s text-gray-medium">{f.label}</dt>
+					<dd class="m-0 text-p text-gray">{f.value}</dd>
+				</div>
+			))
+		}
+	</dl>
+</section>

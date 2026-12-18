@@ -1,0 +1,217 @@
+---
+/**
+ * /products/<category>/<family>/<sp_id>/ — Standard Product 详情页（P3-D）。
+ * 数据源：data/products/standard-products.csv（生成的 standard-products.ts，P2-FREEZE-1）。
+ * 铁律：未核验型号/规格不渲染为正式参数（verified=0）；不写 Offer / 价格 / 库存 / 供货声明。
+ * 询盘复用 FamilyInquiry + InquiryForm（client:load），不改 PHP 后端与提交机制。
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SiteHeader from '@components/layout/SiteHeader.astro';
+import MegaMenu from '@components/layout/MegaMenu.astro';
+import SiteFooter from '@components/layout/SiteFooter.astro';
+import CookieConsent from '@components/layout/CookieConsent.astro';
+import BackToTop from '@components/layout/BackToTop.astro';
+import FamilyInquiry from '@components/sections/product-family/FamilyInquiry.astro';
+import { SITE } from '@config/site';
+import { CATEGORIES, FAMILIES, categoryPath, familyPath, type Family } from '@data/products';
+import { STANDARD_PRODUCTS, spPath, type StandardProduct } from '@data/products/standard-products';
+import { SP_MODELS_BY_SP } from '@data/products/sp-models';
+import SpHero from '@components/sections/product-sp/SpHero.astro';
+import SpDesignations from '@components/sections/product-sp/SpDesignations.astro';
+import SpOverview from '@components/sections/product-sp/SpOverview.astro';
+import SpImageGallery from '@components/sections/product-sp/SpImageGallery.astro';
+import { SP_ASSETS_V2_BY_SP } from '@data/products/sp-assets-v2';
+import SpDimensionMatrix from '@components/sections/product-sp/SpDimensionMatrix.astro';
+import { SP_ASSETS_BY_SP } from '@data/products/sp-assets';
+import { SP_SPEC_MATRIX } from '@data/products/sp-spec-matrix';
+
+export function getStaticPaths() {
+	return STANDARD_PRODUCTS.filter((s) => s.page === 'yes').map((s) => ({
+		params: { category: s.category, family: s.family_id, sp: s.sp_id },
+		props: { spId: s.sp_id },
+	}));
+}
+
+const { spId } = Astro.props as { spId: string };
+const sp = STANDARD_PRODUCTS.find((s) => s.sp_id === spId) as StandardProduct;
+const category = CATEGORIES.find((c) => c.id === sp.category);
+const fam = FAMILIES.find((f) => f.family_id === sp.family_id);
+const canonicalPath = spPath(sp.category, sp.family_id, sp.sp_id);
+const currentPathname = Astro.url.pathname;
+const isPublished = sp.publication === 'published';
+const rev = sp.standard_revision ? ` (${sp.standard_revision})` : '';
+const verifiedSpecs = sp.spec_verified;
+const verifiedModels = sp.models_total - sp.models_pending;
+
+const crumbs = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Products', href: '/products/' },
+	...(category ? [{ label: category.name, href: categoryPath(category.id) }] : []),
+	...(fam ? [{ label: fam.name, href: familyPath(fam.category, fam.family_id) }] : []),
+	{ label: sp.standard_number, href: canonicalPath },
+];
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Product',
+		name: sp.name_en,
+		category: 'Fasteners > Titanium Fasteners',
+		brand: { '@type': 'Brand', name: SITE.name },
+		manufacturer: { '@type': 'Organization', name: SITE.name },
+		url: new URL(canonicalPath, SITE.url).href,
+		additionalProperty: [
+			{ '@type': 'PropertyValue', name: 'Standard', value: `${sp.standard_number}${rev}` },
+			...(category ? [{ '@type': 'PropertyValue', name: 'Category', value: category.name }] : []),
+			...(fam ? [{ '@type': 'PropertyValue', name: 'Family', value: fam.name }] : []),
+		],
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: crumbs.map((c, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			name: c.label,
+			item: new URL(c.href, SITE.url).href,
+		})),
+	},
+];
+
+/* ── P3-D2：页面区块数据（镜像旧族页：hero + 型号表 + 目录摘录 + 询盘）── */
+const models = SP_MODELS_BY_SP[sp.sp_id] ?? [];
+const standardBig = `${sp.standard_number}${rev}`;
+const standardLine = fam ? fam.name : sp.name_en;
+const desc = `${sp.name_en} (${sp.standard_number}${rev}) — a titanium fastener to the ${sp.standard_number} standard${category ? `, part of the ${category.name} range` : ''}. Standard sizes are listed below; other sizes and lengths are made on request.`;
+const heroSpecs = [
+	{ label: 'Standard', value: `${sp.standard_number}${rev}` },
+	{ label: 'Category', value: category?.name ?? sp.category },
+	{ label: 'Product family', value: fam?.name ?? sp.family_id },
+	...(fam?.sku ? [{ label: 'Article no.', value: fam.sku }] : []),
+];
+const modelRows = models.map((m) => ({ designation: m.designation_raw }));
+/* ── P3-D3：尺寸矩阵（客户呈现，不带内部来源/核验字样）── */
+const matrix = SP_SPEC_MATRIX[sp.sp_id] ?? null;
+const imageNote = '';
+const matrixThreads = (matrix?.threads ?? []).filter((t) => t !== 'M?');
+const sizeRange =
+	matrixThreads.length > 1
+		? `${matrixThreads[0]} – ${matrixThreads[matrixThreads.length - 1]}`
+		: matrixThreads[0] ?? '';
+
+/* ── SEO：标准号去修订年、产品名分隔符规范化、矩阵尺寸按公称直径排序 ── */
+const seoStandard = sp.standard_number.replace(/\s*\(\d{4}\)\s*$/, '').trim();
+const seoTitleProduct = sp.name_en
+	.replace(/\s*[—–]\s*/g, ' | ')
+	.replace(/\s+-\s+/g, ' | ')
+	.replace(/\s+/g, ' ')
+	.trim();
+const seoNaturalProduct = sp.name_en
+	.replace(/\s*[—–]\s*/g, ', ')
+	.replace(/\s+-\s+/g, ', ')
+	.replace(/\s*,\s*/g, ', ')
+	.replace(/\s+/g, ' ')
+	.replace(/,\s*$/, '')
+	.trim();
+const seoSortedThreads = [
+	...new Set(
+		matrixThreads
+			.map((t) => t.replace(/[()]/g, '').trim())
+			.filter((t) => /^M\d+(?:\.\d+)?$/.test(t)),
+	),
+].sort((a, b) => Number.parseFloat(a.slice(1)) - Number.parseFloat(b.slice(1)));
+const seoSizeRange =
+	seoSortedThreads.length > 1
+		? `${seoSortedThreads[0]}–${seoSortedThreads[seoSortedThreads.length - 1]}`
+		: seoSortedThreads[0] ?? 'M1–M36';
+
+const title = `${seoStandard} Titanium ${seoTitleProduct}`;
+const seoDescription = (() => {
+	const prefix = `Source factory for ${seoStandard} Titanium `;
+	const middle = `. Available in Grade 2 & Grade 5 (Ti-6Al-4V), sizes ${seoSizeRange}, with EN 10204 3.1 MTC. `;
+	const build = (name: string, tail: string) => `${prefix}${name}${middle}${tail}`;
+	const full = build(seoNaturalProduct, 'Bulk supply & custom RFQ.');
+	if (full.length <= 160) return full;
+
+	const compactTail = 'Bulk & custom RFQ.';
+	const leadName = seoNaturalProduct.split(',')[0].trim() || seoNaturalProduct;
+	const primary = build(leadName, compactTail);
+	if (primary.length <= 160) return primary;
+
+	const suffix = `${middle}${compactTail}`;
+	const maxNameLength = Math.max(0, 160 - prefix.length - suffix.length);
+	const fittedName = leadName
+		.slice(0, maxNameLength)
+		.replace(/\s+\S*$/, '')
+		.replace(/[\s,;|-]+$/, '');
+	return build(fittedName || leadName, compactTail);
+})();
+const description = seoDescription;
+const symbols = [...new Set((matrix?.rows ?? []).map((r) => r.symbol).filter(Boolean))];
+/* P3-D4-B：面板重裁的 v2 资产（仅已验收的 SP 有记录） */
+const v2Assets = SP_ASSETS_V2_BY_SP[sp.sp_id] ?? [];
+const useV2 = v2Assets.length > 0;
+const v2Photo = v2Assets.find((a) => a.asset_type === 'product_photo')?.image_path ?? null;
+const v2Drawing = v2Assets.find((a) => a.asset_type === 'main_drawing')?.image_path ?? null;
+/* 尺寸列表：优先型号记录；无型号记录的 SP（如垫圈）退回矩阵列头，保证有尺寸与询价入口。 */
+const sizeRows = modelRows.length ? modelRows : matrixThreads.map((t) => ({ designation: t }));
+
+/* 复用 FamilyInquiry：传具体产品身份（名称/标准/族），不改动岛与后端。 */
+const inquiryFamily = {
+	...(fam ?? {
+		family_id: sp.family_id,
+		sku: `TI-${sp.family_id.toUpperCase()}`,
+		materials: '',
+		finishes: '',
+	}),
+	family_id: sp.family_id,
+	name: `${sp.name_en} — ${sp.standard_number}${rev}`,
+	standards: `${sp.standard_number}${rev}`,
+} as unknown as Family;
+---
+
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} jsonLd={jsonLd}>
+	{!isPublished && <meta name="robots" content="noindex, nofollow" />}
+
+	<SiteHeader currentPathname={currentPathname} />
+	<MegaMenu />
+
+	<main id="main">
+		<SpHero
+			title={sp.name_en}
+			standardLine={standardLine}
+			standardBig={standardBig}
+			nameZh={sp.name_zh}
+			description={desc}
+			image={sp.image}
+			imageAlt={`${sp.name_en} ${sp.standard_number}`}
+			imageNote={imageNote}
+			specs={heroSpecs}
+			trail={crumbs}
+		>
+			<SpImageGallery spName={sp.name_en} spId={sp.sp_id} photo={v2Photo} drawing={v2Drawing} symbols={symbols} />
+		</SpHero>
+
+		<SpOverview
+			standardBig={standardBig}
+			nameEn={sp.name_en}
+			nameZh={sp.name_zh}
+			category={category?.name ?? sp.category}
+			family={fam?.name ?? sp.family_id}
+			sizeRange={sizeRange}
+			sizesListed={sizeRows.length}
+		/>
+
+		{!matrix && (
+			<SpDesignations spName={sp.name_en} spId={sp.sp_id} standard={standardBig} rows={sizeRows} />
+		)}
+
+		{matrix && <SpDimensionMatrix spName={sp.name_en} standard={standardBig} threads={matrix.threads} rows={matrix.rows} />}
+
+		<FamilyInquiry family={inquiryFamily} canonicalPath={canonicalPath} />
+	</main>
+
+	<SiteFooter />
+	<CookieConsent />
+	<BackToTop />
+</BaseLayout>

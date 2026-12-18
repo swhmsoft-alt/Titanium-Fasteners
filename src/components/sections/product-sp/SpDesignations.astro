@@ -1,0 +1,77 @@
+---
+/**
+ * SpDesignations — Standard Product 的尺寸型号表（客户呈现）。
+ * 纪律：只呈现 BOZE 目录尺寸与询价入口；来源/核验状态不入页面（内部数据）。
+ */
+interface Props {
+	spName: string;
+	spId: string;
+	standard: string;
+	rows: { designation: string }[];
+}
+
+const { spName, spId, standard, rows } = Astro.props;
+
+/* 与 InquiryForm.readSpec 的键名对齐（standard / thread / length），否则型号不会进询盘 payload。 */
+const inquiryHref = (designation: string) => {
+	const q = new URLSearchParams();
+	q.set('standard', standard);
+	q.set('thread', designation);
+	return `#inquiry?${q.toString()}`;
+};
+---
+
+{
+	rows.length > 0 && (
+		<section class="container-fluid mb-48 mt-32 lg:mb-56 lg:mt-40">
+			<details class="rounded-lg border border-blue-light p-16 lg:p-24 [&::-webkit-details-marker]:hidden" open>
+				<summary class="relative flex w-full cursor-pointer items-center list-none">
+					<h2 class="text-lead mr-16 pr-16 text-blue-dark2 lg:mr-24 lg:pr-24">Available Sizes</h2>
+					<span class="text-p-s text-gray-medium">request a quote per size</span>
+					<svg class="absolute right-0 transition-all duration-300 rotate-0 w-16 h-16 md:w-24 md:h-24" aria-hidden="true">
+						<use href="/images/sprite.svg#minus"></use>
+					</svg>
+					<svg class="absolute right-0 transition-all duration-150 -rotate-90 w-16 h-16 md:w-24 md:h-24" aria-hidden="true">
+						<use href="/images/sprite.svg#minus"></use>
+					</svg>
+				</summary>
+
+				<div class="mt-24 overflow-x-auto">
+					<table class="w-full min-w-[520px] border-collapse text-left">
+						<caption class="sr-only">Sizes of {spName}</caption>
+						<thead>
+							<tr class="border-b border-gray-vlight">
+								<th scope="col" class="py-12 pr-16 text-p-sm font-medium text-gray lg:text-p-s">Thread size</th>
+								<th scope="col" class="py-12 text-p-sm font-medium text-gray lg:text-p-s">
+									<span class="sr-only">Request a quote</span>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							{rows.map((row) => (
+								<tr class="border-b border-gray-vlight">
+									<td class="py-12 pr-16 text-p-sm font-medium text-gray lg:text-p-s">{row.designation}</td>
+									<td class="py-12 text-right">
+										<a
+											href={inquiryHref(row.designation)}
+											class="inline-flex h-42 items-center justify-center rounded-pill bg-blue px-16 text-white"
+											aria-label={`Request a quote for ${spName} ${row.designation}`}
+										>
+											<svg class="h-24 w-24 fill-white" aria-hidden="true">
+												<use href="/images/sprite.svg#mail"></use>
+											</svg>
+										</a>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+
+				<p class="mt-24 text-center text-p text-blue-dark">
+					{rows.length} sizes listed · other sizes and lengths are made on request
+				</p>
+			</details>
+		</section>
+	)
+}

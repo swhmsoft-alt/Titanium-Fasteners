@@ -48,5 +48,16 @@ export const STANDARDS: Standard[] = [
 	{ id: 'astm-f468', label: 'ASTM F468', din: '', iso: '', title: 'Standard specification for steel bolts', type: 'bolt', notes: '', auto: '1' },
 	{ id: 'din-34800', label: 'DIN 34800', din: 'DIN 34800', iso: '', title: '12-point flange bolts', type: 'bolt', notes: '', auto: '1' },
 	{ id: 'iso-7380-2', label: 'ISO 7380-2', din: '', iso: '', title: 'Hexagon socket head bolts with flange', type: 'bolt', notes: '', auto: '1' },
-	{ id: 'custom', label: 'Custom / non-standard', din: '', iso: '', title: 'Made to drawing or customer specification', type: 'bolt', notes: '', auto: '1' }
+	{ id: 'custom', label: 'Custom / non-standard', din: '', iso: '', title: 'Made to drawing or customer specification', type: 'bolt', notes: '', auto: '1' },
+	{ id: 'din-931-1', label: 'DIN 931-1', din: 'DIN 931-1', iso: '', title: 'Hexagon Head Bolts — Strength Shank', type: 'bolt', notes: '', auto: '0' },
+	{ id: 'din-912-tap', label: 'DIN 912 TAP', din: 'DIN 912 TAP', iso: '', title: 'Hexagon Socket Tapered Cap Screws', type: 'screw', notes: '**P2 裁决 Q-A16**：暂独立保留（`din-912-tap`），不与普通 DIN 912 合并，等待产品证据确认；OCR 原文为 `DIN 912 TAP`', auto: '0' },
+	{ id: 'din-84', label: 'DIN 84', din: 'DIN 84', iso: '', title: 'Slotted Head Cap Screws', type: 'screw', notes: '', auto: '0' },
+	{ id: 'din-85', label: 'DIN 85', din: 'DIN 85', iso: '', title: 'Slotted Pan Head Screws', type: 'screw', notes: '', auto: '0' },
+	{ id: 'din-963', label: 'DIN 963', din: 'DIN 963', iso: '', title: 'Slotted Countersunk Head Screws', type: 'screw', notes: '', auto: '0' },
+	{ id: 'din-965', label: 'DIN 965', din: 'DIN 965', iso: '', title: 'Cross Recessed Countersunk Head Screws', type: 'screw', notes: '', auto: '0' },
+	{ id: 'din-439-2', label: 'DIN 439-2', din: 'DIN 439-2', iso: '', title: 'Chamfered Hexagon Thin Nuts', type: 'nut', notes: '', auto: '0' },
+	{ id: 'din-985', label: 'DIN 985', din: 'DIN 985', iso: '', title: 'Prevailing Torque Type Hexagon Thin Nuts', type: 'nut', notes: '', auto: '0' },
+	{ id: 'din-6927', label: 'DIN 6927', din: 'DIN 6927', iso: '', title: 'Prevailing Torque Type Hexagon Flange Nuts', type: 'nut', notes: '', auto: '0' },
+	{ id: 'din-125-1', label: 'DIN 125-1', din: 'DIN 125-1', iso: '', title: 'Plain Washers — Product Grade A', type: 'washer', notes: '', auto: '0' },
+	{ id: 'din-127', label: 'DIN 127', din: 'DIN 127', iso: '', title: 'Spring Lock Washers', type: 'washer', notes: '', auto: '0' }
 ];

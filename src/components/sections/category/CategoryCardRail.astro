@@ -32,12 +32,25 @@ interface Props {
 const { cards = CATEGORY_CARDS } = Astro.props;
 ---
 
-<div
-	class="scrollbar flex snap-x snap-mandatory gap-32 overflow-x-auto pb-16 lg:pb-20"
-	tabindex="0"
-	role="group"
-	aria-label="Sub-categories"
->
+<div class="relative" data-category-rail>
+	<button
+		type="button"
+		class="absolute left-0 top-1/2 z-10 hidden h-40 w-40 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white text-blue-dark3 shadow-md transition hover:border-blue disabled:cursor-not-allowed disabled:opacity-40 md:inline-flex"
+		data-rail-prev
+		aria-label="Scroll categories left"
+	>
+		<svg class="h-20 w-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+			<path d="m15 18-6-6 6-6"></path>
+		</svg>
+	</button>
+
+	<div
+		class="scrollbar flex snap-x snap-mandatory gap-32 overflow-x-auto scroll-smooth pb-16 lg:pb-20"
+		tabindex="0"
+		role="group"
+		aria-label="Categories"
+		data-rail-track
+	>
 	{
 		cards.map((card) => (
 			<article class="w-[167px] h-full shrink-0 cursor-pointer sm:w-[162px] md:w-[237px] lg:w-[160px] wd:w-[208px] ul:w-[240px]">
@@ -55,10 +68,48 @@ const { cards = CATEGORY_CARDS } = Astro.props;
 						<h2 class="text-p-sm min-h-[3.75em] font-bold leading-tight text-blue-dark3 line-clamp-3 transition-colors group-hover:text-blue lg:text-p-s">
 							{card.title}
 						</h2>
-						<p class="mt-auto pt-6 text-p-sm text-gray-medium lg:text-p-s">{card.products} Products</p>
+						<p class="mt-auto pt-6 text-p-sm text-gray-medium lg:text-p-s">{card.families} Families · {card.products} Products</p>
 					</div>
 				</a>
 			</article>
 		))
 	}
+	</div>
+
+	<button
+		type="button"
+		class="absolute right-0 top-1/2 z-10 hidden h-40 w-40 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white text-blue-dark3 shadow-md transition hover:border-blue disabled:cursor-not-allowed disabled:opacity-40 md:inline-flex"
+		data-rail-next
+		aria-label="Scroll categories right"
+	>
+		<svg class="h-20 w-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+			<path d="m9 18 6-6-6-6"></path>
+		</svg>
+	</button>
 </div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('[data-category-rail]')) {
+		const track = root.querySelector<HTMLElement>('[data-rail-track]');
+		const prev = root.querySelector<HTMLButtonElement>('[data-rail-prev]');
+		const next = root.querySelector<HTMLButtonElement>('[data-rail-next]');
+		if (!track || !prev || !next) continue;
+
+		const updateButtons = () => {
+			const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+			prev.disabled = track.scrollLeft <= 2;
+			next.disabled = track.scrollLeft >= maxScroll - 2;
+		};
+
+		const scrollByPage = (direction: -1 | 1) => {
+			const step = Math.max(280, Math.round(track.clientWidth * 0.7));
+			track.scrollBy({ left: direction * step, behavior: 'smooth' });
+		};
+
+		prev.addEventListener('click', () => scrollByPage(-1));
+		next.addEventListener('click', () => scrollByPage(1));
+		track.addEventListener('scroll', updateButtons, { passive: true });
+		window.addEventListener('resize', updateButtons);
+		updateButtons();
+	}
+</script>

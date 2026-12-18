@@ -139,42 +139,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that sit inside a bonded joint',
 		tiles: [
-			{
-				href: '/products/bolts/hexagon-flange-bolts/',
-				image: '/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp',
-				alt: 'Titanium hexagon flange bolts with integrated washer bases.',
-				label: 'Fasteners',
-				title: 'Titanium Flange Bolts',
-				description:
-					'DIN 6921 flange bolts — one integrated washer base that spreads the load over the bond line.',
-			},
-			{
-				href: '/products/washers/plain-washers/',
-				image: '/images/products/TI-PLAIN-WASHERS-BZ-401-washers-titanium.webp',
-				alt: 'Titanium plain washers stacked on a white background.',
-				label: 'Fasteners',
-				title: 'Titanium Plain Washers',
-				description:
-					'Form A to DIN 125 and ISO 7089 — the element that keeps the bolt head off the adhesive edge.',
-			},
-			{
-				href: '/products/bolts/double-end-stud-bolts/',
-				image: '/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp',
-				alt: 'Titanium double end stud bolts for embedded inserts and liners.',
-				label: 'Fasteners',
-				title: 'Titanium Double End Stud Bolts',
-				description:
-					'DIN 938 and DIN 939 studs for embedded inserts and liners installed from one side.',
-			},
-			{
-				href: '/products/screws/countersunk-head-cap-screws/',
-				image: '/images/products/TI-COUNTERSUNK-HEAD-CAP-SCREWS-BZ-202-screws-titanium.webp',
-				alt: 'Titanium countersunk head cap screws for flush bonded covers.',
-				label: 'Fasteners',
-				title: 'Titanium Countersunk Head Cap Screws',
-				description:
-					'DIN 7991 90-degree flat head for bonded covers where the surface profile has to stay flat.',
-			},
 		],
 	},
 	note: {

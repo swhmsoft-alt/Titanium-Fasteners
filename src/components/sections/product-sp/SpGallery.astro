@@ -1,0 +1,79 @@
+---
+/**
+ * SpGallery — 主图（实物照片）与工程图分栏呈现（客户呈现）。
+ * 纪律：product_photo 进「Product photo」栏；工程图标注「Technical drawing」，不伪装成实物照片；
+ * 不显示内部来源页/证据号/核验字样。
+ */
+interface GalleryImg {
+	src: string;
+}
+interface Props {
+	spName: string;
+	photo: GalleryImg | null;
+	drawing: GalleryImg | null;
+	drawingTotal?: number;
+	symbols?: string[];
+}
+const { spName, photo, drawing, drawingTotal = 0, symbols = [] } = Astro.props;
+---
+
+<section class="container-fluid mb-48 mt-8 lg:mb-56" aria-label="Product images">
+	<div class="grid gap-24 md:grid-cols-2">
+		<figure class="m-0">
+			<div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-lg border border-blue-light bg-white">
+				{
+					photo ? (
+						<img
+							src={photo.src}
+							alt={`${spName} — product photo`}
+							class="h-full w-full object-contain"
+							loading="lazy"
+							decoding="async"
+						/>
+					) : (
+						<span class="text-p-s text-gray-medium">Product photo available on request</span>
+					)
+				}
+			</div>
+			<figcaption class="mt-8 text-p-s text-gray-medium">
+				<span class="mr-8 inline-block rounded border border-blue-light px-8 py-2 font-bold text-blue-dark3">
+					Product photo
+				</span>
+				{spName}
+			</figcaption>
+		</figure>
+
+		<figure class="m-0">
+			<div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-lg border border-blue-light bg-white">
+				{
+					drawing ? (
+						<img
+							src={drawing.src}
+							alt={`${spName} — technical drawing`}
+							class="h-full w-full object-contain"
+							loading="lazy"
+							decoding="async"
+						/>
+					) : (
+						<span class="text-p-s text-gray-medium">Drawing available on request</span>
+					)
+				}
+			</div>
+			<figcaption class="mt-8 text-p-s text-gray-medium">
+				<span class="mr-8 inline-block rounded border border-blue-light px-8 py-2 font-bold text-blue-dark3">
+					Technical drawing
+				</span>
+				{
+					drawing
+						? `${spName}${drawingTotal > 1 ? ` · 1 of ${drawingTotal} drawings` : ''}`
+						: 'Dimension drawing is provided with your quotation.'
+				}
+				{symbols.length > 0 && (
+					<span class="mt-4 block">
+						Letters on the drawing correspond to the dimension table below: <span class="font-bold italic">{symbols.join(', ')}</span>
+					</span>
+				)}
+			</figcaption>
+		</figure>
+	</div>
+</section>

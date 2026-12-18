@@ -31,5 +31,7 @@ export const PARAM_SCHEMA: ParamDef[] = [
 	{ type: 'stud', param: 'length', label: 'L', unit: 'mm', required: '1', key: '1', order: '2' },
 	{ type: 'stud', param: 'd1', label: 'O d1', unit: 'mm', required: '1', key: '0', order: '3' },
 	{ type: 'stud', param: 'd2', label: 'O d2', unit: 'mm', required: '1', key: '0', order: '4' },
-	{ type: 'stud', param: 'k', label: 'k', unit: 'mm', required: '0', key: '0', order: '5' }
+	{ type: 'stud', param: 'k', label: 'k', unit: 'mm', required: '0', key: '0', order: '5' },
+	{ type: 'rivet', param: 'd', label: 'Ø d', unit: 'mm', required: '0', key: '1', order: '1' },
+	{ type: 'rivet', param: 'l', label: 'L', unit: 'mm', required: '0', key: '0', order: '2' }
 ];

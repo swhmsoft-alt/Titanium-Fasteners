@@ -138,42 +138,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that hold a panel together',
 		tiles: [
-			{
-				href: '/products/screws/countersunk-head-cap-screws/',
-				image: '/images/products/TI-COUNTERSUNK-HEAD-CAP-SCREWS-BZ-202-screws-titanium.webp',
-				alt: 'Titanium countersunk head cap screws for flush mounting.',
-				label: 'Fasteners',
-				title: 'Titanium Countersunk Head Cap Screws',
-				description:
-					'DIN 7991 90-degree flat head — flush mounting where the panel surface has to stay flat.',
-			},
-			{
-				href: '/products/bolts/double-end-stud-bolts/',
-				image: '/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp',
-				alt: 'Titanium double end stud bolts for through-bolted sheet assemblies.',
-				label: 'Fasteners',
-				title: 'Titanium Double End Stud Bolts',
-				description:
-					'DIN 938 and DIN 939 studs for through-bolted panels that can still be opened for service.',
-			},
-			{
-				href: '/products/washers/plain-washers/',
-				image: '/images/products/TI-PLAIN-WASHERS-BZ-401-washers-titanium.webp',
-				alt: 'Titanium plain washers stacked on a white background.',
-				label: 'Fasteners',
-				title: 'Titanium Plain Washers',
-				description:
-					'Form A to DIN 125 and ISO 7089 — the element that spreads the clamp load over thin sheet.',
-			},
-			{
-				href: '/products/bolts/hexagon-flange-bolts/',
-				image: '/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp',
-				alt: 'Titanium hexagon flange bolts with integrated washer bases.',
-				label: 'Fasteners',
-				title: 'Titanium Flange Bolts',
-				description:
-					'DIN 6921 flange bolts with an integrated washer base for thin-wall and sheet assemblies.',
-			},
 		],
 	},
 	note: {

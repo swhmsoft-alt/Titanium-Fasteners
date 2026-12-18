@@ -275,56 +275,6 @@ export const TDK: Record<string, SeoEntry> = {
 		"h1": "Titanium Bolts",
 		"description": "Titanium bolts manufacturer & supplier in CP Grade 2 and Grade 5 Ti-6Al-4V: hex, socket cap, flange, 12-point, studs & custom bolts (M1.6-M36)."
 	},
-	"/products/bolts/12-point-flange-bolts/": {
-		"title": "Titanium 12-Point Flange Bolts (DIN 34800) | BZOE",
-		"h1": "Titanium 12-Point Flange Bolts — DIN 34800",
-		"description": "B2B manufacturer & supplier of Grade 5 Ti-6Al-4V 12-point flange bolts to DIN 34800 for high-torque clamping in tight spaces with 3.1 MTC."
-	},
-	"/products/bolts/double-end-stud-bolts/": {
-		"title": "Titanium Double End Stud Bolts (DIN 938 / DIN 939) | BZOE",
-		"h1": "Titanium Double End Stud Bolts — DIN 938 / DIN 939",
-		"description": "B2B manufacturer & supplier of Grade 2 and Grade 5 titanium double-end stud bolts to DIN 938 and DIN 939 for flanges, valves & pumps (M6-M36)."
-	},
-	"/products/bolts/hex-socket-button-head-bolts/": {
-		"title": "Titanium Hex Socket Button Head Bolts (DIN 7380) | BZOE",
-		"h1": "Titanium Hex Socket Button Head Bolts — DIN 7380",
-		"description": "B2B manufacturer & supplier of low-profile Grade 2 and Grade 5 titanium button head socket bolts to DIN 7380 / ISO 7380 with 3.1 MTC."
-	},
-	"/products/bolts/hex-socket-countersunk-flat-head-bolts/": {
-		"title": "Titanium Countersunk Flat Head Bolts (DIN 7991) | BZOE",
-		"h1": "Titanium Hex Socket Countersunk Flat Head Bolts — DIN 7991",
-		"description": "B2B manufacturer & supplier of flush-mount Grade 2 and Grade 5 titanium countersunk bolts/screws to DIN 7991 / ISO 10642 (M2-M24) with 3.1 MTC."
-	},
-	"/products/bolts/hex-socket-head-cap-bolts-full-thread/": {
-		"title": "Titanium Hex Socket Head Cap Bolts Full Thread (DIN 912) | BZOE",
-		"h1": "Titanium Hex Socket Head Cap Bolts Full Thread — DIN 912",
-		"description": "B2B manufacturer & supplier of fully threaded DIN 912 titanium socket head cap bolts/screws in Grade 2 and Grade 5 for short grip joints."
-	},
-	"/products/bolts/hex-socket-head-cap-bolts/": {
-		"title": "Titanium Hex Socket Head Cap Bolts (DIN 912 / ISO 4762) | BZOE",
-		"h1": "Titanium Hex Socket Head Cap Bolts — DIN 912 / ISO 4762",
-		"description": "Direct manufacturer & B2B supplier of DIN 912 / ISO 4762 titanium socket head cap bolts in CP Grade 2 and Grade 5 Ti-6Al-4V (M1.6-M36) with 3.1 MTC."
-	},
-	"/products/bolts/hexagon-flange-bolts/": {
-		"title": "Titanium Hexagon Flange Bolts (DIN 6921) | BZOE",
-		"h1": "Titanium Hexagon Flange Bolts — DIN 6921",
-		"description": "B2B manufacturer & supplier of Grade 2 and Grade 5 titanium hex flange bolts to DIN 6921 with integrated bearing face for even clamping load."
-	},
-	"/products/bolts/hexagon-head-bolts-full-thread/": {
-		"title": "Titanium Hexagon Head Bolts Full Thread (DIN 933) | BZOE",
-		"h1": "Titanium Hexagon Head Bolts Full Thread — DIN 933 / ISO 4017",
-		"description": "Direct manufacturer & B2B supplier of fully threaded DIN 933 / ISO 4017 titanium hex head bolts in Grade 2 and Grade 5 (M3-M36) with 3.1 MTC."
-	},
-	"/products/bolts/hexagon-head-bolts-partial-thread/": {
-		"title": "Titanium Hexagon Head Bolts Partial Thread (DIN 931) | BZOE",
-		"h1": "Titanium Hexagon Head Bolts Partial Thread — DIN 931 / ISO 4014",
-		"description": "B2B manufacturer & supplier of partially threaded DIN 931 / ISO 4014 titanium hex bolts with unthreaded shank for shear-loaded structural joints."
-	},
-	"/products/bolts/torx-flange-head-bolts/": {
-		"title": "Titanium Torx Flange Head Bolts (ISO 7380-2 & Custom) | BZOE",
-		"h1": "Titanium Torx Flange Head Bolts — ISO 7380-2 & Custom",
-		"description": "B2B manufacturer & supplier of six-lobe Torx flange titanium bolts to ISO 7380-2 and custom prints in Grade 5 Ti-6Al-4V with 3.1 MTC."
-	},
 	"/products/din-titanium-fasteners/": {
 		"title": "DIN Standard Titanium Fasteners | Supplier (Gr2 & Gr5) | BZOE",
 		"h1": "DIN Standard Titanium Fasteners",
@@ -350,11 +300,6 @@ export const TDK: Record<string, SeoEntry> = {
 		"h1": "Titanium Nuts",
 		"description": "Titanium nuts manufacturer & supplier in Grade 2 and Grade 5: hex nuts, flange nuts, lock nuts, and custom nuts to DIN & ISO (M1.6-M36)."
 	},
-	"/products/nuts/hex-nut/": {
-		"title": "Titanium Hexagon Full Nuts (DIN 934 / ISO 4032) | BZOE",
-		"h1": "Titanium Hexagon Full Nuts — DIN 934 / ISO 4032",
-		"description": "Direct manufacturer & B2B supplier of metric titanium hex full nuts to DIN 934 / ISO 4032 in Grade 2 and Grade 5 (M1.6-M36) with 3.1 MTC."
-	},
 	"/products/screws/": {
 		"title": "Titanium Screws Manufacturer & Supplier | DIN & Custom | BZOE",
 		"h1": "Titanium Screws",
@@ -364,11 +309,6 @@ export const TDK: Record<string, SeoEntry> = {
 		"title": "Titanium Washers Manufacturer & Supplier | DIN & Custom | BZOE",
 		"h1": "Titanium Washers",
 		"description": "Titanium washers manufacturer & supplier: plain flat washers, spring lock washers, and custom shims in Grade 2 and Grade 5 to DIN & ISO."
-	},
-	"/products/washers/plain-washers/": {
-		"title": "Titanium Plain Washers (DIN 125 / ISO 7089) | BZOE",
-		"h1": "Titanium Plain Washers — DIN 125 / ISO 7089",
-		"description": "Direct manufacturer & B2B supplier of CP Grade 2 and Grade 5 titanium plain flat washers to DIN 125 / ISO 7089 (M1.6-M36) with 3.1 MTC."
 	},
 	"/services/": {
 		"title": "Titanium Fastener Manufacturing, QC & OEM Services | BZOE",
@@ -441,15 +381,9 @@ export function h1For(pathname: string, fallback: string): string {
 /** 需要 301 的旧路径 → 目标路径（供 astro.config.mjs 与内链清理使用）。 */
 export const REDIRECTS: { from: string; to: string }[] = [
 	{
-		"from": "/products/bolts/hex-head-bolts-fully-threaded/",
-		"to": "/products/bolts/hexagon-head-bolts-full-thread/"
 	},
 	{
-		"from": "/products/screws/countersunk-head-cap-screws/",
-		"to": "/products/bolts/hex-socket-countersunk-flat-head-bolts/"
 	},
 	{
-		"from": "/products/screws/hex-socket-head-cap-screw/",
-		"to": "/products/bolts/hex-socket-head-cap-bolts-full-thread/"
 	}
 ];

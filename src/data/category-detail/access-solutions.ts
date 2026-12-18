@@ -135,42 +135,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that hold an access panel on',
 		tiles: [
-			{
-				href: '/products/screws/hex-socket-head-cap-screw/',
-				image: '/images/products/TI-HEX-SOCKET-HEAD-CAP-SCREW-BZ-201-screws-titanium.webp',
-				alt: 'Titanium hexagon socket head cap screws for access panel fixing.',
-				label: 'Fasteners',
-				title: 'Titanium Socket Head Cap Screws',
-				description:
-					'DIN 912 full thread — the fastener that holds a panel and has to come out again for service.',
-			},
-			{
-				href: '/products/bolts/double-end-stud-bolts/',
-				image: '/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp',
-				alt: 'Titanium double end stud bolts for access frames and hatches.',
-				label: 'Fasteners',
-				title: 'Titanium Double End Stud Bolts',
-				description:
-					'DIN 938 and DIN 939 studs for access frames installed from one side only.',
-			},
-			{
-				href: '/products/bolts/hexagon-flange-bolts/',
-				image: '/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp',
-				alt: 'Titanium hexagon flange bolts with integrated washer bases.',
-				label: 'Fasteners',
-				title: 'Titanium Flange Bolts',
-				description:
-					'DIN 6921 flange bolts for guards and heavy covers — one part, nothing extra to lose.',
-			},
-			{
-				href: '/products/washers/plain-washers/',
-				image: '/images/products/TI-PLAIN-WASHERS-BZ-401-washers-titanium.webp',
-				alt: 'Titanium plain washers stacked on a white background.',
-				label: 'Fasteners',
-				title: 'Titanium Plain Washers',
-				description:
-					'Form A to DIN 125 and ISO 7089 — the element that spreads the load behind an access panel.',
-			},
 		],
 	},
 	note: {

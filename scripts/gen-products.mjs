@@ -161,6 +161,11 @@ for (const f of dicts['families.csv']?.rows ?? []) {
 	f.seo_description = (f.description ?? '').trim();
 }
 
+/* ── P3-D 新目录：提前读 standard-products.csv（供 E015/E022 放宽判断）──── */
+const spCsv = readCsv(join(IN_DIR, 'standard-products.csv'));
+const spRowsRaw = spCsv?.rows ?? [];
+const spFamilies = new Set(spRowsRaw.filter((r) => (r.page ?? '') === 'yes').map((r) => r.family_id));
+
 for (const f of dicts['families.csv']?.rows ?? []) {
 	const id = f.family_id;
 	const type = f.type;
@@ -213,7 +218,11 @@ for (const f of dicts['families.csv']?.rows ?? []) {
 	const dimPath = join(DIM_DIR, `${id}.csv`);
 	const dimCsv = readCsv(dimPath);
 	if (!dimCsv) {
-		err('E015', `family "${id}" 缺少维度矩阵 data/products/dimensions/${id}.csv`);
+		if (spFamilies.has(id)) {
+			warn('W003', `family "${id}" 无规格矩阵（由 Standard Product 列表渲染）`);
+		} else {
+			err('E015', `family "${id}" 缺少维度矩阵 data/products/dimensions/${id}.csv`);
+		}
 		families.push({ ...f, paramType: type, status });
 		continue;
 	}
@@ -260,7 +269,13 @@ for (const f of dicts['families.csv']?.rows ?? []) {
 		seenKeys.add(key);
 		rows.push({ standard: std, key, ...values });
 	}
-	if (rows.length === 0) err('E022', `dimensions/${id}.csv 没有任何数据行`);
+	if (rows.length === 0) {
+		if (spFamilies.has(id)) {
+			warn('W003', `family "${id}" 矩阵为空（由 Standard Product 列表渲染）`);
+		} else {
+			err('E022', `dimensions/${id}.csv 没有任何数据行`);
+		}
+	}
 	dimensions.set(id, rows);
 	families.push({ ...f, paramType: type, status });
 }
@@ -651,7 +666,8 @@ const categoryCards = catRows
 	.filter((c) => families.some((f) => f.category === c.id))
 	.map((c) => ({
 		title: c.name,
-		products: families.filter((f) => f.category === c.id).length,
+		families: families.filter((f) => f.category === c.id).length,
+		products: spRowsRaw.filter((r) => r.category === c.id && (r.page ?? '') === 'yes').length,
 		href: categoryRoute(c.id),
 		image: c.image ?? '',
 		alt: c.name,
@@ -708,12 +724,22 @@ write(
 
 /* routes.json — 供 astro.config.mjs 的 sitemap filter 使用（那里是纯 JS，
    无法 import TS）。draft 族的路由列在这里，被排除在 sitemap 之外。 */
+/* ── P3-D：Standard Product 路由（仅 page=yes；非 published 进 draft → 不进 sitemap）── */
+const spPages = spRowsRaw.filter((r) => (r.page ?? '') === 'yes');
+const spRouteOf = (r) => `${PRODUCT_ROUTE_BASE}${r.category}/${r.family_id}/${r.sp_id}/`;
+
 write(
 	'routes.json',
 	JSON.stringify(
 		{
-			draft: families.filter((f) => f.status !== 'published').map((f) => familyRoute(f.category, f.family_id)),
-			published: families.filter((f) => f.status === 'published').map((f) => familyRoute(f.category, f.family_id)),
+			draft: [
+				...families.filter((f) => f.status !== 'published').map((f) => familyRoute(f.category, f.family_id)),
+				...spPages.filter((r) => (r.publication ?? '') !== 'published').map(spRouteOf),
+			],
+			published: [
+				...families.filter((f) => f.status === 'published').map((f) => familyRoute(f.category, f.family_id)),
+				...spPages.filter((r) => (r.publication ?? '') === 'published').map(spRouteOf),
+			],
 			draftCategories: catRows
 				.filter(
 					(c) =>
@@ -766,8 +792,164 @@ const familyNames = families.map((f) => f.family_id);
 
 write(
 	'index.ts',
-	`/**\n * ${BANNER}\n *\n * 汇总入口。页面从这里 import，never from data/products/*.csv。\n */\nimport type { Category, DimensionRow, Family, SkuRow } from './types';\nimport { FAMILIES } from './families';\nimport { MATERIALS } from './materials';\nimport { FINISHES } from './finishes';\nimport { STANDARDS } from './standards';\nimport { PARAM_SCHEMA } from './param-schema';\nimport { CATEGORIES } from './categories';\nimport { SEARCH_INDEX } from './search-index';\n${dimImports.join('\n')}\n\nexport * from './types';\nexport { FAMILIES, MATERIALS, FINISHES, STANDARDS, PARAM_SCHEMA, CATEGORIES, SEARCH_INDEX };\n\nexport const DIMENSIONS: Record<string, DimensionRow[]> = {\n${dimEntries.join(',\n')}\n};\n\nexport const FAMILY_IDS: string[] = ${tsList(familyNames)};\n\n/** 可订购组合：族 × 材质 × 表面处理 × 规格行。\n *\n * 注意 SKU 与这里的区别：**SKU 是族级的**（一个族一个号，如\n * TI-HEX-SOCKET-HEAD-CAP-SCREW），报号用的是它；这里是这个 SKU 下的\n * 具体 (规格 × 材质 × 表面) 组合 —— 询盘时说的是组合，报价单上写的是 SKU。\n */\nexport function skuRows(family: Family): SkuRow[] {\n\tconst rows = DIMENSIONS[family.family_id] ?? [];\n\tconst materials = family.materials.split('|').filter(Boolean);\n\tconst finishes = family.finishes.split('|').filter(Boolean);\n\tconst out: SkuRow[] = [];\n\tfor (const r of rows) {\n\t\tfor (const material of materials) {\n\t\t\tfor (const finish of finishes) {\n\t\t\t\tout.push({\n\t\t\t\t\tfamily_id: family.family_id,\n\t\t\t\t\tsku: family.sku,\n\t\t\t\t\tmaterial,\n\t\t\t\t\tfinish,\n\t\t\t\t\tstandard: r.standard,\n\t\t\t\t\tthread: r.thread ?? '',\n\t\t\t\t\tlength: r.length ?? '',\n\t\t\t\t\tvalues: r,\n\t\t\t\t\tkey: r.key,\n\t\t\t\t});\n\t\t\t}\n\t\t}\n\t}\n\treturn out;\n}\n\nexport function familyById(id: string): Family | undefined {\n\treturn FAMILIES.find((f) => f.family_id === id);\n\n}\n\n\n/** 对外可见的族（draft 不进 sitemap、不进导航）。 */\nexport const PUBLISHED_FAMILIES: Family[] = FAMILIES.filter((f) => f.status === 'published');\n\n\n/** 路由基址。Phase B 已定死 URL 形态 —— 仓库禁止任何跳转/重定向，\n * 路由常量集中在此，改动必须同步改页面文件路径。\n */\nexport { PRODUCT_ROUTE_BASE, familyPath, categoryPath, CATEGORY_CARDS, FILTER_GROUPS, ALL_PRODUCTS, HAS_PUBLISHED, CATEGORY_VIEWS } from './category-view';\n\nexport { ASSETS, FAMILY_IMAGES, FAMILY_CAD, FAMILY_PDF } from './assets';\n\n\nexport function categoryById(id: string): Category | undefined {\n\treturn CATEGORIES.find((c) => c.id === id);\n\n}\n\n\n/** 某分类下的族（按分类 order → 族在 CSV 中的顺序）。 */\nexport function familiesInCategory(id: string): Family[] {\n\treturn FAMILIES.filter((f) => f.category === id);\n\n}\n\n\n/** 分类下的**已发布**族 —— 对外可见。 */\nexport function publishedFamiliesInCategory(id: string): Family[] {\n\treturn FAMILIES.filter((f) => f.category === id && f.status === 'published');\n\n}\n\n\n/** 每个分类下的已发布族数量（分类页的卡片计数）。 */\nexport function categoryCounts(): Record<string, number> {\n\tconst out: Record<string, number> = {};\n\tfor (const c of CATEGORIES) {\n\t\tout[c.id] = FAMILIES.filter((f) => f.category === c.id && f.status === 'published').length;\n\t}\n\treturn out;\n\n}\n\n\n`,
+	`/**\n * ${BANNER}\n *\n * 汇总入口。页面从这里 import，never from data/products/*.csv。\n */\nimport type { Category, DimensionRow, Family, SkuRow } from './types';\nimport { FAMILIES } from './families';\nimport { MATERIALS } from './materials';\nimport { FINISHES } from './finishes';\nimport { STANDARDS } from './standards';\nimport { PARAM_SCHEMA } from './param-schema';\nimport { CATEGORIES } from './categories';\nimport { SEARCH_INDEX } from './search-index';\n${dimImports.join('\n')}\n\nexport * from './types';\nexport { FAMILIES, MATERIALS, FINISHES, STANDARDS, PARAM_SCHEMA, CATEGORIES, SEARCH_INDEX };\nexport { STANDARD_PRODUCTS, SP_BY_ID, spsByFamily, spPath } from './standard-products';\nexport type { StandardProduct } from './standard-products';\nexport { SP_ASSETS, SP_ASSETS_BY_SP } from './sp-assets';\nexport { SP_ASSETS_V2, SP_ASSETS_V2_BY_SP } from './sp-assets-v2';\n\nexport const DIMENSIONS: Record<string, DimensionRow[]> = {\n${dimEntries.join(',\n')}\n};\n\nexport const FAMILY_IDS: string[] = ${tsList(familyNames)};\n\n/** 可订购组合：族 × 材质 × 表面处理 × 规格行。\n *\n * 注意 SKU 与这里的区别：**SKU 是族级的**（一个族一个号，如\n * TI-HEX-SOCKET-HEAD-CAP-SCREW），报号用的是它；这里是这个 SKU 下的\n * 具体 (规格 × 材质 × 表面) 组合 —— 询盘时说的是组合，报价单上写的是 SKU。\n */\nexport function skuRows(family: Family): SkuRow[] {\n\tconst rows = DIMENSIONS[family.family_id] ?? [];\n\tconst materials = family.materials.split('|').filter(Boolean);\n\tconst finishes = family.finishes.split('|').filter(Boolean);\n\tconst out: SkuRow[] = [];\n\tfor (const r of rows) {\n\t\tfor (const material of materials) {\n\t\t\tfor (const finish of finishes) {\n\t\t\t\tout.push({\n\t\t\t\t\tfamily_id: family.family_id,\n\t\t\t\t\tsku: family.sku,\n\t\t\t\t\tmaterial,\n\t\t\t\t\tfinish,\n\t\t\t\t\tstandard: r.standard,\n\t\t\t\t\tthread: r.thread ?? '',\n\t\t\t\t\tlength: r.length ?? '',\n\t\t\t\t\tvalues: r,\n\t\t\t\t\tkey: r.key,\n\t\t\t\t});\n\t\t\t}\n\t\t}\n\t}\n\treturn out;\n}\n\nexport function familyById(id: string): Family | undefined {\n\treturn FAMILIES.find((f) => f.family_id === id);\n\n}\n\n\n/** 对外可见的族（draft 不进 sitemap、不进导航）。 */\nexport const PUBLISHED_FAMILIES: Family[] = FAMILIES.filter((f) => f.status === 'published');\n\n\n/** 路由基址。Phase B 已定死 URL 形态 —— 仓库禁止任何跳转/重定向，\n * 路由常量集中在此，改动必须同步改页面文件路径。\n */\nexport { PRODUCT_ROUTE_BASE, familyPath, categoryPath, CATEGORY_CARDS, FILTER_GROUPS, ALL_PRODUCTS, HAS_PUBLISHED, CATEGORY_VIEWS } from './category-view';\n\nexport { ASSETS, FAMILY_IMAGES, FAMILY_CAD, FAMILY_PDF } from './assets';\n\n\nexport function categoryById(id: string): Category | undefined {\n\treturn CATEGORIES.find((c) => c.id === id);\n\n}\n\n\n/** 某分类下的族（按分类 order → 族在 CSV 中的顺序）。 */\nexport function familiesInCategory(id: string): Family[] {\n\treturn FAMILIES.filter((f) => f.category === id);\n\n}\n\n\n/** 分类下的**已发布**族 —— 对外可见。 */\nexport function publishedFamiliesInCategory(id: string): Family[] {\n\treturn FAMILIES.filter((f) => f.category === id && f.status === 'published');\n\n}\n\n\n/** 每个分类下的已发布族数量（分类页的卡片计数）。 */\nexport function categoryCounts(): Record<string, number> {\n\tconst out: Record<string, number> = {};\n\tfor (const c of CATEGORIES) {\n\t\tout[c.id] = FAMILIES.filter((f) => f.category === c.id && f.status === 'published').length;\n\t}\n\treturn out;\n\n}\n\n\n`,
 );
+
+/* ── P3-D：Standard Product / Index Record / Models / Specifications ───── */
+const EV_STATUS = ['extracted', 'pending_review', 'verified', 'not_covered', 'supplier_confirmation_required'];
+const SUP_STATUS = ['to_confirm', 'confirmed_available', 'confirmed_unavailable'];
+const spModelsCsv = readCsv(join(IN_DIR, 'models.csv'));
+const spModels = (spModelsCsv?.rows ?? []).map((r) => ({
+	sp_id: r.sp_id, model_id: r.model_id, designation_raw: r.designation_raw,
+	thread: r.thread ?? '', length: r.length ?? '', evidence_id: r.evidence_id,
+	ocr_score: r.ocr_score ?? '', verification_status: r.verification_status, notes: r.notes ?? '',
+}));
+const specRowsAll = [];
+const specDir = join(IN_DIR, 'specifications');
+if (existsSync(specDir)) {
+	for (const f of readdirSync(specDir).filter((n) => n.endsWith('.csv'))) {
+		const c = readCsv(join(specDir, f));
+		if (!c) continue;
+		for (const r of c.rows) {
+			specRowsAll.push({
+				sp_id: r.sp_id, model_id: r.model_id ?? '', param: r.param ?? '', symbol: r.symbol ?? '',
+				unit: r.unit ?? '', value: r.value ?? '', min: r.min ?? '', max: r.max ?? '',
+				tolerance: r.tolerance ?? '', raw_cell: r.raw_cell ?? '', source_evidence: r.source_evidence ?? '',
+				source_bbox: r.source_bbox ?? '', verification_status: r.verification_status ?? '', notes: r.notes ?? '',
+			});
+		}
+	}
+}
+const idxCsv = readCsv(join(IN_DIR, 'index-records.csv'));
+const idxRows = idxCsv?.rows ?? [];
+const spAssetsCsv = readCsv(join(IN_DIR, 'sp-assets.csv'));
+/* 图片角色：只把 product_photo 当主图；工程图/其他不得伪装成实物照片（P3-D3 决策） */
+const spAssetsRows = (spAssetsCsv?.rows ?? []).map((r) => {
+	const n = r.notes ?? '';
+	return {
+		sp_id: r.sp_id, asset_id: r.asset_id, image_path: r.image_path,
+		source_evidence: r.source_evidence, image_role: r.image_role,
+		asset_type: /asset_type=product_photo/.test(n) ? 'product_photo'
+			: /asset_type=technical_drawing/.test(n) ? 'technical_drawing' : 'other',
+		pdf_page: (/pdf p(\d+)/.exec(n) ?? [])[1] ?? '',
+		verification_status: r.verification_status, notes: n,
+	};
+});
+const spPhotoBySp = new Map();
+for (const a of spAssetsRows) {
+	if (a.asset_type === 'product_photo' && a.image_path && !spPhotoBySp.has(a.sp_id)) {
+		spPhotoBySp.set(a.sp_id, a.image_path);
+	}
+}
+
+if (spRowsRaw.length) {
+	const seenSp = new Set();
+	for (const r of spRowsRaw) {
+		if (seenSp.has(r.sp_id)) err('E037', `standard-products.csv sp_id 重复 "${r.sp_id}"`);
+		seenSp.add(r.sp_id);
+		if ((r.page ?? '') === 'yes' && !familyIds.has(r.family_id)) {
+			err('E038', `sp "${r.sp_id}" 的 family_id "${r.family_id}" 不在 families.csv`);
+		}
+		if (!standardIds.has(r.standard_id)) err('E039', `sp "${r.sp_id}" 的 standard_id "${r.standard_id}" 不存在`);
+		if (!(r.evidence_ids ?? '').trim()) err('E040', `sp "${r.sp_id}" 缺 evidence_ids`);
+		if ((r.page ?? '') === 'no' && (r.publication ?? '') === 'published') {
+			err('E041', `sp "${r.sp_id}" page=no 却 publication=published`);
+		}
+		if (!EV_STATUS.includes(r.evidence_status ?? '')) err('E042', `sp "${r.sp_id}" evidence_status 非法`);
+		if (!SUP_STATUS.includes(r.supplier_confirmation_status ?? '')) {
+			err('E042', `sp "${r.sp_id}" supplier_confirmation_status 非法`);
+		}
+	}
+}
+{
+	const seenRec = new Set();
+	for (const r of idxRows) {
+		if (seenRec.has(r.record_id)) err('E043', `index-records.csv record_id 重复 "${r.record_id}"`);
+		seenRec.add(r.record_id);
+		if ((r.evidence_status ?? '') !== 'not_covered') {
+			err('E044', `index-record "${r.record_id}" 的 evidence_status 应为 not_covered`);
+		}
+	}
+}
+const modelsBySp = new Map();
+for (const m of spModels) {
+	const a = modelsBySp.get(m.sp_id) ?? { total: 0, pending: 0 };
+	a.total += 1;
+	if (m.verification_status !== 'verified') a.pending += 1;
+	modelsBySp.set(m.sp_id, a);
+}
+const specsBySp = new Map();
+for (const s of specRowsAll) {
+	const a = specsBySp.get(s.sp_id) ?? { rows: 0, verified: 0 };
+	a.rows += 1;
+	if (s.verification_status === 'verified') a.verified += 1;
+	specsBySp.set(s.sp_id, a);
+}
+const STD_LABEL = new Map((dicts['standards.csv']?.rows ?? []).map((r) => [r.id, r.label]));
+const stdRev = new Map((dicts['standards.csv']?.rows ?? []).map((r) => [r.id, r.revision ?? '']));
+const spOut = spRowsRaw.map((r) => {
+	const mo = modelsBySp.get(r.sp_id) ?? { total: 0, pending: 0 };
+	const sf = specsBySp.get(r.sp_id) ?? { rows: 0, verified: 0 };
+	return {
+		sp_id: r.sp_id, category: r.category, family_id: r.family_id,
+		name_en: r.name_en, name_zh: r.name_zh ?? '',
+		standard_id: r.standard_id, standard_number: r.standard_number ?? (STD_LABEL.get(r.standard_id) ?? ''),
+		standard_revision: r.standard_revision ?? stdRev.get(r.standard_id) ?? '',
+		evidence_status: r.evidence_status, supplier_confirmation_status: r.supplier_confirmation_status,
+		publication: r.publication, page: r.page,
+		evidence_ids: r.evidence_ids, source_pdf_pages: r.source_pdf_pages ?? '',
+		source_printed_pages: r.source_printed_pages ?? '', source_reference: r.source_reference ?? '',
+		notes: r.notes ?? '', order: r.order ?? '',
+		image: spPhotoBySp.get(r.sp_id) ?? '',
+		models_total: mo.total, models_pending: mo.pending,
+		spec_rows: sf.rows, spec_verified: sf.verified,
+	};
+});
+if (spOut.length) {
+	write(
+		'standard-products.ts',
+		`/**\n * ${BANNER}\n * Source: data/products/standard-products.csv + models.csv + specifications/*.csv\n */\nexport interface StandardProduct {\n\tsp_id: string; category: string; family_id: string; name_en: string; name_zh: string;\n\tstandard_id: string; standard_number: string; standard_revision: string;\n\tevidence_status: string; supplier_confirmation_status: string;\n\tpublication: string; page: string;\n\tevidence_ids: string; source_pdf_pages: string; source_printed_pages: string; source_reference: string;\n\tnotes: string; order: string; image: string;\n\tmodels_total: number; models_pending: number; spec_rows: number; spec_verified: number;\n}\nexport const STANDARD_PRODUCTS: StandardProduct[] = ${JSON.stringify(spOut, null, '\t')};\nexport const PRODUCT_ROUTE_BASE = ${JSON.stringify(PRODUCT_ROUTE_BASE)};\nexport function spPath(category: string, family: string, sp: string): string {\n\treturn PRODUCT_ROUTE_BASE + category + '/' + family + '/' + sp + '/';\n}\nexport const SP_BY_ID: Record<string, StandardProduct> = Object.fromEntries(\n\tSTANDARD_PRODUCTS.map((s) => [s.sp_id, s]),\n);\nexport function spsByFamily(family: string): StandardProduct[] {\n\treturn STANDARD_PRODUCTS.filter((s) => s.family_id === family);\n}\n`,
+	);
+	write(
+		'sp-models.ts',
+		`/**\n * ${BANNER}\n * Source: data/products/models.csv\n */\nexport interface SpModel {\n\tsp_id: string; model_id: string; designation_raw: string; thread: string; length: string;\n\tevidence_id: string; ocr_score: string; verification_status: string; notes: string;\n}\nexport const SP_MODELS: SpModel[] = ${JSON.stringify(spModels)};\nexport const SP_MODELS_BY_SP: Record<string, SpModel[]> = SP_MODELS.reduce(\n\t(acc: Record<string, SpModel[]>, m) => {\n\t\t(acc[m.sp_id] ??= []).push(m);\n\t\treturn acc;\n\t},\n\t{},\n);\n`,
+	);
+	write(
+		'sp-specs.ts',
+		`/**\n * ${BANNER}\n * Source: data/products/specifications/*.csv\n */\nexport interface SpSpecRow {\n\tsp_id: string; model_id: string; param: string; symbol: string; unit: string;\n\tvalue: string; min: string; max: string; tolerance: string; raw_cell: string;\n\tsource_evidence: string; source_bbox: string; verification_status: string; notes: string;\n}\nexport const SP_SPECS: SpSpecRow[] = ${JSON.stringify(specRowsAll)};\n`,
+	);
+	write(
+		'index-records.ts',
+		`/**\n * ${BANNER}\n * Source: data/products/index-records.csv（仅索引列出：无页面、无规格）\n */\nexport interface IndexRecord {\n\trecord_id: string; system: string; standard_label: string; standard_revision: string;\n\ttable_ref: string; name_hint: string; printed_page: string; evidence_id: string;\n\tevidence_status: string; supplier_confirmation_status: string; notes: string;\n}\nexport const INDEX_RECORDS: IndexRecord[] = ${JSON.stringify(idxRows, null, '\t')};\n`,
+	);
+	write(
+		'sp-assets.ts',
+		`/**\n * ${BANNER}\n * Source: data/products/sp-assets.csv（P3-D3：photo / drawing / other 分角色）\n */\nexport interface SpAsset {\n\tsp_id: string; asset_id: string; image_path: string; source_evidence: string; image_role: string;\n\tasset_type: string; pdf_page: string; verification_status: string; notes: string;\n}\nexport const SP_ASSETS: SpAsset[] = ${JSON.stringify(spAssetsRows)};\nexport const SP_ASSETS_BY_SP: Record<string, SpAsset[]> = SP_ASSETS.reduce(\n\t(acc: Record<string, SpAsset[]>, a) => {\n\t\t(acc[a.sp_id] ??= []).push(a);\n\t\treturn acc;\n\t},\n\t{},\n);\n`,
+	);
+	const spAssetsV2 = (readCsv(join(IN_DIR, 'sp-assets-v2.csv'))?.rows ?? []).map((r) => ({
+		sp_id: r.sp_id, asset_type: r.asset_type, asset_role: r.asset_role,
+		image_path: r.image_path, width: r.width, height: r.height,
+		source_panel: r.source_panel, source_page: r.source_page, source_bbox: r.source_bbox,
+	}));
+	write(
+		'sp-assets-v2.ts',
+		`/**\n * ${BANNER}\n * Source: data/products/sp-assets-v2.csv（P3-D4-B：面板重裁的 1 照片 + 1 工程图）\n */\nexport interface SpAssetV2 {\n\tsp_id: string; asset_type: string; asset_role: string; image_path: string;\n\twidth: string; height: string; source_panel: string; source_page: string; source_bbox: string;\n}\nexport const SP_ASSETS_V2: SpAssetV2[] = ${JSON.stringify(spAssetsV2)};\nexport const SP_ASSETS_V2_BY_SP: Record<string, SpAssetV2[]> = SP_ASSETS_V2.reduce(\n\t(acc: Record<string, SpAssetV2[]>, a) => {\n\t\t(acc[a.sp_id] ??= []).push(a);\n\t\treturn acc;\n\t},\n\t{},\n);\n`,
+	);
+	let matrixSp = {};
+	try {
+		matrixSp = JSON.parse(readFileSync(join(IN_DIR, 'spec-matrix.json'), 'utf8')).sp ?? {};
+	} catch {
+		matrixSp = {};
+	}
+	write(
+		'sp-spec-matrix.ts',
+		`/**\n * ${BANNER}\n * Source: data/products/spec-matrix.json（OCR 几何还原，Catalog Data · Pending Verification）\n */\nexport interface SpMatrixRow {\n\tsymbol: string; label: string; sub: string; grade?: string; type?: string; parameter?: string; symbol_pending: boolean; values: string[];\n}\nexport interface SpMatrix {\n\tthreads: string[]; rows: SpMatrixRow[]; evidence: string[]; notes: string[]; tables: number;\n}\nexport const SP_SPEC_MATRIX: Record<string, SpMatrix> = ${JSON.stringify(matrixSp)};\nexport const SP_SPEC_MATRIX_IDS: string[] = Object.keys(SP_SPEC_MATRIX);\n`,
+	);
+	console.log(`matrix     ${Object.keys(matrixSp).length} sp / assets ${spAssetsRows.length}`);
+}
+console.log(`sp         ${spOut.length} (page=yes ${spPages.length}；draft ${spPages.filter((r) => r.publication !== 'published').length})`);
+console.log(`records    ${idxRows.length} index-records（不建路由）`);
+console.log(`models     ${spModels.length} / specs ${specRowsAll.length}`);
 
 /* ── report ─────────────────────────────────────────────────────────── */
 

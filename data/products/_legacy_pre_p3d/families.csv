@@ -1,0 +1,37 @@
+﻿family_id,name,category,type,standards,materials,finishes,description,image
+hex-socket-head-cap-screw,Titanium Hex Socket Head Cap Screws Full Thread,screws,screw,din-912,ti-gr5|ti-gr2,anod|plain,Hexagon socket head cap screws full thread per DIN 912 for aerospace and medical applications.,BZ-201-screws-titanium.webp
+hex-nut,Titanium Hexagon Full Nuts,nuts,nut,din-934,ti-gr5|ti-gr2,plain,Hexagon nuts style 1 per DIN 934 for high temperature applications.,BZ-301-nuts-titanium.webp
+countersunk-head-cap-screws,Titanium Countersunk Head Cap Screws,screws,screw,din-7991,ti-gr5,plain|anod,Hexagon socket countersunk head screws 90 degrees flat head per DIN 7991 for flush mounting without protruding heads.,BZ-202-screws-titanium.webp
+hex-head-bolts-fully-threaded,Hex Head Bolts Fully Threaded,bolts,bolt,din-933,ti-gr5,plain|anod,Hexagon head bolts fully threaded per DIN 933 for structural and industrial clamping applications.,BZ-102-bolts-titanium.webp
+plain-washers,Titanium Plain Washers,washers,washer,din-125,ti-gr2|ti-gr5,plain|passivated,Plain washers form A per DIN 125 and ISO 7089 for titanium fastening in chemical and marine environments.,BZ-401-washers-titanium.webp
+hex-socket-head-cap-bolts-full-thread,Titanium Hex Socket Head Cap Bolts Full Thread,bolts,bolt,din-912,ti-gr5|ti-gr2,plain|anod,Hexagon socket head cap bolts full thread per DIN 912 for aerospace and medical applications.,BZ-101-bolts-titanium.webp
+hexagon-head-bolts-full-thread,Titanium Hexagon Head Bolts Full Thread,bolts,bolt,din-933,ti-gr5|ti-gr2,plain|anod|pvd,"Full thread hexagon head titanium bolts per DIN 933 / ISO 4017 for chemical processing, marine, and general industrial assemblies.",BZ-103-bolts-titanium.webp
+hexagon-head-bolts-partial-thread,Titanium Hexagon Head Bolts Partial Thread,bolts,bolt,din-931,ti-gr5|ti-gr2,plain|anod,Partial thread hex head structural titanium bolts per DIN 931 / ISO 4014 designed for high shear strength and heavy-duty load bearing.,BZ-104-bolts-titanium.webp
+hexagon-flange-bolts,Titanium Hexagon Flange Bolts,bolts,bolt,din-6921,ti-gr5|ti-gr2,plain|anod|pvd,"Titanium hex flange bolts per DIN 6921 with integrated washer base for automotive, racing, and high-vibration equipment.",BZ-105-bolts-titanium.webp
+hex-socket-head-cap-bolts,Titanium Hex Socket Head Cap Bolts,bolts,bolt,din-912,ti-gr5|ti-gr2,plain|anod|pvd,"High-precision cylindrical socket head cap titanium bolts per DIN 912 / ISO 4762 for aerospace, medical devices, and robotics.",BZ-106-bolts-titanium.webp
+hex-socket-button-head-bolts,Titanium Hex Socket Button Head Bolts,bolts,bolt,din-7380,ti-gr5|ti-gr2,plain|anod|pvd,"Low-profile dome head hex socket titanium bolts per ISO 7380 offering snag-free aesthetics for electronics, UAVs, and bicycles.",BZ-107-bolts-titanium.webp
+hex-socket-countersunk-flat-head-bolts,Titanium Hex Socket Countersunk Flat Head Bolts,bolts,bolt,din-7991,ti-gr5|ti-gr2,plain|anod,Flush-mount 90-degree countersunk flat head titanium bolts per DIN 7991 for aerodynamic surfaces and precision machinery.,BZ-108-bolts-titanium.webp
+torx-flange-head-bolts,Titanium Torx Flange Head Bolts,bolts,bolt,iso-7380-2|custom,ti-gr5,plain|anod|pvd,Star-drive Torx flange titanium bolts providing superior torque transfer and anti-cam-out performance for motorsport and defense.,BZ-109-bolts-titanium.webp
+double-end-stud-bolts,Titanium Double End Stud Bolts,bolts,stud,din-938|din-939,ti-gr2|ti-gr5,plain,"Threaded double-end titanium stud bolts per DIN 938 / DIN 939 for high-pressure flanges, heat exchangers, and exhaust manifolds.",BZ-110-bolts-titanium.webp
+12-point-flange-bolts,Titanium 12-Point Flange Bolts,bolts,bolt,din-34800,ti-gr5,plain|anod|pvd,High-tensile 12-point aerospace-style titanium flange bolts engineered for extreme weight reduction and high-torque clamping.,BZ-112-bolts-titanium.webp
+clip-bolts,Clip Bolts,bolts,bolt,jbt-1119,,,Clip Bolts — 1 standard products (JB/T 1119).,
+hex-flange-bolts,Hexagon Flange Bolts,bolts,bolt,gbt-5787|gbt-5789|din-6921,,,"Hexagon Flange Bolts — 3 standard products (GB/T 5787, GB/T 5789, DIN 6921).",
+hex-head-bolts,Hexagon Head Bolts,bolts,bolt,gbt-5782|gbt-5783|gbt-5785|din-931-1|din-933|din-960,,,"Hexagon Head Bolts — 6 standard products (GB/T 5782, GB/T 5783, GB/T 5785, DIN 931-1, DIN 933, DIN 960).",
+u-bolts,U-Bolts,bolts,bolt,jbzq-4321,,,U-Bolts — 1 standard products (JB/ZQ 4321).,
+cross-recessed-screws,Cross Recessed Screws,screws,screw,gbt-818|gbt-819-1|din-965,,,"Cross Recessed Screws — 3 standard products (GB/T 818, GB/T 819.1, DIN 965).",
+hexalobular-screws,Hexalobular Socket Screws,screws,screw,gbt-2671-1|gbt-2671-2|gbt-2672|gbt-2673,,,"Hexalobular Socket Screws — 4 standard products (GB/T 2671.1, GB/T 2671.2, GB/T 2672, GB/T 2673).",
+set-screws,Set Screws,screws,screw,gbt-73|gbt-77|din-551|din-913,,,"Set Screws — 4 standard products (GB/T 73, GB/T 77, DIN 551, DIN 913).",
+slotted-screws,Slotted Screws,screws,screw,gbt-67|gbt-68|din-84|din-85|din-963,,,"Slotted Screws — 5 standard products (GB/T 67, GB/T 68, DIN 84, DIN 85, DIN 963).",
+socket-button-head-screws,Hexagon Socket Button Head Screws,screws,screw,gbt-70-2,,,Hexagon Socket Button Head Screws — 1 standard products (GB/T 70.2).,
+socket-countersunk-screws,Hexagon Socket Countersunk Head Screws,screws,screw,gbt-70-3|din-7991,,,"Hexagon Socket Countersunk Head Screws — 2 standard products (GB/T 70.3, DIN 7991).",
+socket-head-cap-screws,Hexagon Socket Head Cap Screws,screws,screw,gbt-70-1|din-912|din-912-tap,,,"Hexagon Socket Head Cap Screws — 3 standard products (GB/T 70.1, DIN 912, DIN 912 TAP).",
+socket-low-head-screws,Hexagon Socket Low Head Screws,screws,screw,din-6912|din-7984,,,"Hexagon Socket Low Head Screws — 2 standard products (DIN 6912, DIN 7984).",
+acorn-nuts,Acorn Nuts,nuts,nut,gbt-923|din-1587,,,"Acorn Nuts — 2 standard products (GB/T 923, DIN 1587).",
+flange-nuts,Hexagon Flange Nuts,nuts,nut,gbt-6177-1|din-6923,,,"Hexagon Flange Nuts — 2 standard products (GB/T 6177.1, DIN 6923).",
+hex-nuts,Hexagon Nuts,nuts,nut,gbt-6170|din-934,,,"Hexagon Nuts — 2 standard products (GB/T 6170, DIN 934).",
+lock-nuts,Prevailing Torque Lock Nuts,nuts,nut,gbt-6172-2|din-985|din-6927,,,"Prevailing Torque Lock Nuts — 3 standard products (GB/T 6172.2, DIN 985, DIN 6927).",
+thin-nuts,Hexagon Thin Nuts,nuts,nut,gbt-6172-1|din-439-2,,,"Hexagon Thin Nuts — 2 standard products (GB/T 6172.1, DIN 439-2).",
+spring-lock-washers,Spring Lock Washers,washers,washer,gbt-93|din-127,,,"Spring Lock Washers — 2 standard products (GB/T 93, DIN 127).",
+double-end-studs,Double End Studs,studs,stud,gbt-897|gbt-898|gbt-901|din-938|din-939,,,"Double End Studs — 5 standard products (GB/T 897, GB/T 898, GB/T 901, DIN 938, DIN 939).",
+threaded-rods,Threaded Rods,studs,stud,din-975,,,Threaded Rods — 1 standard products (DIN 975).,
+rivets,Rivets,rivets,rivet,gbt-867|gbt-869,,,"Rivets — 2 standard products (GB/T 867, GB/T 869).",

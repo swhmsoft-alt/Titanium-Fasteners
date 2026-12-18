@@ -70,9 +70,6 @@ export const SEMICONDUCTOR_VACUUM: AppPageData = {
 				],
 				cta: { label: 'View cap screw and bolt families', familyId: 'hex-socket-head-cap-bolts' },
 				families: [
-					'hex-socket-head-cap-bolts',
-					'hex-socket-button-head-bolts',
-					'hex-nut',
 				],
 			},
 			{

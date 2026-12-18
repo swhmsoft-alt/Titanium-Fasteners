@@ -131,42 +131,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that hold the clamp force',
 		tiles: [
-			{
-				href: '/products/bolts/hexagon-flange-bolts/',
-				image: '/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp',
-				alt: 'Titanium hexagon flange bolts with integrated washer bases.',
-				label: 'Fasteners',
-				title: 'Titanium Flange Bolts',
-				description:
-					'DIN 6921 flange bolts — one part, one load-spreading face, no separate washer to work loose.',
-			},
-			{
-				href: '/products/bolts/hex-socket-head-cap-bolts/',
-				image: '/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-BZ-106-bolts-titanium.webp',
-				alt: 'Titanium hex socket head cap bolts for serviceable assemblies.',
-				label: 'Fasteners',
-				title: 'Titanium Socket Head Cap Bolts',
-				description:
-					'DIN 912 full thread for joints that are opened and closed again during service.',
-			},
-			{
-				href: '/products/bolts/12-point-flange-bolts/',
-				image: '/images/products/TI-12-POINT-FLANGE-BOLTS-BZ-112-bolts-titanium.webp',
-				alt: 'Titanium 12-point flange bolts for high-torque clamping.',
-				label: 'Fasteners',
-				title: 'Titanium 12-Point Flange Bolts',
-				description:
-					'DIN 34800 high-tensile flange bolts for high-torque clamping at reduced weight.',
-			},
-			{
-				href: '/products/nuts/hex-nut/',
-				image: '/images/products/TI-HEX-NUT-BZ-301-nuts-titanium.webp',
-				alt: 'Titanium hexagon full nuts in Grade 2 and Grade 5.',
-				label: 'Fasteners',
-				title: 'Titanium Hexagon Nuts',
-				description:
-					'DIN 934 full nuts on the clamped side of the joint, cut from the same heat as the bolt.',
-			},
 		],
 	},
 	note: {

@@ -1,0 +1,113 @@
+---
+/**
+ * SpHero — Standard Product 页头（P3-D2）。版式镜像 FamilyHero（旧族页）：
+ * 面包屑 → 左方形主图 + 右 H1 / 标准行 / 描述 / 属性列表 / 双 CTA。
+ * 只展示有证据的字段；图片为目录裁切图，页面下方标注来源与待核验状态。
+ */
+import ProductFigure from '@components/ui/ProductFigure.astro';
+import Button from '@components/ui/Button.astro';
+
+interface Props {
+	title: string;
+	standardLine: string;
+	standardBig?: string;
+	nameZh?: string;
+	description: string;
+	image: string;
+	imageAlt: string;
+	imageNote: string;
+	specs: { label: string; value: string }[];
+	trail: { label: string; href: string }[];
+	pdf?: string;
+}
+
+const { title, standardLine, standardBig = '', nameZh = '', description, image, imageAlt, imageNote, specs, trail, pdf } = Astro.props;
+---
+
+<div class="container-fluid pt-48 pb-29 md:pt-91">
+	<nav class="opacity-100 mb-24 mt-12 text-gray-medium lg:mb-32" aria-label="Breadcrumb">
+		<ol class="flex flex-wrap text-p-l">
+			{
+				trail.map((crumb, i) => (
+					<li class="flex items-center">
+						{i > 0 && (
+							<svg
+								class="h-16 w-16 inline-block fill-gray-medium stroke-gray-medium stroke-[1.75] mx-8 lg:mx-12 mb-4"
+								aria-hidden="true"
+							>
+								<use href="/images/sprite.svg#chevron-right"></use>
+							</svg>
+						)}
+						{i === 0 ? (
+							<a href={crumb.href}>
+								<svg
+									class="h-16 w-16 fill-gray-medium stroke-gray-medium stroke-[2]"
+									aria-hidden="true"
+								>
+									<use href="/images/sprite.svg#home"></use>
+								</svg>
+								<span class="sr-only">{crumb.label}</span>
+							</a>
+						) : i === trail.length - 1 ? (
+							<span aria-current="page">{crumb.label}</span>
+						) : (
+							<a href={crumb.href} class="whitespace-nowrap">
+								{crumb.label}
+							</a>
+						)}
+					</li>
+				))
+			}
+		</ol>
+	</nav>
+
+	<div class="mt-96 flex flex-col gap-32 lg:flex-row">
+		<div class="lg:w-522 lg:flex-none">
+			<slot>
+				{
+					image ? (
+						<ProductFigure src={image} alt={imageAlt} priority={true} class="aspect-square w-full" />
+					) : (
+						<div class="flex aspect-square w-full items-center justify-center rounded-lg border border-blue-light text-p-s text-gray-medium">
+							Image pending
+						</div>
+					)
+				}
+				{imageNote && <p class="mt-8 text-p-s text-gray-medium">{imageNote}</p>}
+			</slot>
+		</div>
+
+		<div class="lg:min-w-0 lg:flex-1">
+			{standardBig && <p class="mb-8 text-h3 font-normal text-blue lg:mb-12">{standardBig}</p>}
+			{nameZh && <p class="mb-12 text-h5 text-gray-dark lg:mb-16">{nameZh}</p>}
+
+			<h1 class="text-h4 mb-12 font-normal text-blue-dark3 lg:mb-16">{title}</h1>
+
+			<p class="mb-8 text-p-s font-bold text-gray lg:mb-16">{standardLine}</p>
+
+			<p class="mb-24 text-p text-gray">{description}</p>
+
+			<ul class="flex flex-col gap-15 text-p text-gray">
+				{
+					specs.map((spec) => (
+						<li class="flex items-baseline">
+							<span class="w-244 shrink-0 text-gray-medium">{spec.label}</span>
+							<span>{spec.value}</span>
+						</li>
+					))
+				}
+			</ul>
+
+			<div class="mt-40 flex flex-wrap gap-16">
+				<Button variant="primary" href="#inquiry">Request a quote</Button>
+				{
+					pdf && (
+						<Button variant="secondary" href={pdf}>
+							Download specification
+						</Button>
+					)
+				}
+			</div>
+		</div>
+	</div>
+</div>

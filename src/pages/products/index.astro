@@ -16,6 +16,13 @@ import CategoryCardRail from '@components/sections/category/CategoryCardRail.ast
 import ProductGrid from '@components/sections/category/ProductGrid.astro';
 import { SITE } from '@config/site';
 import { ALL_PRODUCTS, FILTER_GROUPS, HAS_PUBLISHED, PRODUCT_ROUTE_BASE } from '@data/products';
+import { buildCatalogCollection } from '@lib/catalog-cards';
+
+const {
+	items: catalogItems,
+	familyCount,
+	productCount,
+} = buildCatalogCollection(ALL_PRODUCTS);
 
 const currentPathname = Astro.url.pathname;
 const canonicalPath = PRODUCT_ROUTE_BASE;
@@ -33,7 +40,7 @@ const jsonLd = [
 		url: new URL(canonicalPath, SITE.url).href,
 		mainEntity: {
 			'@type': 'ItemList',
-			itemListElement: ALL_PRODUCTS.map((p, i) => ({
+			itemListElement: catalogItems.map((p, i) => ({
 				'@type': 'ListItem',
 				position: i + 1,
 				name: p.title,
@@ -133,9 +140,12 @@ const jsonLd = [
 
 			<div class="md:pt-20 lg:pt-24">
 				<ProductGrid
-					products={ALL_PRODUCTS}
+					products={catalogItems}
 					filterGroups={FILTER_GROUPS}
-					productCount={ALL_PRODUCTS.length}
+					productCount={catalogItems.length}
+					counts={{ families: familyCount, products: productCount }}
+					paginate
+					pageSize={21}
 				/>
 			</div>
 		</div>

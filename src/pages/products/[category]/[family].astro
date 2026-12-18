@@ -35,6 +35,7 @@ import {
 	familyPath,
 	type Family,
 } from '@data/products';
+import { spsByFamily, spPath } from '@data/products/standard-products';
 
 export function getStaticPaths() {
 	/* draft 也出页面（内网/预览可用），但输出 noindex —— 不进索引、不被 canonical
@@ -62,6 +63,31 @@ const category = CATEGORIES.find((c) => c.id === family.category);
 
 /** 变体的尺寸属性 —— 参数定义（不含 thread/length，它们进 name）。 */
 const variantParams = params.filter((p) => p.param !== 'thread' && p.param !== 'length');
+
+/* P3-D：本族的 Standard Product 列表（page=yes）—— 新目录的页面单位 */
+const spList = spsByFamily(family.family_id)
+	.filter((s) => s.page === 'yes')
+	.sort((a, b) => Number(a.order) - Number(b.order));
+
+/* ── SEO：Family 标题不带标准号；描述使用聚合规格范围 ── */
+const familyNameEn =
+	family.name
+		.replace(/^Titanium\s+/i, '')
+		.replace(/\s+/g, ' ')
+		.trim() || family.name;
+const seoThreads = [
+	...new Set(
+		rows
+			.map((r) => (r.thread ?? '').replace(/[()]/g, '').trim())
+			.filter((t) => /^M\d+(?:\.\d+)?$/.test(t)),
+	),
+].sort((a, b) => Number.parseFloat(a.slice(1)) - Number.parseFloat(b.slice(1)));
+const seoSizeRange =
+	seoThreads.length > 1
+		? `${seoThreads[0]}–${seoThreads[seoThreads.length - 1]}`
+		: seoThreads[0] ?? 'M1–M36';
+const title = `Titanium ${familyNameEn} | Custom & Standard Manufacturer`;
+const description = `Source factory for Titanium ${familyNameEn} in Grade 2 & Grade 5 (Ti-6Al-4V). Selection guide, standard & custom CNC specs (${seoSizeRange}), and EN 10204 3.1 MTC.`;
 
 const jsonLd = [
 	{
@@ -119,8 +145,8 @@ const jsonLd = [
 ---
 
 <BaseLayout
-	title={family.seo_title || family.name}
-	description={family.seo_description || family.description}
+	title={title}
+	description={description}
 	canonicalPath={canonicalPath}
 	jsonLd={jsonLd}
 >
@@ -131,6 +157,23 @@ const jsonLd = [
 
 	<main id="main">
 		<FamilyHero family={family} canonicalPath={canonicalPath} />
+		{
+			spList.length > 0 && (
+				<section class="container-fluid mb-32 lg:mb-40">
+					<h2 class="text-h5 mb-16 font-normal text-blue-dark3">Standard products in this family</h2>
+					<ul class="grid gap-16 sm:grid-cols-2 lg:grid-cols-3">
+						{spList.map((sp) => (
+							<li class="rounded-lg border border-blue-light p-16">
+								<a href={spPath(sp.category, sp.family_id, sp.sp_id)} class="text-button text-blue-dark3 hover:underline">
+									{sp.standard_number} {sp.standard_revision ? `(${sp.standard_revision})` : ''}
+								</a>
+								<p class="mt-8 text-p-s text-gray">{sp.name_en}</p>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
 		<FamilySpecTable family={family} />
 		<FamilyInquiry family={family} canonicalPath={canonicalPath} />
 	</main>

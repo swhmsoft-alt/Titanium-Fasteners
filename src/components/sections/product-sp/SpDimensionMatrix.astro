@@ -1,0 +1,149 @@
+---
+/**
+ * SpDimensionMatrix — 尺寸矩阵表（客户呈现，BOZE 目录）。
+ *
+ * 两种排版（按数据形态自动切换，互不影响）：
+ *  - flat：数据行自带 parameter（校对后的规格表）。左侧前置列拆为
+ *    Symbol | 中间列 | Parameter，逐行独立渲染，不做分组跨列，避免串行。
+ *    中间列按数据内容自动判定：grade → 「Grade」，type → 「Type / Note」，两者混合 → 「Grade / Type」。
+ *  - legacy：OCR 几何还原数据。按「参数（符号 + 参数名）→ 子行」分组，
+ *    分组标题独占一行（colspan），子行落到 Parameter / Row 两列。
+ *
+ * 缺省单元格统一渲染为 "-"。列头即询盘入口：与 InquiryForm.readSpec 的键名对齐。
+ */
+interface MatrixRow {
+	symbol: string;
+	label: string;
+	sub: string;
+	grade?: string;
+	type?: string;
+	parameter?: string;
+	symbol_pending: boolean;
+	values: string[];
+}
+interface Props {
+	spName: string;
+	standard?: string;
+	threads: string[];
+	rows: MatrixRow[];
+}
+const { spName, standard = '', threads, rows } = Astro.props;
+/* 列头即询盘入口：与 InquiryForm.readSpec 的键名（standard / thread）对齐 */
+const inquiryHref = (thread: string) => {
+	const q = new URLSearchParams();
+	if (standard) q.set('standard', standard);
+	q.set('thread', thread);
+	return `#inquiry?${q.toString()}`;
+};
+
+/* flat：每行都带 parameter → 三列前置（Symbol | 中间列 | Parameter） */
+const flat = rows.length > 0 && rows.every((r) => typeof r.parameter === 'string');
+/* 中间列内容判定：grade（等级，如 DIN 931）/ type（牙型·头型，如 DIN 912）
+   / 两者混合（如 DIN 960：Fine 1 牙型 + Grade A 等级 → 「Grade / Type」）；混合列取先 grade 后 type。 */
+const hasGrade = flat && rows.every((r) => typeof r.grade === 'string');
+const hasType = flat && rows.every((r) => typeof r.type === 'string');
+const hasBoth = flat && rows.every((r) => typeof r.grade === 'string' && typeof r.type === 'string');
+const midHeader = hasBoth ? 'Grade / Type' : hasGrade ? 'Grade' : hasType ? 'Type / Note' : '';
+const midValue = (r: MatrixRow) => (hasBoth ? r.grade || r.type : hasGrade ? r.grade : hasType ? r.type : '');
+
+type Group = { key: string; symbol: string; label: string; rows: MatrixRow[] };
+const groups: Group[] = [];
+if (!flat) {
+	for (const r of rows) {
+		const key = `${r.symbol}|${r.label}`;
+		if (groups.length && groups[groups.length - 1].key === key) {
+			groups[groups.length - 1].rows.push(r);
+		} else {
+			groups.push({ key, symbol: r.symbol, label: r.label, rows: [r] });
+		}
+	}
+}
+const hasPlaceholder = threads.some((t) => t === 'M?');
+const hasDash = flat ? false : rows.some((r) => r.symbol_pending || !r.label);
+/* flat：空单元格渲染为 "-"，需注明含义（该标准未规定此尺寸/等级） */
+const hasEmpty = flat && rows.some((r) => r.values.some((v) => v === '' || v === undefined || v === null));
+const cols = threads.length + 3;
+const dash = '-';
+const cell = (v: string | undefined) => (v === undefined || v === null || v === '' ? dash : v);
+---
+
+<section class="container-fluid mb-48 lg:mb-56" aria-label="Dimensions">
+	<div class="mb-12 flex flex-wrap items-baseline gap-12">
+		<h2 class="text-lead text-blue-dark2">Dimensions</h2>
+		<span class="text-p-s text-gray-medium">by thread size · {spName}</span>
+	</div>
+
+	<div class="overflow-x-auto rounded-lg border border-blue-light">
+		<table class="w-full min-w-[720px] border-collapse text-p-s">
+			<thead>
+				<tr class="bg-blue-light/40 text-left">
+					<th class="sticky left-0 bg-white px-12 py-8 font-bold">Symbol</th>
+					{flat ? <th class="px-12 py-8 font-bold">{midHeader}</th> : <th class="px-12 py-8 font-bold">Parameter</th>}
+					{flat ? <th class="px-12 py-8 font-bold">Parameter</th> : <th class="px-12 py-8 font-bold">Row</th>}
+					{threads.map((t) => (
+						<th class="whitespace-nowrap px-12 py-8 text-center font-bold">
+							{t === 'M?' ? (
+								t
+							) : (
+								<a href={inquiryHref(t)} class="underline decoration-dotted underline-offset-2 hover:text-blue" title={`Request a quote for ${t}`}>{t}</a>
+							)}
+						</th>
+					))}
+				</tr>
+			</thead>
+			<tbody>
+				{flat
+					? rows.map((r) => (
+							<tr class="border-t border-blue-light">
+								<td class="sticky left-0 bg-white px-12 py-8 font-bold italic">{r.symbol || dash}</td>
+								<td class="whitespace-nowrap px-12 py-8">{midValue(r) || dash}</td>
+								<td class="whitespace-nowrap px-12 py-8">{r.parameter || dash}</td>
+								{threads.map((_, i) => (
+									<td class="whitespace-nowrap px-12 py-8 text-center">{cell(r.values[i])}</td>
+								))}
+							</tr>
+						))
+					: groups.map((g) => (
+							<Fragment>
+								{g.rows.length > 1 && (
+									<tr class="border-t border-blue-light bg-blue-light/20">
+										<td class="sticky left-0 bg-blue-light/20 px-12 py-8 font-bold italic">
+											{g.symbol || '—'}
+										</td>
+										<td class="px-12 py-8 font-bold" colspan={cols - 1}>
+											{g.label || '—'}
+										</td>
+									</tr>
+								)}
+								{g.rows.map((r) => (
+									<tr class="border-t border-blue-light">
+										<td class="sticky left-0 bg-white px-12 py-8 font-bold italic">
+											{g.rows.length > 1 ? r.symbol || '' : r.symbol || '—'}
+										</td>
+										<td class="whitespace-nowrap px-12 py-8">
+											{g.rows.length > 1 ? r.sub || '' : r.label || r.sub || '—'}
+										</td>
+										<td class="whitespace-nowrap px-12 py-8 text-gray-medium">
+											{g.rows.length > 1 ? (g.label ? '' : r.sub || '') : r.sub || ''}
+										</td>
+										{threads.map((_, i) => (
+											<td class="whitespace-nowrap px-12 py-8 text-center">{r.values[i] || '–'}</td>
+										))}
+									</tr>
+								))}
+							</Fragment>
+						))}
+			</tbody>
+		</table>
+	</div>
+
+	{
+		(hasPlaceholder || hasDash || hasEmpty) && (
+			<ul class="mt-8 list-disc pl-16 text-p-s text-gray-medium">
+				{hasPlaceholder && <li>“M?” marks a thread size to be confirmed with your quotation.</li>}
+				{hasDash && <li>“—” marks a symbol that is confirmed with your quotation.</li>}
+				{hasEmpty && <li>“-” marks a value this standard does not specify for that thread size.</li>}
+			</ul>
+		)
+	}
+</section>

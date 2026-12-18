@@ -139,42 +139,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that hold an electrical assembly together',
 		tiles: [
-			{
-				href: '/products/screws/hex-socket-head-cap-screw/',
-				image: '/images/products/TI-HEX-SOCKET-HEAD-CAP-SCREW-BZ-201-screws-titanium.webp',
-				alt: 'Titanium hexagon socket head cap screws for enclosure assembly.',
-				label: 'Fasteners',
-				title: 'Titanium Socket Head Cap Screws',
-				description:
-					'DIN 912 full thread for housings and covers that are opened and closed during service.',
-			},
-			{
-				href: '/products/screws/countersunk-head-cap-screws/',
-				image: '/images/products/TI-COUNTERSUNK-HEAD-CAP-SCREWS-BZ-202-screws-titanium.webp',
-				alt: 'Titanium countersunk head cap screws for flush enclosure covers.',
-				label: 'Fasteners',
-				title: 'Titanium Countersunk Head Cap Screws',
-				description:
-					'DIN 7991 90-degree flat head — a flush cover with no protruding fastener head.',
-			},
-			{
-				href: '/products/bolts/hexagon-flange-bolts/',
-				image: '/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp',
-				alt: 'Titanium hexagon flange bolts with integrated washer bases.',
-				label: 'Fasteners',
-				title: 'Titanium Flange Bolts',
-				description:
-					'DIN 6921 flange bolts for heat sinks and cold plates, where the contact face has to be flat.',
-			},
-			{
-				href: '/products/bolts/double-end-stud-bolts/',
-				image: '/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp',
-				alt: 'Titanium double end stud bolts for chassis and rack mounting.',
-				label: 'Fasteners',
-				title: 'Titanium Double End Stud Bolts',
-				description:
-					'DIN 938 and DIN 939 studs for chassis and rack mounting installed from one side.',
-			},
 		],
 	},
 	note: {

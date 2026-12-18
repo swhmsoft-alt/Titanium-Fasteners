@@ -17,31 +17,43 @@ export function categoryPath(id: string): string {
 export const CATEGORY_CARDS: CategoryCardView[] = [
 	{
 		"title": "Screws",
-		"products": 2,
+		"families": 6,
+		"products": 11,
 		"href": "/products/screws/",
 		"image": "/images/category/titanium-screws-category-hero.webp",
 		"alt": "Screws"
 	},
 	{
 		"title": "Bolts",
-		"products": 11,
+		"families": 2,
+		"products": 4,
 		"href": "/products/bolts/",
 		"image": "/images/category/titanium-bolts-category-hero.webp",
 		"alt": "Bolts"
 	},
 	{
 		"title": "Nuts",
-		"products": 1,
+		"families": 5,
+		"products": 6,
 		"href": "/products/nuts/",
 		"image": "/images/category/titanium-nuts-category-hero.webp",
 		"alt": "Nuts"
 	},
 	{
 		"title": "Washers",
-		"products": 1,
+		"families": 2,
+		"products": 3,
 		"href": "/products/washers/",
 		"image": "/images/category/titanium-washers-category-hero.webp",
 		"alt": "Washers"
+	},
+	{
+		"title": "Studs & Threaded Rods",
+		"families": 2,
+		"products": 3,
+		"href": "/products/studs/",
+		"image": "/images/products/TI-DOUBLE-END-STUDS-product_photo.webp",
+		"alt": "Studs & Threaded Rods"
 	}
 ];
 
@@ -51,36 +63,72 @@ export const FILTER_GROUPS: FilterGroupView[] = [
 		"label": "Standard",
 		"options": [
 			{
-				"id": "custom",
-				"label": "Custom / non-standard"
-			},
-			{
 				"id": "din-125",
 				"label": "DIN 125"
 			},
 			{
-				"id": "din-34800",
-				"label": "DIN 34800"
+				"id": "din-127",
+				"label": "DIN 127"
+			},
+			{
+				"id": "din-1587",
+				"label": "DIN 1587"
+			},
+			{
+				"id": "din-439-2",
+				"label": "DIN 439-2"
+			},
+			{
+				"id": "din-551",
+				"label": "DIN 551"
+			},
+			{
+				"id": "din-6912",
+				"label": "DIN 6912"
 			},
 			{
 				"id": "din-6921",
 				"label": "DIN 6921"
 			},
 			{
-				"id": "din-7380",
-				"label": "DIN 7380"
+				"id": "din-6923",
+				"label": "DIN 6923"
+			},
+			{
+				"id": "din-6927",
+				"label": "DIN 6927"
+			},
+			{
+				"id": "din-7984",
+				"label": "DIN 7984"
 			},
 			{
 				"id": "din-7991",
 				"label": "DIN 7991"
 			},
 			{
+				"id": "din-84",
+				"label": "DIN 84"
+			},
+			{
+				"id": "din-85",
+				"label": "DIN 85"
+			},
+			{
 				"id": "din-912",
 				"label": "DIN 912"
 			},
 			{
-				"id": "din-931",
-				"label": "DIN 931"
+				"id": "din-912-tap",
+				"label": "DIN 912 TAP"
+			},
+			{
+				"id": "din-913",
+				"label": "DIN 913"
+			},
+			{
+				"id": "din-931-1",
+				"label": "DIN 931-1"
 			},
 			{
 				"id": "din-933",
@@ -99,8 +147,24 @@ export const FILTER_GROUPS: FilterGroupView[] = [
 				"label": "DIN 939"
 			},
 			{
-				"id": "iso-7380-2",
-				"label": "ISO 7380-2"
+				"id": "din-960",
+				"label": "DIN 960"
+			},
+			{
+				"id": "din-963",
+				"label": "DIN 963"
+			},
+			{
+				"id": "din-965",
+				"label": "DIN 965"
+			},
+			{
+				"id": "din-975",
+				"label": "DIN 975"
+			},
+			{
+				"id": "din-985",
+				"label": "DIN 985"
 			}
 		]
 	},
@@ -133,44 +197,7 @@ export const FILTER_GROUPS: FilterGroupView[] = [
 	{
 		"id": "thread",
 		"label": "Thread",
-		"options": [
-			{
-				"id": "M10",
-				"label": "M10"
-			},
-			{
-				"id": "M12",
-				"label": "M12"
-			},
-			{
-				"id": "M16",
-				"label": "M16"
-			},
-			{
-				"id": "M20",
-				"label": "M20"
-			},
-			{
-				"id": "M3",
-				"label": "M3"
-			},
-			{
-				"id": "M4",
-				"label": "M4"
-			},
-			{
-				"id": "M5",
-				"label": "M5"
-			},
-			{
-				"id": "M6",
-				"label": "M6"
-			},
-			{
-				"id": "M8",
-				"label": "M8"
-			}
-		]
+		"options": []
 	},
 	{
 		"id": "material",
@@ -191,203 +218,169 @@ export const FILTER_GROUPS: FilterGroupView[] = [
 		"label": "Surface",
 		"options": [
 			{
-				"id": "anod",
-				"label": "Anodizing"
-			},
-			{
 				"id": "passivated",
 				"label": "Passivated"
 			},
 			{
 				"id": "plain",
 				"label": "Plain"
-			},
-			{
-				"id": "pvd",
-				"label": "PVD"
 			}
 		]
 	},
 	{
 		"id": "length",
 		"label": "Length (mm)",
-		"options": [
-			{
-				"id": "6",
-				"label": "6"
-			},
-			{
-				"id": "8",
-				"label": "8"
-			},
-			{
-				"id": "10",
-				"label": "10"
-			},
-			{
-				"id": "12",
-				"label": "12"
-			},
-			{
-				"id": "15",
-				"label": "15"
-			},
-			{
-				"id": "16",
-				"label": "16"
-			},
-			{
-				"id": "20",
-				"label": "20"
-			},
-			{
-				"id": "25",
-				"label": "25"
-			},
-			{
-				"id": "30",
-				"label": "30"
-			},
-			{
-				"id": "35",
-				"label": "35"
-			},
-			{
-				"id": "40",
-				"label": "40"
-			},
-			{
-				"id": "45",
-				"label": "45"
-			},
-			{
-				"id": "50",
-				"label": "50"
-			},
-			{
-				"id": "60",
-				"label": "60"
-			},
-			{
-				"id": "65",
-				"label": "65"
-			},
-			{
-				"id": "80",
-				"label": "80"
-			},
-			{
-				"id": "100",
-				"label": "100"
-			},
-			{
-				"id": "120",
-				"label": "120"
-			}
-		]
+		"options": []
 	}
 ];
 
 export const ALL_PRODUCTS: ProductCardView[] = [
 	{
-		"sku": "TI-HEX-SOCKET-HEAD-CAP-SCREW",
+		"sku": "TI-HEX-FLANGE-BOLTS",
 		"standards": [
-			"DIN 912"
+			"DIN 6921"
 		],
-		"title": "Titanium Hex Socket Head Cap Screws Full Thread",
-		"href": "/products/screws/hex-socket-head-cap-screw/",
-		"image": "/images/products/TI-HEX-SOCKET-HEAD-CAP-SCREW-BZ-201-screws-titanium.webp",
-		"alt": "Titanium Hex Socket Head Cap Screws Full Thread",
-		"description": "Hexagon socket head cap screws full thread per DIN 912 for aerospace and medical applications.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Anodizing / Plain",
+		"title": "Hexagon Flange Bolts",
+		"href": "/products/bolts/hex-flange-bolts/",
+		"image": "/images/products/TI-HEX-FLANGE-BOLTS-din-6921-product_photo.webp",
+		"alt": "Hexagon Flange Bolts",
+		"description": "Hexagon Flange Bolts — 1 standard products (DIN 6921).",
+		"material": "",
 		"status": "published",
 		"filters": {
 			"standard": [
-				"din-912"
+				"din-6921"
 			],
 			"type": [
-				"screw"
+				"bolt"
 			],
-			"thread": [
-				"M4",
-				"M5",
-				"M6",
-				"M8",
-				"M10"
-			],
-			"material": [
-				"ti-gr5",
-				"ti-gr2"
-			],
-			"finish": [
-				"anod",
-				"plain"
-			],
-			"length": [
-				"6",
-				"8",
-				"10",
-				"12",
-				"16",
-				"20",
-				"25",
-				"30",
-				"35",
-				"40",
-				"50",
-				"60",
-				"80"
-			]
-		}
-	},
-	{
-		"sku": "TI-HEX-NUT",
-		"standards": [
-			"DIN 934"
-		],
-		"title": "Titanium Hexagon Full Nuts",
-		"href": "/products/nuts/hex-nut/",
-		"image": "/images/products/TI-HEX-NUT-BZ-301-nuts-titanium.webp",
-		"alt": "Titanium Hexagon Full Nuts",
-		"description": "Hexagon nuts style 1 per DIN 934 for high temperature applications.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-934"
-			],
-			"type": [
-				"nut"
-			],
-			"thread": [
-				"M4",
-				"M5",
-				"M6",
-				"M8",
-				"M10",
-				"M12"
-			],
-			"material": [
-				"ti-gr5",
-				"ti-gr2"
-			],
-			"finish": [
-				"plain"
-			],
+			"thread": [],
+			"material": [],
+			"finish": [],
 			"length": []
 		}
 	},
 	{
-		"sku": "TI-COUNTERSUNK-HEAD-CAP-SCREWS",
+		"sku": "TI-HEX-HEAD-BOLTS",
+		"standards": [
+			"DIN 931-1",
+			"DIN 933",
+			"DIN 960"
+		],
+		"title": "Hexagon Head Bolts",
+		"href": "/products/bolts/hex-head-bolts/",
+		"image": "/images/products/TI-HEX-HEAD-BOLTS-FULLY-THREADED-BZ-102-bolts-titanium.webp",
+		"alt": "Hexagon Head Bolts",
+		"description": "Hexagon Head Bolts — 3 standard products (DIN 931-1, DIN 933, DIN 960).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-931-1",
+				"din-933",
+				"din-960"
+			],
+			"type": [
+				"bolt"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-CROSS-RECESSED-SCREWS",
+		"standards": [
+			"DIN 965"
+		],
+		"title": "Cross Recessed Screws",
+		"href": "/products/screws/cross-recessed-screws/",
+		"image": "/images/products/TI-CROSS-RECESSED-SCREWS-product_photo.webp",
+		"alt": "Cross Recessed Screws",
+		"description": "Cross Recessed Screws — 1 standard products (DIN 965).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-965"
+			],
+			"type": [
+				"screw"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-SET-SCREWS",
+		"standards": [
+			"DIN 551",
+			"DIN 913"
+		],
+		"title": "Set Screws",
+		"href": "/products/screws/set-screws/",
+		"image": "/images/products/TI-SET-SCREWS-din-913-product_photo.webp",
+		"alt": "Set Screws",
+		"description": "Set Screws — 2 standard products (DIN 551, DIN 913).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-551",
+				"din-913"
+			],
+			"type": [
+				"screw"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-SLOTTED-SCREWS",
+		"standards": [
+			"DIN 84",
+			"DIN 85",
+			"DIN 963"
+		],
+		"title": "Slotted Screws",
+		"href": "/products/screws/slotted-screws/",
+		"image": "/images/products/TI-SLOTTED-SCREWS-din-963-product_photo.webp",
+		"alt": "Slotted Screws",
+		"description": "Slotted Screws — 3 standard products (DIN 84, DIN 85, DIN 963).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-84",
+				"din-85",
+				"din-963"
+			],
+			"type": [
+				"screw"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-SOCKET-COUNTERSUNK-SCREWS",
 		"standards": [
 			"DIN 7991"
 		],
-		"title": "Titanium Countersunk Head Cap Screws",
-		"href": "/products/screws/countersunk-head-cap-screws/",
-		"image": "/images/products/TI-COUNTERSUNK-HEAD-CAP-SCREWS-BZ-202-screws-titanium.webp",
-		"alt": "Titanium Countersunk Head Cap Screws",
-		"description": "Hexagon socket countersunk head screws 90 degrees flat head per DIN 7991 for flush mounting without protruding heads.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Plain / Anodizing",
+		"title": "Hexagon Socket Countersunk Head Screws",
+		"href": "/products/screws/socket-countersunk-screws/",
+		"image": "/images/products/TI-SOCKET-COUNTERSUNK-SCREWS-din-7991-product_photo.webp",
+		"alt": "Hexagon Socket Countersunk Head Screws",
+		"description": "Hexagon Socket Countersunk Head Screws — 1 standard products (DIN 7991).",
+		"material": "",
 		"status": "published",
 		"filters": {
 			"standard": [
@@ -396,65 +389,268 @@ export const ALL_PRODUCTS: ProductCardView[] = [
 			"type": [
 				"screw"
 			],
-			"thread": [
-				"M4",
-				"M5",
-				"M6",
-				"M8"
-			],
-			"material": [
-				"ti-gr5"
-			],
-			"finish": [
-				"plain",
-				"anod"
-			],
-			"length": [
-				"10",
-				"16",
-				"20",
-				"25"
-			]
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
 		}
 	},
 	{
-		"sku": "TI-HEX-HEAD-BOLTS-FULLY-THREADED",
+		"sku": "TI-SOCKET-HEAD-CAP-SCREWS",
 		"standards": [
-			"DIN 933"
+			"DIN 912",
+			"DIN 912 TAP"
 		],
-		"title": "Hex Head Bolts Fully Threaded",
-		"href": "/products/bolts/hex-head-bolts-fully-threaded/",
-		"image": "/images/products/TI-HEX-HEAD-BOLTS-FULLY-THREADED-BZ-102-bolts-titanium.webp",
-		"alt": "Hex Head Bolts Fully Threaded",
-		"description": "Hexagon head bolts fully threaded per DIN 933 for structural and industrial clamping applications.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Plain / Anodizing",
+		"title": "Hexagon Socket Head Cap Screws",
+		"href": "/products/screws/socket-head-cap-screws/",
+		"image": "/images/products/TI-SOCKET-HEAD-CAP-SCREWS-din-912-product_photo.webp",
+		"alt": "Hexagon Socket Head Cap Screws",
+		"description": "Hexagon Socket Head Cap Screws — 2 standard products (DIN 912, DIN 912 TAP).",
+		"material": "",
 		"status": "published",
 		"filters": {
 			"standard": [
-				"din-933"
+				"din-912",
+				"din-912-tap"
 			],
 			"type": [
-				"bolt"
+				"screw"
 			],
-			"thread": [
-				"M6",
-				"M8",
-				"M10",
-				"M12"
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-SOCKET-LOW-HEAD-SCREWS",
+		"standards": [
+			"DIN 6912",
+			"DIN 7984"
+		],
+		"title": "Hexagon Socket Low Head Screws",
+		"href": "/products/screws/socket-low-head-screws/",
+		"image": "",
+		"alt": "Hexagon Socket Low Head Screws",
+		"description": "Hexagon Socket Low Head Screws — 2 standard products (DIN 6912, DIN 7984).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-6912",
+				"din-7984"
 			],
-			"material": [
-				"ti-gr5"
+			"type": [
+				"screw"
 			],
-			"finish": [
-				"plain",
-				"anod"
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-ACORN-NUTS",
+		"standards": [
+			"DIN 1587"
+		],
+		"title": "Acorn Nuts",
+		"href": "/products/nuts/acorn-nuts/",
+		"image": "",
+		"alt": "Acorn Nuts",
+		"description": "Acorn Nuts — 1 standard products (DIN 1587).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-1587"
 			],
-			"length": [
-				"20",
-				"30",
-				"40",
-				"50"
-			]
+			"type": [
+				"nut"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-FLANGE-NUTS",
+		"standards": [
+			"DIN 6923"
+		],
+		"title": "Hexagon Flange Nuts",
+		"href": "/products/nuts/flange-nuts/",
+		"image": "/images/products/TI-FLANGE-NUTS-product_photo.webp",
+		"alt": "Hexagon Flange Nuts",
+		"description": "Hexagon Flange Nuts — 1 standard products (DIN 6923).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-6923"
+			],
+			"type": [
+				"nut"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-HEX-NUTS",
+		"standards": [
+			"DIN 934"
+		],
+		"title": "Hexagon Nuts",
+		"href": "/products/nuts/hex-nuts/",
+		"image": "/images/products/TI-HEX-NUTS-din-934-product_photo.webp",
+		"alt": "Hexagon Nuts",
+		"description": "Hexagon Nuts — 1 standard products (DIN 934).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-934"
+			],
+			"type": [
+				"nut"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-LOCK-NUTS",
+		"standards": [
+			"DIN 985",
+			"DIN 6927"
+		],
+		"title": "Prevailing Torque Lock Nuts",
+		"href": "/products/nuts/lock-nuts/",
+		"image": "/images/products/TI-LOCK-NUTS-product_photo.webp",
+		"alt": "Prevailing Torque Lock Nuts",
+		"description": "Prevailing Torque Lock Nuts — 2 standard products (DIN 985, DIN 6927).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-985",
+				"din-6927"
+			],
+			"type": [
+				"nut"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-THIN-NUTS",
+		"standards": [
+			"DIN 439-2"
+		],
+		"title": "Hexagon Thin Nuts",
+		"href": "/products/nuts/thin-nuts/",
+		"image": "/images/products/TI-THIN-NUTS-product_photo.webp",
+		"alt": "Hexagon Thin Nuts",
+		"description": "Hexagon Thin Nuts — 1 standard products (DIN 439-2).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-439-2"
+			],
+			"type": [
+				"nut"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-SPRING-LOCK-WASHERS",
+		"standards": [
+			"DIN 127"
+		],
+		"title": "Spring Lock Washers",
+		"href": "/products/washers/spring-lock-washers/",
+		"image": "/images/products/TI-SPRING-LOCK-WASHERS-product_photo.webp",
+		"alt": "Spring Lock Washers",
+		"description": "Spring Lock Washers — 1 standard products (DIN 127).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-127"
+			],
+			"type": [
+				"washer"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-DOUBLE-END-STUDS",
+		"standards": [
+			"DIN 938",
+			"DIN 939"
+		],
+		"title": "Double End Studs",
+		"href": "/products/studs/double-end-studs/",
+		"image": "/images/products/TI-DOUBLE-END-STUDS-product_photo.webp",
+		"alt": "Double End Studs",
+		"description": "Double End Studs — 2 standard products (DIN 938, DIN 939).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-938",
+				"din-939"
+			],
+			"type": [
+				"stud"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
+		}
+	},
+	{
+		"sku": "TI-THREADED-RODS",
+		"standards": [
+			"DIN 975"
+		],
+		"title": "Threaded Rods",
+		"href": "/products/studs/threaded-rods/",
+		"image": "",
+		"alt": "Threaded Rods",
+		"description": "Threaded Rods — 1 standard products (DIN 975).",
+		"material": "",
+		"status": "published",
+		"filters": {
+			"standard": [
+				"din-975"
+			],
+			"type": [
+				"stud"
+			],
+			"thread": [],
+			"material": [],
+			"finish": [],
+			"length": []
 		}
 	},
 	{
@@ -464,7 +660,7 @@ export const ALL_PRODUCTS: ProductCardView[] = [
 		],
 		"title": "Titanium Plain Washers",
 		"href": "/products/washers/plain-washers/",
-		"image": "/images/products/TI-PLAIN-WASHERS-BZ-401-washers-titanium.webp",
+		"image": "/images/products/TI-PLAIN-WASHERS-din-125-1-product_photo.webp",
 		"alt": "Titanium Plain Washers",
 		"description": "Plain washers form A per DIN 125 and ISO 7089 for titanium fastening in chemical and marine environments.",
 		"material": "Titanium Grade 2 (CP-Ti) / Titanium Grade 5 (Ti-6Al-4V) / Plain / Passivated",
@@ -486,442 +682,6 @@ export const ALL_PRODUCTS: ProductCardView[] = [
 				"passivated"
 			],
 			"length": []
-		}
-	},
-	{
-		"sku": "TI-HEX-SOCKET-HEAD-CAP-BOLTS-FULL-THREAD",
-		"standards": [
-			"DIN 912"
-		],
-		"title": "Titanium Hex Socket Head Cap Bolts Full Thread",
-		"href": "/products/bolts/hex-socket-head-cap-bolts-full-thread/",
-		"image": "/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-FULL-THREAD-BZ-101-bolts-titanium.webp",
-		"alt": "Titanium Hex Socket Head Cap Bolts Full Thread",
-		"description": "Hexagon socket head cap bolts full thread per DIN 912 for aerospace and medical applications.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-912"
-			],
-			"type": [
-				"bolt"
-			],
-			"thread": [
-				"M4",
-				"M5"
-			],
-			"material": [
-				"ti-gr5",
-				"ti-gr2"
-			],
-			"finish": [
-				"plain",
-				"anod"
-			],
-			"length": [
-				"10",
-				"12",
-				"16"
-			]
-		}
-	},
-	{
-		"sku": "TI-HEXAGON-HEAD-BOLTS-FULL-THREAD",
-		"standards": [
-			"DIN 933"
-		],
-		"title": "Titanium Hexagon Head Bolts Full Thread",
-		"href": "/products/bolts/hexagon-head-bolts-full-thread/",
-		"image": "/images/products/TI-HEXAGON-HEAD-BOLTS-FULL-THREAD-BZ-103-bolts-titanium.webp",
-		"alt": "Titanium Hexagon Head Bolts Full Thread",
-		"description": "Full thread hexagon head titanium bolts per DIN 933 / ISO 4017 for chemical processing, marine, and general industrial assemblies.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing / PVD",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-933"
-			],
-			"type": [
-				"bolt"
-			],
-			"thread": [
-				"M4",
-				"M6",
-				"M8",
-				"M10",
-				"M12",
-				"M16"
-			],
-			"material": [
-				"ti-gr5",
-				"ti-gr2"
-			],
-			"finish": [
-				"plain",
-				"anod",
-				"pvd"
-			],
-			"length": [
-				"10",
-				"20",
-				"25",
-				"30",
-				"40",
-				"50"
-			]
-		}
-	},
-	{
-		"sku": "TI-HEXAGON-HEAD-BOLTS-PARTIAL-THREAD",
-		"standards": [
-			"DIN 931"
-		],
-		"title": "Titanium Hexagon Head Bolts Partial Thread",
-		"href": "/products/bolts/hexagon-head-bolts-partial-thread/",
-		"image": "/images/products/TI-HEXAGON-HEAD-BOLTS-PARTIAL-THREAD-BZ-104-bolts-titanium.webp",
-		"alt": "Titanium Hexagon Head Bolts Partial Thread",
-		"description": "Partial thread hex head structural titanium bolts per DIN 931 / ISO 4014 designed for high shear strength and heavy-duty load bearing.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-931"
-			],
-			"type": [
-				"bolt"
-			],
-			"thread": [
-				"M6",
-				"M8",
-				"M10",
-				"M12",
-				"M16",
-				"M20"
-			],
-			"material": [
-				"ti-gr5",
-				"ti-gr2"
-			],
-			"finish": [
-				"plain",
-				"anod"
-			],
-			"length": [
-				"35",
-				"45",
-				"60",
-				"80",
-				"100",
-				"120"
-			]
-		}
-	},
-	{
-		"sku": "TI-HEXAGON-FLANGE-BOLTS",
-		"standards": [
-			"DIN 6921"
-		],
-		"title": "Titanium Hexagon Flange Bolts",
-		"href": "/products/bolts/hexagon-flange-bolts/",
-		"image": "/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp",
-		"alt": "Titanium Hexagon Flange Bolts",
-		"description": "Titanium hex flange bolts per DIN 6921 with integrated washer base for automotive, racing, and high-vibration equipment.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing / PVD",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-6921"
-			],
-			"type": [
-				"bolt"
-			],
-			"thread": [
-				"M5",
-				"M6",
-				"M8",
-				"M10",
-				"M12"
-			],
-			"material": [
-				"ti-gr5",
-				"ti-gr2"
-			],
-			"finish": [
-				"plain",
-				"anod",
-				"pvd"
-			],
-			"length": [
-				"12",
-				"16",
-				"20",
-				"25",
-				"35"
-			]
-		}
-	},
-	{
-		"sku": "TI-HEX-SOCKET-HEAD-CAP-BOLTS",
-		"standards": [
-			"DIN 912"
-		],
-		"title": "Titanium Hex Socket Head Cap Bolts",
-		"href": "/products/bolts/hex-socket-head-cap-bolts/",
-		"image": "/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-BZ-106-bolts-titanium.webp",
-		"alt": "Titanium Hex Socket Head Cap Bolts",
-		"description": "High-precision cylindrical socket head cap titanium bolts per DIN 912 / ISO 4762 for aerospace, medical devices, and robotics.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing / PVD",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-912"
-			],
-			"type": [
-				"bolt"
-			],
-			"thread": [
-				"M3",
-				"M4",
-				"M5",
-				"M6",
-				"M8",
-				"M10"
-			],
-			"material": [
-				"ti-gr5",
-				"ti-gr2"
-			],
-			"finish": [
-				"plain",
-				"anod",
-				"pvd"
-			],
-			"length": [
-				"8",
-				"12",
-				"16",
-				"20",
-				"30",
-				"40"
-			]
-		}
-	},
-	{
-		"sku": "TI-HEX-SOCKET-BUTTON-HEAD-BOLTS",
-		"standards": [
-			"DIN 7380"
-		],
-		"title": "Titanium Hex Socket Button Head Bolts",
-		"href": "/products/bolts/hex-socket-button-head-bolts/",
-		"image": "/images/products/TI-HEX-SOCKET-BUTTON-HEAD-BOLTS-BZ-107-bolts-titanium.webp",
-		"alt": "Titanium Hex Socket Button Head Bolts",
-		"description": "Low-profile dome head hex socket titanium bolts per ISO 7380 offering snag-free aesthetics for electronics, UAVs, and bicycles.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing / PVD",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-7380"
-			],
-			"type": [
-				"bolt"
-			],
-			"thread": [
-				"M3",
-				"M4",
-				"M5",
-				"M6",
-				"M8"
-			],
-			"material": [
-				"ti-gr5",
-				"ti-gr2"
-			],
-			"finish": [
-				"plain",
-				"anod",
-				"pvd"
-			],
-			"length": [
-				"6",
-				"10",
-				"12",
-				"16",
-				"20"
-			]
-		}
-	},
-	{
-		"sku": "TI-HEX-SOCKET-COUNTERSUNK-FLAT-HEAD-BOLTS",
-		"standards": [
-			"DIN 7991"
-		],
-		"title": "Titanium Hex Socket Countersunk Flat Head Bolts",
-		"href": "/products/bolts/hex-socket-countersunk-flat-head-bolts/",
-		"image": "/images/products/TI-HEX-SOCKET-COUNTERSUNK-FLAT-HEAD-BOLTS-BZ-108-bolts-titanium.webp",
-		"alt": "Titanium Hex Socket Countersunk Flat Head Bolts",
-		"description": "Flush-mount 90-degree countersunk flat head titanium bolts per DIN 7991 for aerodynamic surfaces and precision machinery.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-7991"
-			],
-			"type": [
-				"bolt"
-			],
-			"thread": [
-				"M3",
-				"M4",
-				"M5",
-				"M6",
-				"M8"
-			],
-			"material": [
-				"ti-gr5",
-				"ti-gr2"
-			],
-			"finish": [
-				"plain",
-				"anod"
-			],
-			"length": [
-				"8",
-				"12",
-				"16",
-				"20",
-				"25"
-			]
-		}
-	},
-	{
-		"sku": "TI-TORX-FLANGE-HEAD-BOLTS",
-		"standards": [
-			"ISO 7380-2",
-			"Custom / non-standard"
-		],
-		"title": "Titanium Torx Flange Head Bolts",
-		"href": "/products/bolts/torx-flange-head-bolts/",
-		"image": "/images/products/TI-TORX-FLANGE-HEAD-BOLTS-BZ-109-bolts-titanium.webp",
-		"alt": "Titanium Torx Flange Head Bolts",
-		"description": "Star-drive Torx flange titanium bolts providing superior torque transfer and anti-cam-out performance for motorsport and defense.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Plain / Anodizing / PVD",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"iso-7380-2",
-				"custom"
-			],
-			"type": [
-				"bolt"
-			],
-			"thread": [
-				"M4",
-				"M5",
-				"M6",
-				"M8",
-				"M10"
-			],
-			"material": [
-				"ti-gr5"
-			],
-			"finish": [
-				"plain",
-				"anod",
-				"pvd"
-			],
-			"length": [
-				"10",
-				"15",
-				"20",
-				"25",
-				"30"
-			]
-		}
-	},
-	{
-		"sku": "TI-DOUBLE-END-STUD-BOLTS",
-		"standards": [
-			"DIN 938",
-			"DIN 939"
-		],
-		"title": "Titanium Double End Stud Bolts",
-		"href": "/products/bolts/double-end-stud-bolts/",
-		"image": "/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp",
-		"alt": "Titanium Double End Stud Bolts",
-		"description": "Threaded double-end titanium stud bolts per DIN 938 / DIN 939 for high-pressure flanges, heat exchangers, and exhaust manifolds.",
-		"material": "Titanium Grade 2 (CP-Ti) / Titanium Grade 5 (Ti-6Al-4V) / Plain",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-938",
-				"din-939"
-			],
-			"type": [
-				"stud"
-			],
-			"thread": [
-				"M6",
-				"M8",
-				"M10",
-				"M12",
-				"M16"
-			],
-			"material": [
-				"ti-gr2",
-				"ti-gr5"
-			],
-			"finish": [
-				"plain"
-			],
-			"length": [
-				"40",
-				"50",
-				"65",
-				"80",
-				"100"
-			]
-		}
-	},
-	{
-		"sku": "TI-12-POINT-FLANGE-BOLTS",
-		"standards": [
-			"DIN 34800"
-		],
-		"title": "Titanium 12-Point Flange Bolts",
-		"href": "/products/bolts/12-point-flange-bolts/",
-		"image": "/images/products/TI-12-POINT-FLANGE-BOLTS-BZ-112-bolts-titanium.webp",
-		"alt": "Titanium 12-Point Flange Bolts",
-		"description": "High-tensile 12-point aerospace-style titanium flange bolts engineered for extreme weight reduction and high-torque clamping.",
-		"material": "Titanium Grade 5 (Ti-6Al-4V) / Plain / Anodizing / PVD",
-		"status": "published",
-		"filters": {
-			"standard": [
-				"din-34800"
-			],
-			"type": [
-				"bolt"
-			],
-			"thread": [
-				"M6",
-				"M8",
-				"M10",
-				"M12"
-			],
-			"material": [
-				"ti-gr5"
-			],
-			"finish": [
-				"plain",
-				"anod",
-				"pvd"
-			],
-			"length": [
-				"20",
-				"25",
-				"30",
-				"40"
-			]
 		}
 	}
 ];
@@ -948,70 +708,100 @@ export const CATEGORY_VIEWS: Record<string, CategoryView> = {
 				"href": "/products/screws/"
 			}
 		],
-		"productCount": 2,
+		"productCount": 6,
 		"products": [
 			{
-				"sku": "TI-HEX-SOCKET-HEAD-CAP-SCREW",
+				"sku": "TI-CROSS-RECESSED-SCREWS",
 				"standards": [
-					"DIN 912"
+					"DIN 965"
 				],
-				"title": "Titanium Hex Socket Head Cap Screws Full Thread",
-				"href": "/products/screws/hex-socket-head-cap-screw/",
-				"image": "/images/products/TI-HEX-SOCKET-HEAD-CAP-SCREW-BZ-201-screws-titanium.webp",
-				"alt": "Titanium Hex Socket Head Cap Screws Full Thread",
-				"description": "Hexagon socket head cap screws full thread per DIN 912 for aerospace and medical applications.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Anodizing / Plain",
+				"title": "Cross Recessed Screws",
+				"href": "/products/screws/cross-recessed-screws/",
+				"image": "/images/products/TI-CROSS-RECESSED-SCREWS-product_photo.webp",
+				"alt": "Cross Recessed Screws",
+				"description": "Cross Recessed Screws — 1 standard products (DIN 965).",
+				"material": "",
 				"status": "published",
 				"filters": {
 					"standard": [
-						"din-912"
+						"din-965"
 					],
 					"type": [
 						"screw"
 					],
-					"thread": [
-						"M4",
-						"M5",
-						"M6",
-						"M8",
-						"M10"
-					],
-					"material": [
-						"ti-gr5",
-						"ti-gr2"
-					],
-					"finish": [
-						"anod",
-						"plain"
-					],
-					"length": [
-						"6",
-						"8",
-						"10",
-						"12",
-						"16",
-						"20",
-						"25",
-						"30",
-						"35",
-						"40",
-						"50",
-						"60",
-						"80"
-					]
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
 				}
 			},
 			{
-				"sku": "TI-COUNTERSUNK-HEAD-CAP-SCREWS",
+				"sku": "TI-SET-SCREWS",
+				"standards": [
+					"DIN 551",
+					"DIN 913"
+				],
+				"title": "Set Screws",
+				"href": "/products/screws/set-screws/",
+				"image": "/images/products/TI-SET-SCREWS-din-913-product_photo.webp",
+				"alt": "Set Screws",
+				"description": "Set Screws — 2 standard products (DIN 551, DIN 913).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-551",
+						"din-913"
+					],
+					"type": [
+						"screw"
+					],
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
+			{
+				"sku": "TI-SLOTTED-SCREWS",
+				"standards": [
+					"DIN 84",
+					"DIN 85",
+					"DIN 963"
+				],
+				"title": "Slotted Screws",
+				"href": "/products/screws/slotted-screws/",
+				"image": "/images/products/TI-SLOTTED-SCREWS-din-963-product_photo.webp",
+				"alt": "Slotted Screws",
+				"description": "Slotted Screws — 3 standard products (DIN 84, DIN 85, DIN 963).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-84",
+						"din-85",
+						"din-963"
+					],
+					"type": [
+						"screw"
+					],
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
+			{
+				"sku": "TI-SOCKET-COUNTERSUNK-SCREWS",
 				"standards": [
 					"DIN 7991"
 				],
-				"title": "Titanium Countersunk Head Cap Screws",
-				"href": "/products/screws/countersunk-head-cap-screws/",
-				"image": "/images/products/TI-COUNTERSUNK-HEAD-CAP-SCREWS-BZ-202-screws-titanium.webp",
-				"alt": "Titanium Countersunk Head Cap Screws",
-				"description": "Hexagon socket countersunk head screws 90 degrees flat head per DIN 7991 for flush mounting without protruding heads.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Plain / Anodizing",
+				"title": "Hexagon Socket Countersunk Head Screws",
+				"href": "/products/screws/socket-countersunk-screws/",
+				"image": "/images/products/TI-SOCKET-COUNTERSUNK-SCREWS-din-7991-product_photo.webp",
+				"alt": "Hexagon Socket Countersunk Head Screws",
+				"description": "Hexagon Socket Countersunk Head Screws — 1 standard products (DIN 7991).",
+				"material": "",
 				"status": "published",
 				"filters": {
 					"standard": [
@@ -1020,25 +810,64 @@ export const CATEGORY_VIEWS: Record<string, CategoryView> = {
 					"type": [
 						"screw"
 					],
-					"thread": [
-						"M4",
-						"M5",
-						"M6",
-						"M8"
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
+			{
+				"sku": "TI-SOCKET-HEAD-CAP-SCREWS",
+				"standards": [
+					"DIN 912",
+					"DIN 912 TAP"
+				],
+				"title": "Hexagon Socket Head Cap Screws",
+				"href": "/products/screws/socket-head-cap-screws/",
+				"image": "/images/products/TI-SOCKET-HEAD-CAP-SCREWS-din-912-product_photo.webp",
+				"alt": "Hexagon Socket Head Cap Screws",
+				"description": "Hexagon Socket Head Cap Screws — 2 standard products (DIN 912, DIN 912 TAP).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-912",
+						"din-912-tap"
 					],
-					"material": [
-						"ti-gr5"
+					"type": [
+						"screw"
 					],
-					"finish": [
-						"plain",
-						"anod"
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
+			{
+				"sku": "TI-SOCKET-LOW-HEAD-SCREWS",
+				"standards": [
+					"DIN 6912",
+					"DIN 7984"
+				],
+				"title": "Hexagon Socket Low Head Screws",
+				"href": "/products/screws/socket-low-head-screws/",
+				"image": "",
+				"alt": "Hexagon Socket Low Head Screws",
+				"description": "Hexagon Socket Low Head Screws — 2 standard products (DIN 6912, DIN 7984).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-6912",
+						"din-7984"
 					],
-					"length": [
-						"10",
-						"16",
-						"20",
-						"25"
-					]
+					"type": [
+						"screw"
+					],
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
 				}
 			}
 		],
@@ -1063,188 +892,19 @@ export const CATEGORY_VIEWS: Record<string, CategoryView> = {
 				"href": "/products/bolts/"
 			}
 		],
-		"productCount": 11,
+		"productCount": 2,
 		"products": [
 			{
-				"sku": "TI-HEX-HEAD-BOLTS-FULLY-THREADED",
-				"standards": [
-					"DIN 933"
-				],
-				"title": "Hex Head Bolts Fully Threaded",
-				"href": "/products/bolts/hex-head-bolts-fully-threaded/",
-				"image": "/images/products/TI-HEX-HEAD-BOLTS-FULLY-THREADED-BZ-102-bolts-titanium.webp",
-				"alt": "Hex Head Bolts Fully Threaded",
-				"description": "Hexagon head bolts fully threaded per DIN 933 for structural and industrial clamping applications.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Plain / Anodizing",
-				"status": "published",
-				"filters": {
-					"standard": [
-						"din-933"
-					],
-					"type": [
-						"bolt"
-					],
-					"thread": [
-						"M6",
-						"M8",
-						"M10",
-						"M12"
-					],
-					"material": [
-						"ti-gr5"
-					],
-					"finish": [
-						"plain",
-						"anod"
-					],
-					"length": [
-						"20",
-						"30",
-						"40",
-						"50"
-					]
-				}
-			},
-			{
-				"sku": "TI-HEX-SOCKET-HEAD-CAP-BOLTS-FULL-THREAD",
-				"standards": [
-					"DIN 912"
-				],
-				"title": "Titanium Hex Socket Head Cap Bolts Full Thread",
-				"href": "/products/bolts/hex-socket-head-cap-bolts-full-thread/",
-				"image": "/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-FULL-THREAD-BZ-101-bolts-titanium.webp",
-				"alt": "Titanium Hex Socket Head Cap Bolts Full Thread",
-				"description": "Hexagon socket head cap bolts full thread per DIN 912 for aerospace and medical applications.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing",
-				"status": "published",
-				"filters": {
-					"standard": [
-						"din-912"
-					],
-					"type": [
-						"bolt"
-					],
-					"thread": [
-						"M4",
-						"M5"
-					],
-					"material": [
-						"ti-gr5",
-						"ti-gr2"
-					],
-					"finish": [
-						"plain",
-						"anod"
-					],
-					"length": [
-						"10",
-						"12",
-						"16"
-					]
-				}
-			},
-			{
-				"sku": "TI-HEXAGON-HEAD-BOLTS-FULL-THREAD",
-				"standards": [
-					"DIN 933"
-				],
-				"title": "Titanium Hexagon Head Bolts Full Thread",
-				"href": "/products/bolts/hexagon-head-bolts-full-thread/",
-				"image": "/images/products/TI-HEXAGON-HEAD-BOLTS-FULL-THREAD-BZ-103-bolts-titanium.webp",
-				"alt": "Titanium Hexagon Head Bolts Full Thread",
-				"description": "Full thread hexagon head titanium bolts per DIN 933 / ISO 4017 for chemical processing, marine, and general industrial assemblies.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing / PVD",
-				"status": "published",
-				"filters": {
-					"standard": [
-						"din-933"
-					],
-					"type": [
-						"bolt"
-					],
-					"thread": [
-						"M4",
-						"M6",
-						"M8",
-						"M10",
-						"M12",
-						"M16"
-					],
-					"material": [
-						"ti-gr5",
-						"ti-gr2"
-					],
-					"finish": [
-						"plain",
-						"anod",
-						"pvd"
-					],
-					"length": [
-						"10",
-						"20",
-						"25",
-						"30",
-						"40",
-						"50"
-					]
-				}
-			},
-			{
-				"sku": "TI-HEXAGON-HEAD-BOLTS-PARTIAL-THREAD",
-				"standards": [
-					"DIN 931"
-				],
-				"title": "Titanium Hexagon Head Bolts Partial Thread",
-				"href": "/products/bolts/hexagon-head-bolts-partial-thread/",
-				"image": "/images/products/TI-HEXAGON-HEAD-BOLTS-PARTIAL-THREAD-BZ-104-bolts-titanium.webp",
-				"alt": "Titanium Hexagon Head Bolts Partial Thread",
-				"description": "Partial thread hex head structural titanium bolts per DIN 931 / ISO 4014 designed for high shear strength and heavy-duty load bearing.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing",
-				"status": "published",
-				"filters": {
-					"standard": [
-						"din-931"
-					],
-					"type": [
-						"bolt"
-					],
-					"thread": [
-						"M6",
-						"M8",
-						"M10",
-						"M12",
-						"M16",
-						"M20"
-					],
-					"material": [
-						"ti-gr5",
-						"ti-gr2"
-					],
-					"finish": [
-						"plain",
-						"anod"
-					],
-					"length": [
-						"35",
-						"45",
-						"60",
-						"80",
-						"100",
-						"120"
-					]
-				}
-			},
-			{
-				"sku": "TI-HEXAGON-FLANGE-BOLTS",
+				"sku": "TI-HEX-FLANGE-BOLTS",
 				"standards": [
 					"DIN 6921"
 				],
-				"title": "Titanium Hexagon Flange Bolts",
-				"href": "/products/bolts/hexagon-flange-bolts/",
-				"image": "/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp",
-				"alt": "Titanium Hexagon Flange Bolts",
-				"description": "Titanium hex flange bolts per DIN 6921 with integrated washer base for automotive, racing, and high-vibration equipment.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing / PVD",
+				"title": "Hexagon Flange Bolts",
+				"href": "/products/bolts/hex-flange-bolts/",
+				"image": "/images/products/TI-HEX-FLANGE-BOLTS-din-6921-product_photo.webp",
+				"alt": "Hexagon Flange Bolts",
+				"description": "Hexagon Flange Bolts — 1 standard products (DIN 6921).",
+				"material": "",
 				"status": "published",
 				"filters": {
 					"standard": [
@@ -1253,292 +913,39 @@ export const CATEGORY_VIEWS: Record<string, CategoryView> = {
 					"type": [
 						"bolt"
 					],
-					"thread": [
-						"M5",
-						"M6",
-						"M8",
-						"M10",
-						"M12"
-					],
-					"material": [
-						"ti-gr5",
-						"ti-gr2"
-					],
-					"finish": [
-						"plain",
-						"anod",
-						"pvd"
-					],
-					"length": [
-						"12",
-						"16",
-						"20",
-						"25",
-						"35"
-					]
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
 				}
 			},
 			{
-				"sku": "TI-HEX-SOCKET-HEAD-CAP-BOLTS",
+				"sku": "TI-HEX-HEAD-BOLTS",
 				"standards": [
-					"DIN 912"
+					"DIN 931-1",
+					"DIN 933",
+					"DIN 960"
 				],
-				"title": "Titanium Hex Socket Head Cap Bolts",
-				"href": "/products/bolts/hex-socket-head-cap-bolts/",
-				"image": "/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-BZ-106-bolts-titanium.webp",
-				"alt": "Titanium Hex Socket Head Cap Bolts",
-				"description": "High-precision cylindrical socket head cap titanium bolts per DIN 912 / ISO 4762 for aerospace, medical devices, and robotics.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing / PVD",
+				"title": "Hexagon Head Bolts",
+				"href": "/products/bolts/hex-head-bolts/",
+				"image": "/images/products/TI-HEX-HEAD-BOLTS-FULLY-THREADED-BZ-102-bolts-titanium.webp",
+				"alt": "Hexagon Head Bolts",
+				"description": "Hexagon Head Bolts — 3 standard products (DIN 931-1, DIN 933, DIN 960).",
+				"material": "",
 				"status": "published",
 				"filters": {
 					"standard": [
-						"din-912"
+						"din-931-1",
+						"din-933",
+						"din-960"
 					],
 					"type": [
 						"bolt"
 					],
-					"thread": [
-						"M3",
-						"M4",
-						"M5",
-						"M6",
-						"M8",
-						"M10"
-					],
-					"material": [
-						"ti-gr5",
-						"ti-gr2"
-					],
-					"finish": [
-						"plain",
-						"anod",
-						"pvd"
-					],
-					"length": [
-						"8",
-						"12",
-						"16",
-						"20",
-						"30",
-						"40"
-					]
-				}
-			},
-			{
-				"sku": "TI-HEX-SOCKET-BUTTON-HEAD-BOLTS",
-				"standards": [
-					"DIN 7380"
-				],
-				"title": "Titanium Hex Socket Button Head Bolts",
-				"href": "/products/bolts/hex-socket-button-head-bolts/",
-				"image": "/images/products/TI-HEX-SOCKET-BUTTON-HEAD-BOLTS-BZ-107-bolts-titanium.webp",
-				"alt": "Titanium Hex Socket Button Head Bolts",
-				"description": "Low-profile dome head hex socket titanium bolts per ISO 7380 offering snag-free aesthetics for electronics, UAVs, and bicycles.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing / PVD",
-				"status": "published",
-				"filters": {
-					"standard": [
-						"din-7380"
-					],
-					"type": [
-						"bolt"
-					],
-					"thread": [
-						"M3",
-						"M4",
-						"M5",
-						"M6",
-						"M8"
-					],
-					"material": [
-						"ti-gr5",
-						"ti-gr2"
-					],
-					"finish": [
-						"plain",
-						"anod",
-						"pvd"
-					],
-					"length": [
-						"6",
-						"10",
-						"12",
-						"16",
-						"20"
-					]
-				}
-			},
-			{
-				"sku": "TI-HEX-SOCKET-COUNTERSUNK-FLAT-HEAD-BOLTS",
-				"standards": [
-					"DIN 7991"
-				],
-				"title": "Titanium Hex Socket Countersunk Flat Head Bolts",
-				"href": "/products/bolts/hex-socket-countersunk-flat-head-bolts/",
-				"image": "/images/products/TI-HEX-SOCKET-COUNTERSUNK-FLAT-HEAD-BOLTS-BZ-108-bolts-titanium.webp",
-				"alt": "Titanium Hex Socket Countersunk Flat Head Bolts",
-				"description": "Flush-mount 90-degree countersunk flat head titanium bolts per DIN 7991 for aerodynamic surfaces and precision machinery.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain / Anodizing",
-				"status": "published",
-				"filters": {
-					"standard": [
-						"din-7991"
-					],
-					"type": [
-						"bolt"
-					],
-					"thread": [
-						"M3",
-						"M4",
-						"M5",
-						"M6",
-						"M8"
-					],
-					"material": [
-						"ti-gr5",
-						"ti-gr2"
-					],
-					"finish": [
-						"plain",
-						"anod"
-					],
-					"length": [
-						"8",
-						"12",
-						"16",
-						"20",
-						"25"
-					]
-				}
-			},
-			{
-				"sku": "TI-TORX-FLANGE-HEAD-BOLTS",
-				"standards": [
-					"ISO 7380-2",
-					"Custom / non-standard"
-				],
-				"title": "Titanium Torx Flange Head Bolts",
-				"href": "/products/bolts/torx-flange-head-bolts/",
-				"image": "/images/products/TI-TORX-FLANGE-HEAD-BOLTS-BZ-109-bolts-titanium.webp",
-				"alt": "Titanium Torx Flange Head Bolts",
-				"description": "Star-drive Torx flange titanium bolts providing superior torque transfer and anti-cam-out performance for motorsport and defense.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Plain / Anodizing / PVD",
-				"status": "published",
-				"filters": {
-					"standard": [
-						"iso-7380-2",
-						"custom"
-					],
-					"type": [
-						"bolt"
-					],
-					"thread": [
-						"M4",
-						"M5",
-						"M6",
-						"M8",
-						"M10"
-					],
-					"material": [
-						"ti-gr5"
-					],
-					"finish": [
-						"plain",
-						"anod",
-						"pvd"
-					],
-					"length": [
-						"10",
-						"15",
-						"20",
-						"25",
-						"30"
-					]
-				}
-			},
-			{
-				"sku": "TI-DOUBLE-END-STUD-BOLTS",
-				"standards": [
-					"DIN 938",
-					"DIN 939"
-				],
-				"title": "Titanium Double End Stud Bolts",
-				"href": "/products/bolts/double-end-stud-bolts/",
-				"image": "/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp",
-				"alt": "Titanium Double End Stud Bolts",
-				"description": "Threaded double-end titanium stud bolts per DIN 938 / DIN 939 for high-pressure flanges, heat exchangers, and exhaust manifolds.",
-				"material": "Titanium Grade 2 (CP-Ti) / Titanium Grade 5 (Ti-6Al-4V) / Plain",
-				"status": "published",
-				"filters": {
-					"standard": [
-						"din-938",
-						"din-939"
-					],
-					"type": [
-						"stud"
-					],
-					"thread": [
-						"M6",
-						"M8",
-						"M10",
-						"M12",
-						"M16"
-					],
-					"material": [
-						"ti-gr2",
-						"ti-gr5"
-					],
-					"finish": [
-						"plain"
-					],
-					"length": [
-						"40",
-						"50",
-						"65",
-						"80",
-						"100"
-					]
-				}
-			},
-			{
-				"sku": "TI-12-POINT-FLANGE-BOLTS",
-				"standards": [
-					"DIN 34800"
-				],
-				"title": "Titanium 12-Point Flange Bolts",
-				"href": "/products/bolts/12-point-flange-bolts/",
-				"image": "/images/products/TI-12-POINT-FLANGE-BOLTS-BZ-112-bolts-titanium.webp",
-				"alt": "Titanium 12-Point Flange Bolts",
-				"description": "High-tensile 12-point aerospace-style titanium flange bolts engineered for extreme weight reduction and high-torque clamping.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Plain / Anodizing / PVD",
-				"status": "published",
-				"filters": {
-					"standard": [
-						"din-34800"
-					],
-					"type": [
-						"bolt"
-					],
-					"thread": [
-						"M6",
-						"M8",
-						"M10",
-						"M12"
-					],
-					"material": [
-						"ti-gr5"
-					],
-					"finish": [
-						"plain",
-						"anod",
-						"pvd"
-					],
-					"length": [
-						"20",
-						"25",
-						"30",
-						"40"
-					]
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
 				}
 			}
 		],
@@ -1563,19 +970,69 @@ export const CATEGORY_VIEWS: Record<string, CategoryView> = {
 				"href": "/products/nuts/"
 			}
 		],
-		"productCount": 1,
+		"productCount": 5,
 		"products": [
 			{
-				"sku": "TI-HEX-NUT",
+				"sku": "TI-ACORN-NUTS",
+				"standards": [
+					"DIN 1587"
+				],
+				"title": "Acorn Nuts",
+				"href": "/products/nuts/acorn-nuts/",
+				"image": "",
+				"alt": "Acorn Nuts",
+				"description": "Acorn Nuts — 1 standard products (DIN 1587).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-1587"
+					],
+					"type": [
+						"nut"
+					],
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
+			{
+				"sku": "TI-FLANGE-NUTS",
+				"standards": [
+					"DIN 6923"
+				],
+				"title": "Hexagon Flange Nuts",
+				"href": "/products/nuts/flange-nuts/",
+				"image": "/images/products/TI-FLANGE-NUTS-product_photo.webp",
+				"alt": "Hexagon Flange Nuts",
+				"description": "Hexagon Flange Nuts — 1 standard products (DIN 6923).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-6923"
+					],
+					"type": [
+						"nut"
+					],
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
+			{
+				"sku": "TI-HEX-NUTS",
 				"standards": [
 					"DIN 934"
 				],
-				"title": "Titanium Hexagon Full Nuts",
-				"href": "/products/nuts/hex-nut/",
-				"image": "/images/products/TI-HEX-NUT-BZ-301-nuts-titanium.webp",
-				"alt": "Titanium Hexagon Full Nuts",
-				"description": "Hexagon nuts style 1 per DIN 934 for high temperature applications.",
-				"material": "Titanium Grade 5 (Ti-6Al-4V) / Titanium Grade 2 (CP-Ti) / Plain",
+				"title": "Hexagon Nuts",
+				"href": "/products/nuts/hex-nuts/",
+				"image": "/images/products/TI-HEX-NUTS-din-934-product_photo.webp",
+				"alt": "Hexagon Nuts",
+				"description": "Hexagon Nuts — 1 standard products (DIN 934).",
+				"material": "",
 				"status": "published",
 				"filters": {
 					"standard": [
@@ -1584,21 +1041,61 @@ export const CATEGORY_VIEWS: Record<string, CategoryView> = {
 					"type": [
 						"nut"
 					],
-					"thread": [
-						"M4",
-						"M5",
-						"M6",
-						"M8",
-						"M10",
-						"M12"
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
+			{
+				"sku": "TI-LOCK-NUTS",
+				"standards": [
+					"DIN 985",
+					"DIN 6927"
+				],
+				"title": "Prevailing Torque Lock Nuts",
+				"href": "/products/nuts/lock-nuts/",
+				"image": "/images/products/TI-LOCK-NUTS-product_photo.webp",
+				"alt": "Prevailing Torque Lock Nuts",
+				"description": "Prevailing Torque Lock Nuts — 2 standard products (DIN 985, DIN 6927).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-985",
+						"din-6927"
 					],
-					"material": [
-						"ti-gr5",
-						"ti-gr2"
+					"type": [
+						"nut"
 					],
-					"finish": [
-						"plain"
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
+			{
+				"sku": "TI-THIN-NUTS",
+				"standards": [
+					"DIN 439-2"
+				],
+				"title": "Hexagon Thin Nuts",
+				"href": "/products/nuts/thin-nuts/",
+				"image": "/images/products/TI-THIN-NUTS-product_photo.webp",
+				"alt": "Hexagon Thin Nuts",
+				"description": "Hexagon Thin Nuts — 1 standard products (DIN 439-2).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-439-2"
 					],
+					"type": [
+						"nut"
+					],
+					"thread": [],
+					"material": [],
+					"finish": [],
 					"length": []
 				}
 			}
@@ -1624,8 +1121,33 @@ export const CATEGORY_VIEWS: Record<string, CategoryView> = {
 				"href": "/products/washers/"
 			}
 		],
-		"productCount": 1,
+		"productCount": 2,
 		"products": [
+			{
+				"sku": "TI-SPRING-LOCK-WASHERS",
+				"standards": [
+					"DIN 127"
+				],
+				"title": "Spring Lock Washers",
+				"href": "/products/washers/spring-lock-washers/",
+				"image": "/images/products/TI-SPRING-LOCK-WASHERS-product_photo.webp",
+				"alt": "Spring Lock Washers",
+				"description": "Spring Lock Washers — 1 standard products (DIN 127).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-127"
+					],
+					"type": [
+						"washer"
+					],
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
 			{
 				"sku": "TI-PLAIN-WASHERS",
 				"standards": [
@@ -1633,7 +1155,7 @@ export const CATEGORY_VIEWS: Record<string, CategoryView> = {
 				],
 				"title": "Titanium Plain Washers",
 				"href": "/products/washers/plain-washers/",
-				"image": "/images/products/TI-PLAIN-WASHERS-BZ-401-washers-titanium.webp",
+				"image": "/images/products/TI-PLAIN-WASHERS-din-125-1-product_photo.webp",
 				"alt": "Titanium Plain Washers",
 				"description": "Plain washers form A per DIN 125 and ISO 7089 for titanium fastening in chemical and marine environments.",
 				"material": "Titanium Grade 2 (CP-Ti) / Titanium Grade 5 (Ti-6Al-4V) / Plain / Passivated",
@@ -1654,6 +1176,82 @@ export const CATEGORY_VIEWS: Record<string, CategoryView> = {
 						"plain",
 						"passivated"
 					],
+					"length": []
+				}
+			}
+		],
+		"hasPublished": true
+	},
+	"studs": {
+		"id": "studs",
+		"heading": "Studs & Threaded Rods",
+		"description": "Double end studs and threaded rods (DIN series).",
+		"image": "/images/products/TI-DOUBLE-END-STUDS-product_photo.webp",
+		"breadcrumb": [
+			{
+				"label": "Home",
+				"href": "/"
+			},
+			{
+				"label": "Products",
+				"href": "/products/"
+			},
+			{
+				"label": "Studs & Threaded Rods",
+				"href": "/products/studs/"
+			}
+		],
+		"productCount": 2,
+		"products": [
+			{
+				"sku": "TI-DOUBLE-END-STUDS",
+				"standards": [
+					"DIN 938",
+					"DIN 939"
+				],
+				"title": "Double End Studs",
+				"href": "/products/studs/double-end-studs/",
+				"image": "/images/products/TI-DOUBLE-END-STUDS-product_photo.webp",
+				"alt": "Double End Studs",
+				"description": "Double End Studs — 2 standard products (DIN 938, DIN 939).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-938",
+						"din-939"
+					],
+					"type": [
+						"stud"
+					],
+					"thread": [],
+					"material": [],
+					"finish": [],
+					"length": []
+				}
+			},
+			{
+				"sku": "TI-THREADED-RODS",
+				"standards": [
+					"DIN 975"
+				],
+				"title": "Threaded Rods",
+				"href": "/products/studs/threaded-rods/",
+				"image": "",
+				"alt": "Threaded Rods",
+				"description": "Threaded Rods — 1 standard products (DIN 975).",
+				"material": "",
+				"status": "published",
+				"filters": {
+					"standard": [
+						"din-975"
+					],
+					"type": [
+						"stud"
+					],
+					"thread": [],
+					"material": [],
+					"finish": [],
 					"length": []
 				}
 			}

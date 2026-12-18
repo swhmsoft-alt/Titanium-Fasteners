@@ -138,42 +138,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that go into a direct-assembled joint',
 		tiles: [
-			{
-				href: '/products/screws/hex-socket-head-cap-screw/',
-				image: '/images/products/TI-HEX-SOCKET-HEAD-CAP-SCREW-BZ-201-screws-titanium.webp',
-				alt: 'Titanium hexagon socket head cap screws in Grade 2 and Grade 5.',
-				label: 'Fasteners',
-				title: 'Titanium Socket Head Cap Screws',
-				description:
-					'DIN 912 full thread — the general direct-assembly screw for covers, housings and frames.',
-			},
-			{
-				href: '/products/screws/countersunk-head-cap-screws/',
-				image: '/images/products/TI-COUNTERSUNK-HEAD-CAP-SCREWS-BZ-202-screws-titanium.webp',
-				alt: 'Titanium countersunk head cap screws for flush mounting.',
-				label: 'Fasteners',
-				title: 'Titanium Countersunk Head Cap Screws',
-				description:
-					'DIN 7991 90-degree flat head — flush mounting where the surface profile matters.',
-			},
-			{
-				href: '/products/bolts/double-end-stud-bolts/',
-				image: '/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp',
-				alt: 'Titanium double end stud bolts for through-bolted assemblies.',
-				label: 'Fasteners',
-				title: 'Titanium Double End Stud Bolts',
-				description:
-					'DIN 938 and DIN 939 studs for through-bolted joints and thin-walled assemblies.',
-			},
-			{
-				href: '/products/nuts/hex-nut/',
-				image: '/images/products/TI-HEX-NUT-BZ-301-nuts-titanium.webp',
-				alt: 'Titanium hexagon full nuts in Grade 2 and Grade 5.',
-				label: 'Fasteners',
-				title: 'Titanium Hexagon Nuts',
-				description:
-					'DIN 934 full nuts on the clamped side of the joint, cut from the same heat as the bolt.',
-			},
 		],
 	},
 	note: {

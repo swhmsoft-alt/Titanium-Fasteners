@@ -233,10 +233,6 @@ export const INDUSTRIAL_ROBOTICS = {
 					familyId: 'hex-socket-head-cap-screw',
 				},
 				families: [
-					'hex-socket-head-cap-screw',
-					'hex-socket-head-cap-bolts-full-thread',
-					'hexagon-head-bolts-full-thread',
-					'plain-washers',
 				],
 			},
 			{
@@ -260,10 +256,6 @@ export const INDUSTRIAL_ROBOTICS = {
 					familyId: 'torx-flange-head-bolts',
 				},
 				families: [
-					'countersunk-head-cap-screws',
-					'hex-socket-countersunk-flat-head-bolts',
-					'hex-socket-button-head-bolts',
-					'torx-flange-head-bolts',
 				],
 			},
 		] as RobotSubApplication[],

@@ -82,10 +82,6 @@ export const DATA_CENTERS: AppPageData = {
 				],
 				cta: { label: 'View cap screw and button head families', familyId: 'hex-socket-head-cap-bolts' },
 				families: [
-					'hex-socket-head-cap-bolts',
-					'hex-socket-button-head-bolts',
-					'hex-nut',
-					'plain-washers',
 				],
 			},
 			{
@@ -107,10 +103,6 @@ export const DATA_CENTERS: AppPageData = {
 				],
 				cta: { label: 'View flange head and countersunk families', familyId: 'torx-flange-head-bolts' },
 				families: [
-					'torx-flange-head-bolts',
-					'countersunk-head-cap-screws',
-					'12-point-flange-bolts',
-					'plain-washers',
 				],
 			},
 		],

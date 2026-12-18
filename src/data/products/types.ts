@@ -163,7 +163,9 @@ export interface SearchIndex {
 /** 分类卡（品类页顶部横向滑轨的一卡）。 */
 export interface CategoryCardView {
 	title: string;
-	/** 该分类下的族数（参考站这里是 "353 Products"）。 */
+	/** 该分类下的 Family 数 */
+	families: number;
+	/** 该分类下的具体产品数（Standard Product, page=yes） */
 	products: number;
 	href: string;
 	image: string;

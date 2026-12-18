@@ -76,10 +76,6 @@ export const AEROSPACE_UAV: AppPageData = {
 				],
 				cta: { label: 'View cap screw and bolt families', familyId: 'hex-socket-head-cap-bolts' },
 				families: [
-					'hex-socket-head-cap-bolts',
-					'hexagon-flange-bolts',
-					'hex-nut',
-					'plain-washers',
 				],
 			},
 			{
@@ -101,9 +97,6 @@ export const AEROSPACE_UAV: AppPageData = {
 				],
 				cta: { label: 'See button head and flange options', familyId: 'hex-socket-button-head-bolts' },
 				families: [
-					'hex-socket-button-head-bolts',
-					'countersunk-head-cap-screws',
-					'12-point-flange-bolts',
 				],
 			},
 		],

@@ -1,0 +1,356 @@
+﻿sp_id,model_id,designation_raw,thread,length,evidence_id,ocr_score,verification_status,notes
+din-931-1,din-931-1-m3,M3,,,P028-L,0.6661,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m4,M4,,,P028-L,0.6663,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m5,M5,,,P028-L,0.6656,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m6,M6,,,P028-L,0.6552,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m7,M7,,,P028-L,0.7981,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m8,M8,,,P028-L,0.6643,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m10,M10,,,P028-L,0.7495,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m12,M12,,,P028-L,0.7479,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m14,M14,,,P028-R,0.8323,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m16,M16,,,P028-R,0.7480,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m18,M18,,,P028-R,0.8324,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m20,M20,,,P028-R,0.7099,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m22,M22,,,P028-R,0.7751,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m24,M24,,,P028-R,0.7495,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m27,M27,,,P028-R,0.8327,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m30,M30,,,P028-R,0.7493,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m33,M33,,,P028-R,0.8214,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m36,M36,,,P028-R,0.7491,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m1.6,M1.6,,,P028-L,0.7952,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m2.5,M2.5,,,P028-L,0.7525,pending_review,class=candidate_own_evidence; verify=pending_review
+din-931-1,din-931-1-m3.5,M3.5,,,P028-L,0.8458,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m2,M2,,,P029-L,0.6649,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m3,M3,,,P029-L,0.5949,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.59
+din-933,din-933-m4,M4,,,P029-L,0.5146,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.51
+din-933,din-933-m5,M5,,,P029-L,0.6657,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m6,M6,,,P029-L,0.6660,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m7,M7,,,P029-L,0.7228,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m8,M8,,,P029-L,0.5096,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.51
+din-933,din-933-m10,M10,,,P029-L,0.6887,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m12,M12,,,P029-L,0.6586,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m14,M14,,,P029-L,0.8070,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m16,M16,,,P029-L,0.6670,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m18,M18,,,P029-R,0.7605,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m20,M20,,,P029-R,0.6834,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m22,M22,,,P029-R,0.7708,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m24,M24,,,P029-R,0.7158,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m27,M27,,,P029-R,0.7645,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m30,M30,,,P029-R,0.7491,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m33,M33,,,P029-R,0.8278,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m36,M36,,,P029-R,0.7246,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m42,M42,,,P029-R,0.6887,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m45,M45,,,P029-R,0.7467,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m48,M48,,,P029-R,0.7492,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m52,M52,,,P029-R,0.8322,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m1.6,M1.6,,,P029-L,0.6538,pending_review,class=candidate_own_evidence; verify=pending_review
+din-933,din-933-m2.5,M2.5,,,P029-L,0.6183,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.62
+din-933,din-933-m3.5,M3.5,,,P029-L,0.7502,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m8,M8,,,P030-L,0.6074,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.61
+din-960,din-960-m10,M10,,,P030-L,0.7493,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m12,M12,,,P030-L,0.7493,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m14,M14,,,P030-L,0.8295,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m16,M16,,,P030-L,0.7497,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m18,M18,,,P030-L,0.7144,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m20,M20,,,P030-L,0.7265,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m22,M22,,,P030-L,0.7658,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m24,M24,,,P030-L,0.7153,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m27,M27,,,P030-L,0.8314,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m30,M30,,,P030-L,0.7492,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m33,M33,,,P030-L,0.7767,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m36,M36,,,P030-L,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m42,M42,,,P030-R,0.7489,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m45,M45,,,P030-R,0.8320,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m48,M48,,,P030-R,0.7357,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m52,M52,,,P030-R,0.8326,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m56,M56,,,P030-R,0.7495,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m60,M60,,,P030-R,0.8315,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m64,M64,,,P030-R,0.7214,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m68,M68,,,P030-R,0.8265,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m72,M72,,,P030-R,0.7169,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m76,M76,,,P030-R,0.8314,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m80,M80,,,P030-R,0.7487,pending_review,class=candidate_own_evidence; verify=pending_review
+din-960,din-960-m90,M90,,,P030-R,0.7146,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6921,din-6921-m5,M5,,,P031-L,0.6648,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6921,din-6921-m6,M6,,,P031-L,0.5359,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.54
+din-6921,din-6921-m8,M8,,,P031-L,0.6647,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6921,din-6921-m10,M10,,,P031-L,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6921,din-6921-m12,M12,,,P031-L,0.7497,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6921,din-6921-m14,M14,,,P031-L,0.6135,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.61
+din-6921,din-6921-m16,M16,,,P031-L,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6921,din-6921-m20,M20,,,P031-L,0.7490,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m2,M2,,,P031-R,0.5202,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.52
+din-912,din-912-m3,M3,,,P031-R,0.6664,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m4,M4,,,P031-R,0.6220,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.62
+din-912,din-912-m5,M5,,,P031-R,0.5164,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.52
+din-912,din-912-m6,M6,,,P031-R,0.6659,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m8,M8,,,P031-R,0.6576,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m10,M10,,,P031-R,0.7475,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m12,M12,,,P031-R,0.7220,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m14,M14,,,P031-R,0.7599,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m16,M16,,,P031-R,0.6984,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m20,M20,,,P031-R,0.7492,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m1.4,M1.4,,,P031-R,0.5699,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.57
+din-912,din-912-m1.6,M1.6,,,P031-R,0.7997,pending_review,class=candidate_own_evidence; verify=pending_review
+din-912,din-912-m2.5,M2.5,,,P031-R,0.6250,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.62
+din-6912,din-6912-m4,M4,,,P032-L,0.6639,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6912,din-6912-m5,M5,,,P032-L,0.6638,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6912,din-6912-m6,M6,,,P032-L,0.6659,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6912,din-6912-m8,M8,,,P032-L,0.6619,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6912,din-6912-m10,M10,,,P032-L,0.7383,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6912,din-6912-m12,M12,,,P032-L,0.7269,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6912,din-6912-m14,M14,,,P032-L,0.8219,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6912,din-6912-m16,M16,,,P032-L,0.6950,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m3,M3,,,P033-L,0.6660,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m4,M4,,,P033-L,0.5899,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.59
+din-7984,din-7984-m5,M5,,,P033-L,0.6588,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m6,M6,,,P033-L,0.5207,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.52
+din-7984,din-7984-m8,M8,,,P033-L,0.6604,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m10,M10,,,P033-L,0.6628,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m12,M12,,,P033-L,0.7478,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m14,M14,,,P033-L,0.8032,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m16,M16,,,P033-L,0.6703,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m18,M18,,,P033-L,0.8320,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m20,M20,,,P033-L,0.7352,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m22,M22,,,P033-L,0.7765,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7984,din-7984-m24,M24,,,P033-L,0.7494,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m2,M2,,,P034-L,0.5599,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.56
+din-963,din-963-m3,M3,,,P034-L,0.5709,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.57
+din-963,din-963-m4,M4,,,P034-L,0.6652,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m5,M5,,,P034-L,0.6646,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m6,M6,,,P034-L,0.6655,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m8,M8,,,P034-L,0.6653,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m10,M10,,,P034-L,0.6231,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.62
+din-963,din-963-m12,M12,,,P034-L,0.7048,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m14,M14,,,P034-L,0.8326,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m16,M16,,,P034-L,0.6806,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m18,M18,,,P034-L,0.8224,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m20,M20,,,P034-L,0.7483,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m1.2,M1.2,,,P034-L,0.7968,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m1.4,M1.4,,,P034-L,0.7448,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m1.6,M1.6,,,P034-L,0.7495,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m2.5,M2.5,,,P034-L,0.7784,pending_review,class=candidate_own_evidence; verify=pending_review
+din-963,din-963-m3.5,M3.5,,,P034-L,0.7834,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m3,M3,,,P035-L,0.6655,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m4,M4,,,P035-L,0.6665,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m5,M5,,,P035-L,0.6659,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m6,M6,,,P035-L,0.6588,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m8,M8,,,P035-L,0.6560,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m10,M10,,,P035-L,0.7495,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m12,M12,,,P035-L,0.6841,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m14,M14,,,P035-L,0.8322,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m16,M16,,,P035-L,0.7253,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m20,M20,,,P035-L,0.7484,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m22,M22,,,P035-L,0.8300,pending_review,class=candidate_own_evidence; verify=pending_review
+din-7991,din-7991-m24,M24,,,P035-L,0.6941,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m2,M2,,,P035-R,0.6660,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m3,M3,,,P035-R,0.6509,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m4,M4,,,P035-R,0.6127,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.61
+din-913,din-913-m5,M5,,,P035-R,0.6658,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m6,M6,,,P035-R,0.5272,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.53
+din-913,din-913-m10,M10,,,P035-R,0.7494,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m12,M12,,,P035-R,0.7447,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m14,M14,,,P035-R,0.8327,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m16,M16,,,P035-R,0.7478,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m18,M18,,,P035-R,0.8245,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m20,M20,,,P035-R,0.7491,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m22,M22,,,P035-R,0.8324,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m24,M24,,,P035-R,0.7401,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m1.4,M1.4,,,P035-R,0.7333,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m1.6,M1.6,,,P035-R,0.7521,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m1.8,M1.8,,,P035-R,0.8096,pending_review,class=candidate_own_evidence; verify=pending_review
+din-913,din-913-m2.5,M2.5,,,P035-R,0.7994,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m2,M2,,,P036-L,0.6663,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m3,M3,,,P036-L,0.6154,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.62
+din-975,din-975-m4,M4,,,P036-L,0.6591,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m5,M5,,,P036-L,0.6664,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m6,M6,,,P036-L,0.6643,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m8,M8,,,P036-L,0.6656,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m10,M10,,,P036-L,0.7225,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m12,M12,,,P036-L,0.7402,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m14,M14,,,P036-L,0.8193,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m16,M16,,,P036-L,0.7097,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m18,M18,,,P036-L,0.8284,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m20,M20,,,P036-L,0.7460,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m22,M22,,,P036-L,0.8327,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m24,M24,,,P036-L,0.7391,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m27,M27,,,P036-L,0.8321,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m30,M30,,,P036-L,0.7476,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m33,M33,,,P036-L,0.8308,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m36,M36,,,P036-L,0.7324,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m42,M42,,,P036-L,0.7415,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m45,M45,,,P036-L,0.8083,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m48,M48,,,P036-L,0.6707,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m52,M52,,,P036-L,0.8325,pending_review,class=candidate_own_evidence; verify=pending_review
+din-975,din-975-m2.5,M2.5,,,P036-L,0.7990,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m3,M3,,,P036-R,0.6419,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.64
+din-938,din-938-m4,M4,,,P036-R,0.6661,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m5,M5,,,P036-R,0.6662,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m6,M6,,,P036-R,0.6654,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m7,M7,,,P036-R,0.7242,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m8,M8,,,P036-R,0.6654,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m10,M10,,,P036-R,0.7482,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m12,M12,,,P036-R,0.6415,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.64
+din-938,din-938-m14,M14,,,P036-R,0.7711,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m16,M16,,,P036-R,0.7408,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m18,M18,,,P036-R,0.8307,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m20,M20,,,P036-R,0.7488,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m22,M22,,,P036-R,0.7674,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m24,M24,,,P036-R,0.6105,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.61
+din-938,din-938-m27,M27,,,P036-R,0.8231,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m30,M30,,,P036-R,0.7483,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m33,M33,,,P036-R,0.7149,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m36,M36,,,P036-R,0.7331,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m42,M42,,,P036-R,0.7481,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m45,M45,,,P036-R,0.7951,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m48,M48,,,P036-R,0.7113,pending_review,class=candidate_own_evidence; verify=pending_review
+din-938,din-938-m52,M52,,,P036-R,0.8142,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m4,M4,,,P037-L,0.6574,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m5,M5,,,P037-L,0.6625,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m6,M6,,,P037-L,0.6435,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.64
+din-939,din-939-m7,M7,,,P037-L,0.7989,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m10,M10,,,P037-L,0.7495,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m12,M12,,,P037-L,0.6847,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m14,M14,,,P037-L,0.8307,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m16,M16,,,P037-L,0.6774,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m18,M18,,,P037-L,0.7259,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m20,M20,,,P037-L,0.7484,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m22,M22,,,P037-L,0.7784,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m24,M24,,,P037-L,0.7451,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m27,M27,,,P037-L,0.8181,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m30,M30,,,P037-L,0.6505,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m33,M33,,,P037-L,0.8309,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m36,M36,,,P037-L,0.7493,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m42,M42,,,P037-L,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m45,M45,,,P037-L,0.8284,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m48,M48,,,P037-L,0.7490,pending_review,class=candidate_own_evidence; verify=pending_review
+din-939,din-939-m52,M52,,,P037-L,0.8305,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m1,M1,,,P037-R,0.6659,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m2,M2,,,P037-R,0.6663,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m3,M3,,,P037-R,0.6646,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m4,M4,,,P037-R,0.6565,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m5,M5,,,P037-R,0.5186,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.52
+din-934,din-934-m6,M6,,,P037-R,0.6655,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m7,M7,,,P037-R,0.7986,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m8,M8,,,P037-R,0.6234,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.62
+din-934,din-934-m10,M10,,,P037-R,0.6417,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.64
+din-934,din-934-m12,M12,,,P037-R,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m14,M14,,,P037-R,0.7763,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m16,M16,,,P037-R,0.6281,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.63
+din-934,din-934-m18,M18,,,P037-R,0.7776,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m20,M20,,,P037-R,0.7351,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m22,M22,,,P037-R,0.6799,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m24,M24,,,P037-R,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m27,M27,,,P037-R,0.7617,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m30,M30,,,P037-R,0.7493,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m33,M33,,,P037-R,0.7227,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m36,M36,,,P037-R,0.7493,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m42,M42,,,P037-R,0.7132,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m45,M45,,,P037-R,0.7733,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m48,M48,,,P037-R,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m1.2,M1.2,,,P037-R,0.7978,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m1.4,M1.4,,,P037-R,0.7992,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m1.6,M1.6,,,P037-R,0.7997,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m1.7,M1.7,,,P037-R,0.7894,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m2.3,M2.3,,,P037-R,0.8502,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m2.5,M2.5,,,P037-R,0.5853,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.59
+din-934,din-934-m2.6,M2.6,,,P037-R,0.8314,pending_review,class=candidate_own_evidence; verify=pending_review
+din-934,din-934-m3.5,M3.5,,,P037-R,0.8518,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6923,din-6923-m5,M5,,,P038-L,0.6546,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6923,din-6923-m6,M6,,,P038-L,0.6659,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6923,din-6923-m8,M8,,,P038-L,0.6628,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6923,din-6923-m10,M10,,,P038-L,0.7495,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6923,din-6923-m12,M12,,,P038-L,0.7399,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6923,din-6923-m14,M14,,,P038-L,0.7497,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6923,din-6923-m16,M16,,,P038-L,0.7483,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6923,din-6923-m20,M20,,,P038-L,0.7492,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m2,M2,,,P038-R,0.6661,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m3,M3,,,P038-R,0.5773,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.58
+din-439-2,din-439-2-m4,M4,,,P038-R,0.6665,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m5,M5,,,P038-R,0.6322,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.63
+din-439-2,din-439-2-m6,M6,,,P038-R,0.6620,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m8,M8,,,P038-R,0.6625,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m10,M10,,,P038-R,0.7417,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m12,M12,,,P038-R,0.7482,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m14,M14,,,P038-R,0.7189,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m16,M16,,,P038-R,0.7498,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m20,M20,,,P038-R,0.7484,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m22,M22,,,P038-R,0.8251,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m24,M24,,,P038-R,0.7497,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m27,M27,,,P038-R,0.7826,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m30,M30,,,P038-R,0.7320,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m36,M36,,,P038-R,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m42,M42,,,P038-R,0.7497,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m45,M45,,,P038-R,0.8311,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m48,M48,,,P038-R,0.7427,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m52,M52,,,P038-R,0.8323,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m1.6,M1.6,,,P038-R,0.7467,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m1.8,M1.8,,,P038-R,0.7734,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m2.5,M2.5,,,P038-R,0.6614,pending_review,class=candidate_own_evidence; verify=pending_review
+din-439-2,din-439-2-m3.5,M3.5,,,P038-R,0.8209,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m3,M3,,,P039-L,0.5766,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.58
+din-985,din-985-m4,M4,,,P039-L,0.6660,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m5,M5,,,P039-L,0.6659,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m6,M6,,,P039-L,0.6663,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m7,M7,,,P039-L,0.6657,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m8,M8,,,P039-L,0.6639,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m10,M10,,,P039-L,0.7492,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m12,M12,,,P039-L,0.7471,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m14,M14,,,P039-L,0.7498,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m16,M16,,,P039-L,0.7497,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m18,M18,,,P039-L,0.7184,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m20,M20,,,P039-L,0.7489,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m22,M22,,,P039-L,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m24,M24,,,P039-L,0.7497,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m27,M27,,,P039-L,0.7494,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m30,M30,,,P039-L,0.7494,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m33,M33,,,P039-L,0.7495,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m36,M36,,,P039-L,0.7489,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m42,M42,,,P039-L,0.7466,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m45,M45,,,P039-L,0.7453,pending_review,class=candidate_own_evidence; verify=pending_review
+din-985,din-985-m48,M48,,,P039-L,0.7202,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6927,din-6927-m5,M5,,,P039-R,0.6655,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6927,din-6927-m8,M8,,,P039-R,0.6623,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6927,din-6927-m10,M10,,,P039-R,0.7492,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6927,din-6927-m12,M12,,,P039-R,0.6301,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.63
+din-6927,din-6927-m14,M14,,,P039-R,0.8323,pending_review,class=candidate_own_evidence; verify=pending_review
+din-6927,din-6927-m16,M16,,,P039-R,0.6266,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.63
+din-6927,din-6927-m20,M20,,,P039-R,0.7482,pending_review,class=candidate_own_evidence; verify=pending_review
+din-1587,din-1587-m4,M4,,,P040-L,0.6661,pending_review,class=candidate_own_evidence; verify=pending_review
+din-1587,din-1587-m5,M5,,,P040-L,0.6656,pending_review,class=candidate_own_evidence; verify=pending_review
+din-1587,din-1587-m6,M6,,,P040-L,0.6657,pending_review,class=candidate_own_evidence; verify=pending_review
+din-1587,din-1587-m8,M8,,,P040-L,0.6653,pending_review,class=candidate_own_evidence; verify=pending_review
+din-1587,din-1587-m10,M10,,,P040-L,0.6718,pending_review,class=candidate_own_evidence; verify=pending_review
+din-1587,din-1587-m12,M12,,,P040-L,0.7497,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m2,M2,,,P040-R,0.5587,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.56
+din-125-1,din-125-1-m3,M3,,,P040-R,0.5965,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.60
+din-125-1,din-125-1-m4,M4,,,P040-R,0.6662,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m5,M5,,,P040-R,0.5020,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.50
+din-125-1,din-125-1-m6,M6,,,P040-R,0.6656,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m7,M7,,,P040-R,0.5333,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.53
+din-125-1,din-125-1-m8,M8,,,P040-R,0.6660,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m10,M10,,,P040-R,0.7341,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m12,M12,,,P040-R,0.7495,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m14,M14,,,P040-R,0.7498,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m16,M16,,,P040-R,0.7493,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m18,M18,,,P040-R,0.7490,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m20,M20,,,P040-R,0.7492,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m22,M22,,,P040-R,0.7423,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m24,M24,,,P040-R,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m26,M26,,,P040-R,0.7467,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m27,M27,,,P040-R,0.6328,pending_review,class=candidate_own_evidence; verify=pending_review; low_score=0.63
+din-125-1,din-125-1-m28,M28,,,P040-R,0.6519,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m30,M30,,,P040-R,0.6658,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m32,M32,,,P040-R,0.7496,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m33,M33,,,P040-R,0.7494,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m35,M35,,,P040-R,0.7493,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m36,M36,,,P040-R,0.7491,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m38,M38,,,P040-R,0.6977,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m39,M39,,,P040-R,0.7491,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m40,M40,,,P040-R,0.7493,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m1.6,M1.6,,,P040-R,0.7974,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m1.7,M1.7,,,P040-R,0.7961,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m2.3,M2.3,,,P040-R,0.6618,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m2.5,M2.5,,,P040-R,0.7149,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m2.6,M2.6,,,P040-R,0.7898,pending_review,class=candidate_own_evidence; verify=pending_review
+din-125-1,din-125-1-m3.5,M3.5,,,P040-R,0.7557,pending_review,class=candidate_own_evidence; verify=pending_review

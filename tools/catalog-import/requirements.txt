@@ -1,0 +1,11 @@
+# P1-A · 金海源 PDF 数字化与证据提取 — 依赖锁定
+# Python 3.14.4 (win_amd64) · 实际安装版本见 data/catalog-staging/manifest/pdf-manifest.json → env
+pymupdf==1.28.2
+pillow==12.3.0
+numpy==2.5.2
+opencv-python-headless==5.1.0.95
+pydantic
+rapidocr-onnxruntime
+onnxruntime
+paddlepaddle   # 目标引擎：Python 3.14 暂无官方 wheel，安装失败时自动降级为 RapidOCR（同一 OcrEngine 抽象）
+paddleocr      # 同上

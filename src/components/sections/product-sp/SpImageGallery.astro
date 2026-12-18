@@ -1,0 +1,127 @@
+---
+/**
+ * SpImageGallery — 单品详情页图片区（P3-D4-B）。
+ * 一个主图区 + 两个固定缩略图（Product Photo / Engineering Drawing），点击切换主图，选中项蓝框。
+ * 默认显示产品照片；无照片时默认显示工程图；缺失角色不生成虚假缩略图；无 1 of N / 轮播箭头。
+ * 仅当工程图被选中且该 SP 尺寸矩阵有符号时，展示符号对应提示（符号来自矩阵数据，不写死）。
+ */
+interface Props {
+	spName: string;
+	spId: string;
+	photo: string | null;
+	drawing: string | null;
+	symbols: string[];
+}
+const { spName, spId, photo, drawing, symbols } = Astro.props;
+const hasPhoto = Boolean(photo);
+const hasDrawing = Boolean(drawing);
+const initial: 'photo' | 'drawing' | null = hasPhoto ? 'photo' : hasDrawing ? 'drawing' : null;
+const thumb =
+	'flex w-160 shrink-0 cursor-pointer flex-col items-center gap-6 rounded-lg border-2 border-transparent bg-gray-vlight p-8 transition-colors';
+---
+
+<div class="w-full" aria-label="Product images" data-gallery={spId}>
+		{
+			initial ? (
+				<Fragment>
+					<div class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-lg bg-gray-vlight">
+						{hasPhoto && (
+							<img
+								data-pane="photo"
+								src={photo as string}
+								alt={`${spName} — product photo`}
+								class:list={['h-full w-full object-contain', initial !== 'photo' && 'is-hidden']}
+								decoding="async"
+							/>
+						)}
+						{hasDrawing && (
+							<img
+								data-pane="drawing"
+								src={drawing as string}
+								alt={`${spName} — engineering drawing`}
+								class:list={['h-full w-full object-contain', initial !== 'drawing' && 'is-hidden']}
+								decoding="async"
+							/>
+						)}
+					</div>
+
+					{hasDrawing && symbols.length > 0 && (
+						<p
+							data-note="drawing"
+							class:list={['mt-8 mb-0 text-p-s text-gray-medium', initial !== 'drawing' && 'is-hidden']}
+						>
+							Drawing symbols correspond to the dimensional table below: {symbols.join(', ')}
+						</p>
+					)}
+
+					<div class="mt-12 flex flex-wrap gap-12">
+						{hasPhoto && (
+							<button
+								type="button"
+								data-thumb="photo"
+								aria-pressed={initial === 'photo' ? 'true' : 'false'}
+								aria-label="Show product photo"
+								class:list={[thumb, initial === 'photo' && 'is-active']}
+							>
+								<img src={photo as string} alt="" class="h-[84px] w-full object-contain" decoding="async" />
+								<span class="whitespace-nowrap text-p-s text-gray-medium">Product Photo</span>
+							</button>
+						)}
+						{hasDrawing && (
+							<button
+								type="button"
+								data-thumb="drawing"
+								aria-pressed={initial === 'drawing' ? 'true' : 'false'}
+								aria-label="Show engineering drawing"
+								class:list={[thumb, initial === 'drawing' && 'is-active']}
+							>
+								<img src={drawing as string} alt="" class="h-[84px] w-full object-contain" decoding="async" />
+								<span class="whitespace-nowrap text-p-s text-gray-medium">Engineering Drawing</span>
+							</button>
+						)}
+					</div>
+				</Fragment>
+			) : (
+				<div class="flex aspect-[4/3] w-full items-center justify-center rounded-lg border border-blue-light text-p-s text-gray-medium">
+					Product images available on request
+				</div>
+			)
+		}
+</div>
+
+<script is:inline>
+	document.querySelectorAll('[data-gallery]').forEach(function (root) {
+		var thumbs = root.querySelectorAll('[data-thumb]');
+		var panes = root.querySelectorAll('[data-pane]');
+		var notes = root.querySelectorAll('[data-note]');
+		function set(role) {
+			thumbs.forEach(function (b) {
+				var on = b.getAttribute('data-thumb') === role;
+				b.setAttribute('aria-pressed', on ? 'true' : 'false');
+				b.classList.toggle('is-active', on);
+			});
+			panes.forEach(function (p) {
+				p.classList.toggle('is-hidden', p.getAttribute('data-pane') !== role);
+			});
+			notes.forEach(function (n) {
+				n.classList.toggle('is-hidden', n.getAttribute('data-note') !== role);
+			});
+		}
+		thumbs.forEach(function (b) {
+			b.addEventListener('click', function () {
+				set(b.getAttribute('data-thumb'));
+			});
+		});
+		var init = root.querySelector('[data-thumb][aria-pressed="true"]');
+		if (init) set(init.getAttribute('data-thumb'));
+	});
+</script>
+
+<style>
+	.is-hidden {
+		display: none;
+	}
+	[data-thumb].is-active {
+		border-color: #1f6feb;
+	}
+</style>

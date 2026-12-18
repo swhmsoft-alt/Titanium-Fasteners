@@ -146,42 +146,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that carry the fluid load',
 		tiles: [
-			{
-				href: '/products/bolts/double-end-stud-bolts/',
-				image: '/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp',
-				alt: 'Titanium double end stud bolts for high-pressure flange joints.',
-				label: 'Fasteners',
-				title: 'Titanium Double End Stud Bolts',
-				description:
-					'DIN 938 and DIN 939 studs for flanged pressure joints — the through-bolt that closes a hydrogen or chemical line.',
-			},
-			{
-				href: '/products/bolts/hexagon-flange-bolts/',
-				image: '/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp',
-				alt: 'Titanium hexagon flange bolts with integrated washer bases.',
-				label: 'Fasteners',
-				title: 'Titanium Flange Bolts',
-				description:
-					'DIN 6921 flange bolts with an integrated washer base — one part, one sealing face, no separate washer to lose.',
-			},
-			{
-				href: '/products/nuts/hex-nut/',
-				image: '/images/products/TI-HEX-NUT-BZ-301-nuts-titanium.webp',
-				alt: 'Titanium hexagon full nuts in Grade 2 and Grade 5.',
-				label: 'Fasteners',
-				title: 'Titanium Hexagon Nuts',
-				description:
-					'DIN 934 full nuts on the clamped side of the joint, cut from the same heat as the bolt where the lot allows.',
-			},
-			{
-				href: '/products/washers/plain-washers/',
-				image: '/images/products/TI-PLAIN-WASHERS-BZ-401-washers-titanium.webp',
-				alt: 'Titanium plain washers stacked on a white background.',
-				label: 'Fasteners',
-				title: 'Titanium Plain Washers',
-				description:
-					'Form A to DIN 125 and ISO 7089 — the element that spreads the load and defines the sealing face under the bolt head.',
-			},
 		],
 	},
 	note: {

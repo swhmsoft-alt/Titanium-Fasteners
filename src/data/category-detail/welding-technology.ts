@@ -139,42 +139,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that work alongside a welded joint',
 		tiles: [
-			{
-				href: '/products/bolts/double-end-stud-bolts/',
-				image: '/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp',
-				alt: 'Titanium double end stud bolts for welded and stud-welded structures.',
-				label: 'Fasteners',
-				title: 'Titanium Double End Stud Bolts',
-				description:
-					'DIN 938 and DIN 939 studs — the through-bolt that carries load into a welded section.',
-			},
-			{
-				href: '/products/bolts/hexagon-head-bolts-partial-thread/',
-				image: '/images/products/TI-HEXAGON-HEAD-BOLTS-PARTIAL-THREAD-BZ-104-bolts-titanium.webp',
-				alt: 'Titanium partial thread hex head bolts for elevated temperature service.',
-				label: 'Fasteners',
-				title: 'Titanium Partial Thread Hex Bolts',
-				description:
-					'DIN 931 partial thread bolts for high-temperature process and exhaust service.',
-			},
-			{
-				href: '/products/bolts/hex-socket-head-cap-bolts/',
-				image: '/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-BZ-106-bolts-titanium.webp',
-				alt: 'Titanium hex socket head cap bolts for aerospace and airframe attachment.',
-				label: 'Fasteners',
-				title: 'Titanium Socket Head Cap Bolts',
-				description:
-					'DIN 912 full thread for airframe and equipment attachment where the head must sit low.',
-			},
-			{
-				href: '/products/nuts/hex-nut/',
-				image: '/images/products/TI-HEX-NUT-BZ-301-nuts-titanium.webp',
-				alt: 'Titanium hexagon full nuts in Grade 2 and Grade 5.',
-				label: 'Fasteners',
-				title: 'Titanium Hexagon Nuts',
-				description:
-					'DIN 934 full nuts on the clamped side of the joint, cut from the same heat as the bolt.',
-			},
 		],
 	},
 	note: {

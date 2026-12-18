@@ -6,173 +6,165 @@ import type { AssetEntry } from './types';
 
 export const ASSETS: AssetEntry[] = [
 	{
-		"code": "TI-12-POINT-FLANGE-BOLTS",
+		"code": "TI-CROSS-RECESSED-SCREWS",
 		"seq": 99,
-		"original": "BZ-112-bolts-titanium.webp",
+		"original": "product_photo.webp",
 		"role": "image",
-		"url": "/images/products/TI-12-POINT-FLANGE-BOLTS-BZ-112-bolts-titanium.webp",
-		"family_id": "12-point-flange-bolts"
+		"url": "/images/products/TI-CROSS-RECESSED-SCREWS-product_photo.webp",
+		"family_id": "cross-recessed-screws"
 	},
 	{
-		"code": "TI-COUNTERSUNK-HEAD-CAP-SCREWS",
+		"code": "TI-DOUBLE-END-STUDS",
 		"seq": 99,
-		"original": "BZ-202-screws-titanium.webp",
+		"original": "product_photo.webp",
 		"role": "image",
-		"url": "/images/products/TI-COUNTERSUNK-HEAD-CAP-SCREWS-BZ-202-screws-titanium.webp",
-		"family_id": "countersunk-head-cap-screws"
+		"url": "/images/products/TI-DOUBLE-END-STUDS-product_photo.webp",
+		"family_id": "double-end-studs"
 	},
 	{
-		"code": "TI-DOUBLE-END-STUD-BOLTS",
+		"code": "TI-FLANGE-NUTS",
 		"seq": 99,
-		"original": "BZ-110-bolts-titanium.webp",
+		"original": "product_photo.webp",
 		"role": "image",
-		"url": "/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp",
-		"family_id": "double-end-stud-bolts"
+		"url": "/images/products/TI-FLANGE-NUTS-product_photo.webp",
+		"family_id": "flange-nuts"
 	},
 	{
-		"code": "TI-HEX-HEAD-BOLTS-FULLY-THREADED",
+		"code": "TI-HEX-FLANGE-BOLTS",
 		"seq": 99,
-		"original": "BZ-102-bolts-titanium.webp",
+		"original": "din-6921-product_photo.webp",
+		"role": "image",
+		"url": "/images/products/TI-HEX-FLANGE-BOLTS-din-6921-product_photo.webp",
+		"family_id": "hex-flange-bolts"
+	},
+	{
+		"code": "TI-HEX-HEAD-BOLTS",
+		"seq": 99,
+		"original": "FULLY-THREADED-BZ-102-bolts-titanium.webp",
 		"role": "image",
 		"url": "/images/products/TI-HEX-HEAD-BOLTS-FULLY-THREADED-BZ-102-bolts-titanium.webp",
-		"family_id": "hex-head-bolts-fully-threaded"
+		"family_id": "hex-head-bolts"
 	},
 	{
-		"code": "TI-HEX-NUT",
+		"code": "TI-HEX-NUTS",
 		"seq": 99,
-		"original": "BZ-301-nuts-titanium.webp",
+		"original": "din-934-product_photo.webp",
 		"role": "image",
-		"url": "/images/products/TI-HEX-NUT-BZ-301-nuts-titanium.webp",
-		"family_id": "hex-nut"
+		"url": "/images/products/TI-HEX-NUTS-din-934-product_photo.webp",
+		"family_id": "hex-nuts"
 	},
 	{
-		"code": "TI-HEX-SOCKET-BUTTON-HEAD-BOLTS",
+		"code": "TI-LOCK-NUTS",
 		"seq": 99,
-		"original": "BZ-107-bolts-titanium.webp",
+		"original": "product_photo.webp",
 		"role": "image",
-		"url": "/images/products/TI-HEX-SOCKET-BUTTON-HEAD-BOLTS-BZ-107-bolts-titanium.webp",
-		"family_id": "hex-socket-button-head-bolts"
-	},
-	{
-		"code": "TI-HEX-SOCKET-COUNTERSUNK-FLAT-HEAD-BOLTS",
-		"seq": 99,
-		"original": "BZ-108-bolts-titanium.webp",
-		"role": "image",
-		"url": "/images/products/TI-HEX-SOCKET-COUNTERSUNK-FLAT-HEAD-BOLTS-BZ-108-bolts-titanium.webp",
-		"family_id": "hex-socket-countersunk-flat-head-bolts"
-	},
-	{
-		"code": "TI-HEX-SOCKET-HEAD-CAP-BOLTS",
-		"seq": 99,
-		"original": "BZ-106-bolts-titanium.webp",
-		"role": "image",
-		"url": "/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-BZ-106-bolts-titanium.webp",
-		"family_id": "hex-socket-head-cap-bolts"
-	},
-	{
-		"code": "TI-HEX-SOCKET-HEAD-CAP-BOLTS-FULL-THREAD",
-		"seq": 99,
-		"original": "BZ-101-bolts-titanium.webp",
-		"role": "image",
-		"url": "/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-FULL-THREAD-BZ-101-bolts-titanium.webp",
-		"family_id": "hex-socket-head-cap-bolts-full-thread"
-	},
-	{
-		"code": "TI-HEX-SOCKET-HEAD-CAP-SCREW",
-		"seq": 99,
-		"original": "BZ-201-screws-titanium.webp",
-		"role": "image",
-		"url": "/images/products/TI-HEX-SOCKET-HEAD-CAP-SCREW-BZ-201-screws-titanium.webp",
-		"family_id": "hex-socket-head-cap-screw"
-	},
-	{
-		"code": "TI-HEXAGON-FLANGE-BOLTS",
-		"seq": 99,
-		"original": "BZ-105-bolts-titanium.webp",
-		"role": "image",
-		"url": "/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp",
-		"family_id": "hexagon-flange-bolts"
-	},
-	{
-		"code": "TI-HEXAGON-HEAD-BOLTS-FULL-THREAD",
-		"seq": 99,
-		"original": "BZ-103-bolts-titanium.webp",
-		"role": "image",
-		"url": "/images/products/TI-HEXAGON-HEAD-BOLTS-FULL-THREAD-BZ-103-bolts-titanium.webp",
-		"family_id": "hexagon-head-bolts-full-thread"
-	},
-	{
-		"code": "TI-HEXAGON-HEAD-BOLTS-PARTIAL-THREAD",
-		"seq": 99,
-		"original": "BZ-104-bolts-titanium.webp",
-		"role": "image",
-		"url": "/images/products/TI-HEXAGON-HEAD-BOLTS-PARTIAL-THREAD-BZ-104-bolts-titanium.webp",
-		"family_id": "hexagon-head-bolts-partial-thread"
+		"url": "/images/products/TI-LOCK-NUTS-product_photo.webp",
+		"family_id": "lock-nuts"
 	},
 	{
 		"code": "TI-PLAIN-WASHERS",
 		"seq": 99,
-		"original": "BZ-401-washers-titanium.webp",
+		"original": "din-125-1-product_photo.webp",
 		"role": "image",
-		"url": "/images/products/TI-PLAIN-WASHERS-BZ-401-washers-titanium.webp",
+		"url": "/images/products/TI-PLAIN-WASHERS-din-125-1-product_photo.webp",
 		"family_id": "plain-washers"
 	},
 	{
-		"code": "TI-TORX-FLANGE-HEAD-BOLTS",
+		"code": "TI-SET-SCREWS",
 		"seq": 99,
-		"original": "BZ-109-bolts-titanium.webp",
+		"original": "din-913-product_photo.webp",
 		"role": "image",
-		"url": "/images/products/TI-TORX-FLANGE-HEAD-BOLTS-BZ-109-bolts-titanium.webp",
-		"family_id": "torx-flange-head-bolts"
+		"url": "/images/products/TI-SET-SCREWS-din-913-product_photo.webp",
+		"family_id": "set-screws"
+	},
+	{
+		"code": "TI-SLOTTED-SCREWS",
+		"seq": 99,
+		"original": "din-963-product_photo.webp",
+		"role": "image",
+		"url": "/images/products/TI-SLOTTED-SCREWS-din-963-product_photo.webp",
+		"family_id": "slotted-screws"
+	},
+	{
+		"code": "TI-SOCKET-COUNTERSUNK-SCREWS",
+		"seq": 99,
+		"original": "din-7991-product_photo.webp",
+		"role": "image",
+		"url": "/images/products/TI-SOCKET-COUNTERSUNK-SCREWS-din-7991-product_photo.webp",
+		"family_id": "socket-countersunk-screws"
+	},
+	{
+		"code": "TI-SOCKET-HEAD-CAP-SCREWS",
+		"seq": 99,
+		"original": "din-912-product_photo.webp",
+		"role": "image",
+		"url": "/images/products/TI-SOCKET-HEAD-CAP-SCREWS-din-912-product_photo.webp",
+		"family_id": "socket-head-cap-screws"
+	},
+	{
+		"code": "TI-SPRING-LOCK-WASHERS",
+		"seq": 99,
+		"original": "product_photo.webp",
+		"role": "image",
+		"url": "/images/products/TI-SPRING-LOCK-WASHERS-product_photo.webp",
+		"family_id": "spring-lock-washers"
+	},
+	{
+		"code": "TI-THIN-NUTS",
+		"seq": 99,
+		"original": "product_photo.webp",
+		"role": "image",
+		"url": "/images/products/TI-THIN-NUTS-product_photo.webp",
+		"family_id": "thin-nuts"
 	}
 ];
 
 /** 族 → 全部图片（按序号）。 */
 export const FAMILY_IMAGES: Record<string, string[]> = {
-	"hex-socket-head-cap-screw": [
-		"/images/products/TI-HEX-SOCKET-HEAD-CAP-SCREW-BZ-201-screws-titanium.webp"
+	"hex-flange-bolts": [
+		"/images/products/TI-HEX-FLANGE-BOLTS-din-6921-product_photo.webp"
 	],
-	"hex-nut": [
-		"/images/products/TI-HEX-NUT-BZ-301-nuts-titanium.webp"
-	],
-	"countersunk-head-cap-screws": [
-		"/images/products/TI-COUNTERSUNK-HEAD-CAP-SCREWS-BZ-202-screws-titanium.webp"
-	],
-	"hex-head-bolts-fully-threaded": [
+	"hex-head-bolts": [
 		"/images/products/TI-HEX-HEAD-BOLTS-FULLY-THREADED-BZ-102-bolts-titanium.webp"
 	],
+	"cross-recessed-screws": [
+		"/images/products/TI-CROSS-RECESSED-SCREWS-product_photo.webp"
+	],
+	"set-screws": [
+		"/images/products/TI-SET-SCREWS-din-913-product_photo.webp"
+	],
+	"slotted-screws": [
+		"/images/products/TI-SLOTTED-SCREWS-din-963-product_photo.webp"
+	],
+	"socket-countersunk-screws": [
+		"/images/products/TI-SOCKET-COUNTERSUNK-SCREWS-din-7991-product_photo.webp"
+	],
+	"socket-head-cap-screws": [
+		"/images/products/TI-SOCKET-HEAD-CAP-SCREWS-din-912-product_photo.webp"
+	],
+	"socket-low-head-screws": [],
+	"acorn-nuts": [],
+	"flange-nuts": [
+		"/images/products/TI-FLANGE-NUTS-product_photo.webp"
+	],
+	"hex-nuts": [
+		"/images/products/TI-HEX-NUTS-din-934-product_photo.webp"
+	],
+	"lock-nuts": [
+		"/images/products/TI-LOCK-NUTS-product_photo.webp"
+	],
+	"thin-nuts": [
+		"/images/products/TI-THIN-NUTS-product_photo.webp"
+	],
+	"spring-lock-washers": [
+		"/images/products/TI-SPRING-LOCK-WASHERS-product_photo.webp"
+	],
+	"double-end-studs": [
+		"/images/products/TI-DOUBLE-END-STUDS-product_photo.webp"
+	],
+	"threaded-rods": [],
 	"plain-washers": [
-		"/images/products/TI-PLAIN-WASHERS-BZ-401-washers-titanium.webp"
-	],
-	"hex-socket-head-cap-bolts-full-thread": [
-		"/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-FULL-THREAD-BZ-101-bolts-titanium.webp"
-	],
-	"hexagon-head-bolts-full-thread": [
-		"/images/products/TI-HEXAGON-HEAD-BOLTS-FULL-THREAD-BZ-103-bolts-titanium.webp"
-	],
-	"hexagon-head-bolts-partial-thread": [
-		"/images/products/TI-HEXAGON-HEAD-BOLTS-PARTIAL-THREAD-BZ-104-bolts-titanium.webp"
-	],
-	"hexagon-flange-bolts": [
-		"/images/products/TI-HEXAGON-FLANGE-BOLTS-BZ-105-bolts-titanium.webp"
-	],
-	"hex-socket-head-cap-bolts": [
-		"/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-BZ-106-bolts-titanium.webp"
-	],
-	"hex-socket-button-head-bolts": [
-		"/images/products/TI-HEX-SOCKET-BUTTON-HEAD-BOLTS-BZ-107-bolts-titanium.webp"
-	],
-	"hex-socket-countersunk-flat-head-bolts": [
-		"/images/products/TI-HEX-SOCKET-COUNTERSUNK-FLAT-HEAD-BOLTS-BZ-108-bolts-titanium.webp"
-	],
-	"torx-flange-head-bolts": [
-		"/images/products/TI-TORX-FLANGE-HEAD-BOLTS-BZ-109-bolts-titanium.webp"
-	],
-	"double-end-stud-bolts": [
-		"/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp"
-	],
-	"12-point-flange-bolts": [
-		"/images/products/TI-12-POINT-FLANGE-BOLTS-BZ-112-bolts-titanium.webp"
+		"/images/products/TI-PLAIN-WASHERS-din-125-1-product_photo.webp"
 	]
 };
 

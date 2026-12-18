@@ -1,0 +1,90 @@
+﻿id,label,din,iso,title,type,notes,auto,revision
+din-912,DIN 912,DIN 912,ISO 4762,Hexagon socket head cap screws,screw,Full thread,0,1983
+din-933,DIN 933,DIN 933,ISO 4017,Hexagon head bolts fully threaded,bolt,,0,1987
+din-934,DIN 934,DIN 934,ISO 4032,Hexagon nuts,nut,Style 1,0,1987
+din-125,DIN 125,DIN 125,ISO 7089,Plain washers,washer,200 HV,0,
+din-7991,DIN 7991,DIN 7991,ISO 10642,Hexagon socket head countersunk screws,screw,90 deg countersunk; DIN withdrawn,0,1986
+din-7380,DIN 7380,DIN 7380,ISO 7380-1 | ISO 7380,Hexagon socket head pan head screws,screw,Pan head,1,
+din-7984,DIN 7984,DIN 7984,,Hexagon socket head screws with low head,screw,Low head,0,2009
+din-6912,DIN 6912,DIN 6912,,Hexagon socket head screws with centre locating collar,screw,With locating collar,0,1985
+din-14579,DIN 14579,DIN 14579,ISO 14579,Hexagon socket head cap screws with flanged head,screw,Flanged head,0,
+din-7985,DIN 7985,DIN 7985,ISO 7045,Pan head slotted screws,screw,Slotted pan head,0,
+din-931,DIN 931,DIN 931,ISO 4014,Hexagon head bolts partially threaded,bolt,Partially threaded,1,
+din-961,DIN 961,DIN 961,ISO 8676,Hexagon head bolts with fine thread fully threaded,bolt,Fine thread,0,
+din-960,DIN 960,DIN 960,ISO 8765,Hexagon head bolts with fine thread partially threaded,bolt,Fine thread partial,0,1990
+din-6921,DIN 6921,DIN 6921,ISO 4162,Hexagon head bolts with flange,bolt,,1,1983
+din-913,DIN 913,DIN 913,ISO 4026,Hexagon socket set screws with flat point,screw,Set screw flat point,0,1980
+din-915,DIN 915,DIN 915,ISO 4028,Hexagon socket set screws with dog point,screw,Set screw dog point,0,
+din-551,DIN 551,DIN 551,ISO 4766,Slotted set screws with flat point,screw,Slotted set screw,0,
+din-553,DIN 553,DIN 553,ISO 7434,Slotted set screws with cone point,screw,Slotted set screw cone point,0,
+din-438,DIN 438,DIN 438,ISO 7436,Slotted set screws with cup point,screw,Slotted set screw cup point,0,
+din-439,DIN 439,DIN 439,ISO 4035,Hexagon thin nuts,nut,Style 1 thin,0,
+din-935,DIN 935,DIN 935,,Hexagon slotted nuts with castle nut form,nut,Castle nut,0,
+din-6923,DIN 6923,DIN 6923,,Hexagon nuts with flange,nut,Plain flange without serration,0,1983
+din-1587,DIN 1587,DIN 1587,,Hexagon dome nuts,nut,,0,1987
+din-9021,DIN 9021,DIN 9021,ISO 7093-1,Plain washers large outside diameter,washer,Large series,0,1990
+din-433,DIN 433,DIN 433,,Plain washers for use with cylindrical headed bolts,washer,,0,
+din-7349,DIN 7349,DIN 7349,,Plain washers heavy duty large outside diameter,washer,Heavy duty,0,
+din-975,DIN 975,DIN 975,,Threaded rods,screw,Threaded rod,0,1986
+din-976,DIN 976,DIN 976,,Threaded rods with short metric thread,screw,Short metric thread,0,
+din-939,DIN 939,DIN 939,,Studs with full length thread,stud,Stud,1,1995
+din-835,DIN 835,DIN 835,,Studs with short length thread,screw,Stud short,0,
+din-580,DIN 580,DIN 580,ISO 3266,Lifting eyes with eye bolt,screw,Lifting eye,0,
+din-444,DIN 444,DIN 444,,Lifting eyes with flat eye bolt,screw,Lifting eye flat,0,
+din-471,DIN 471,DIN 471,,Retaining rings for shafts,screw,External,0,
+din-472,DIN 472,DIN 472,,Retaining rings for bores,screw,Internal,0,
+din-980,DIN 980,DIN 980,,Hexagon all-metal lock nuts,nut,All-metal prevailing torque; ISO column intentionally empty - not equivalent to ISO 7042,0,
+din-6796,DIN 6796,DIN 6796,,Conical spring washers for bolted connections,washer,,0,
+din-2093,DIN 2093,DIN 2093,,Disc spring washers for bolted connections,washer,,0,
+din-137,DIN 137,DIN 137,,Cylindrical spring washers for bolted connections,washer,,0,
+din-938,DIN 938,DIN 938,,Hexagon head studs with full length thread,stud,,1,1995
+asme-b18.2.1,ASME B18.2.1,,,Heavy hex structural bolts,bolt,,1,
+astm-f468,ASTM F468,,,Standard specification for steel bolts,bolt,,1,
+din-34800,DIN 34800,DIN 34800,,12-point flange bolts,bolt,,1,
+iso-7380-2,ISO 7380-2,,,Hexagon socket head bolts with flange,bolt,,1,
+custom,Custom / non-standard,,,Made to drawing or customer specification,bolt,,1,
+gbt-5782,GB/T 5782,,,Hexagon Head Bolts — Product Grade A,bolt,,0,2000
+gbt-5783,GB/T 5783,,,Hexagon Head Bolts — Full Thread,bolt,,0,2000
+gbt-5785,GB/T 5785,,,Hexagon Head Bolts with Fine Pitch Thread,bolt,,0,2000
+gbt-5787,GB/T 5787,,,Hexagon Flange Bolts — Product Grade B,bolt,,0,1986
+gbt-5789,GB/T 5789,,,Hexagon Flange Bolts — Heavy Series,bolt,,0,1986
+gbt-70-1,GB/T 70.1,,,Hexagon Socket Head Cap Screws,screw,,0,2008
+gbt-70-2,GB/T 70.2,,,Hexagon Socket Head Cap Screws — Pan Head,screw,,0,2008
+gbt-70-3,GB/T 70.3,,,Hexagon Socket Countersunk Head Screws,screw,,0,2008
+gbt-67,GB/T 67,,,Slotted Pan Head Screws,screw,,0,2000
+gbt-68,GB/T 68,,,Slotted Countersunk Head Screws,screw,,0,2000
+gbt-818,GB/T 818,,,Cross Recessed Pan Head Screws,screw,,0,2000
+gbt-819-1,GB/T 819.1,,,Cross Recessed Countersunk Head Screws,screw,,0,2016
+gbt-2671-1,GB/T 2671.1,,,Hexalobular Socket Thin Head Cap Screws,screw,,0,2004
+gbt-2671-2,GB/T 2671.2,,,Hexalobular Socket Head Cap Screws,screw,,0,2004
+gbt-2672,GB/T 2672,,,Hexalobular Socket Pan Head Screws,screw,,0,2017
+gbt-2673,GB/T 2673,,,Hexalobular Socket Countersunk Head Screws,screw,,0,2007
+gbt-73,GB/T 73,,,Slotted Set Screws with Flat Point,screw,,0,1985
+gbt-77,GB/T 77,,,Hexagon Socket Set Screws with Flat Point,screw,,0,2000
+gbt-897,GB/T 897,,,Double End Studs bm=1d,stud,,0,1988
+gbt-898,GB/T 898,,,Double End Studs bm=1.25d,stud,,0,1988
+gbt-901,GB/T 901,,,Double End Studs (Clamping Type),stud,,0,1988
+gbt-6170,GB/T 6170,,,Hexagon Nuts — Style 1,nut,,0,2000
+gbt-6172-1,GB/T 6172.1,,,Hexagon Thin Nuts,nut,,0,2000
+gbt-6172-2,GB/T 6172.2,,,Prevailing Torque Type Hexagon Thin Nuts,nut,,0,2000
+gbt-6177-1,GB/T 6177.1,,,Hexagon Flange Nuts — Style 2,nut,,0,2000
+gbt-923,GB/T 923,,,Acorn Nuts,nut,,0,1988
+gbt-97-1,GB/T 97.1,,,Plain Washers — Product Grade A,washer,,0,2002
+gbt-96-1,GB/T 96.1,,,Plain Washers — Large Series,washer,,0,2002
+gbt-93,GB/T 93,,,Single Coil Spring Lock Washers,washer,,0,1987
+gbt-867,GB/T 867,,,Round Head Rivets,rivet,,0,1986
+gbt-869,GB/T 869,,,Countersunk Head Rivets,rivet,,0,1986
+jbzq-4321,JB/ZQ 4321,,,Bolts — Type U,bolt,,0,1997
+din-931-1,DIN 931-1,DIN 931-1,,Hexagon Head Bolts — Strength Shank,bolt,,0,1987
+din-912-tap,DIN 912 TAP,DIN 912 TAP,,Hexagon Socket Tapered Cap Screws,screw,**P2 裁决 Q-A16**：暂独立保留（`din-912-tap`），不与普通 DIN 912 合并，等待产品证据确认；OCR 原文为 `DIN 912 TAP`,0,
+din-84,DIN 84,DIN 84,,Slotted Head Cap Screws,screw,,0,1990
+din-85,DIN 85,DIN 85,,Slotted Pan Head Screws,screw,,0,
+din-963,DIN 963,DIN 963,,Slotted Countersunk Head Screws,screw,,0,1990
+din-965,DIN 965,DIN 965,,Cross Recessed Countersunk Head Screws,screw,,0,1990
+din-439-2,DIN 439-2,DIN 439-2,,Chamfered Hexagon Thin Nuts,nut,,0,1987
+din-985,DIN 985,DIN 985,,Prevailing Torque Type Hexagon Thin Nuts,nut,,0,1987
+din-6927,DIN 6927,DIN 6927,,Prevailing Torque Type Hexagon Flange Nuts,nut,,0,1983
+din-125-1,DIN 125-1,DIN 125-1,,Plain Washers — Product Grade A,washer,,0,1990
+din-127,DIN 127,DIN 127,,Spring Lock Washers,washer,,0,1987
+jbt-1119,JB/T 1119,,,Clip Bolts (Assembly),bolt,**P2 裁决 Q-B2**：作为一个组合产品记录，不拆成多个产品。组件（据 P058-L/P058-R OCR 与索引 p110）：卡板、椭圆垫板（GB/T 912-1989）、圆头螺栓、螺母（GB/T 6170-1986）、垫圈（GB/T 96-1985）；型号档 K6A–K14C（P058-R 表含「材质」列，但未识别出牌号值 → 材质待核验）,0,1999
+gbt-1220,GB/T 1220,,,Studs (OCR 原文「螺柱」),,**P2 裁决 Q-B1：暂不批准归类（pending_review）**。证据：P058-R 顶部行 `GB/T 1220-1992 ‖ 螺柱 ‖ C1.5`；索引 p110 将 GB/T 1220-1992 标为「圆头螺栓」、p111 标为「螺柱」。GB/T 1220 为**不锈钢棒**标准，不能作钛螺柱的材料/产品标准依据 → 标准归属待业务/供应确认，未新建 special-studs 族,0,1992

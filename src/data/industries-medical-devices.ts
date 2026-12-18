@@ -69,9 +69,6 @@ export const MEDICAL_DEVICES: AppPageData = {
 				],
 				cta: { label: 'View machined cap screw families', familyId: 'hex-socket-head-cap-bolts' },
 				families: [
-					'hex-socket-head-cap-bolts',
-					'countersunk-head-cap-screws',
-					'hex-socket-button-head-bolts',
 				],
 			},
 			{

@@ -63,7 +63,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'screws',
-		href: '/products/screws/hex-socket-head-cap-screw/',
 	},
 	{
 		standard: 'DIN 933',
@@ -73,7 +72,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/hexagon-head-bolts-full-thread/',
 	},
 	{
 		standard: 'DIN 931',
@@ -83,7 +81,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/hexagon-head-bolts-partial-thread/',
 	},
 	{
 		standard: 'DIN 934',
@@ -93,7 +90,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'nuts',
-		href: '/products/nuts/hex-nut/',
 	},
 	{
 		standard: 'DIN 125',
@@ -103,7 +99,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'washers',
-		href: '/products/washers/plain-washers/',
 	},
 	{
 		standard: 'DIN 7991',
@@ -113,7 +108,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'screws',
-		href: '/products/screws/countersunk-head-cap-screws/',
 	},
 	{
 		standard: 'DIN 7380',
@@ -123,7 +117,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'screws',
-		href: '/products/bolts/hex-socket-button-head-bolts/',
 	},
 	{
 		standard: 'DIN 6921',
@@ -133,7 +126,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/hexagon-flange-bolts/',
 	},
 	{
 		standard: 'DIN 938',
@@ -143,7 +135,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'rods',
-		href: '/products/bolts/double-end-stud-bolts/',
 	},
 	{
 		standard: 'DIN 34800',
@@ -153,7 +144,6 @@ export const DIN_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/12-point-flange-bolts/',
 	},
 	{
 		standard: 'DIN 913',
@@ -269,7 +259,6 @@ export const ISO_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'screws',
-		href: '/products/screws/hex-socket-head-cap-screw/',
 	},
 	{
 		standard: 'ISO 4017',
@@ -279,7 +268,6 @@ export const ISO_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/hexagon-head-bolts-full-thread/',
 	},
 	{
 		standard: 'ISO 4014',
@@ -289,7 +277,6 @@ export const ISO_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/hexagon-head-bolts-partial-thread/',
 	},
 	{
 		standard: 'ISO 4032',
@@ -299,7 +286,6 @@ export const ISO_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'nuts',
-		href: '/products/nuts/hex-nut/',
 	},
 	{
 		standard: 'ISO 7089',
@@ -309,7 +295,6 @@ export const ISO_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'washers',
-		href: '/products/washers/plain-washers/',
 	},
 	{
 		standard: 'ISO 10642',
@@ -319,7 +304,6 @@ export const ISO_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'screws',
-		href: '/products/screws/countersunk-head-cap-screws/',
 	},
 	{
 		standard: 'ISO 7380-1',
@@ -329,7 +313,6 @@ export const ISO_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'screws',
-		href: '/products/bolts/hex-socket-button-head-bolts/',
 	},
 	{
 		standard: 'ISO 7380-2',
@@ -339,7 +322,6 @@ export const ISO_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/torx-flange-head-bolts/',
 	},
 	{
 		standard: 'ISO 4162',
@@ -349,7 +331,6 @@ export const ISO_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/hexagon-flange-bolts/',
 	},
 	{
 		standard: 'ISO 4026',
@@ -399,7 +380,6 @@ export const ASTM_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/hexagon-head-bolts-full-thread/',
 	},
 	{
 		standard: 'ASTM F593',
@@ -409,7 +389,6 @@ export const ASTM_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'screws',
-		href: '/products/screws/hex-socket-head-cap-screw/',
 	},
 	{
 		standard: 'ASME B18.2.1',
@@ -419,7 +398,6 @@ export const ASTM_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'bolts',
-		href: '/products/bolts/hexagon-head-bolts-partial-thread/',
 	},
 	{
 		standard: 'ASME B18.1.1',
@@ -429,7 +407,6 @@ export const ASTM_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'rods',
-		href: '/products/bolts/double-end-stud-bolts/',
 	},
 	{
 		standard: 'ASME B18.3',
@@ -439,7 +416,6 @@ export const ASTM_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'screws',
-		href: '/products/bolts/hex-socket-head-cap-bolts/',
 	},
 	{
 		standard: 'ASME B18.2.2',
@@ -449,7 +425,6 @@ export const ASTM_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'In Stock (3-5 Days)',
 		category: 'nuts',
-		href: '/products/nuts/hex-nut/',
 	},
 	{
 		standard: 'ASME B18.21.1',
@@ -459,7 +434,6 @@ export const ASTM_STANDARD_ROWS: StandardRow[] = [
 		grades: ['Gr2', 'Gr5'],
 		availability: 'Made to Order (7-12 Days)',
 		category: 'washers',
-		href: '/products/washers/plain-washers/',
 	},
 	{
 		standard: 'ASTM B348',

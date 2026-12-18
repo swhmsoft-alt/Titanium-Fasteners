@@ -75,10 +75,6 @@ export const RAIL_ROLLING_STOCK: AppPageData = {
 				],
 				cta: { label: 'View flange bolt and cap screw families', familyId: 'hexagon-flange-bolts' },
 				families: [
-					'hexagon-flange-bolts',
-					'hex-socket-head-cap-bolts',
-					'hexagon-head-bolts-partial-thread',
-					'hex-nut',
 				],
 			},
 			{
@@ -100,10 +96,6 @@ export const RAIL_ROLLING_STOCK: AppPageData = {
 				],
 				cta: { label: 'View countersunk and button head families', familyId: 'countersunk-head-cap-screws' },
 				families: [
-					'countersunk-head-cap-screws',
-					'hex-socket-button-head-bolts',
-					'plain-washers',
-					'hex-nut',
 				],
 			},
 		],

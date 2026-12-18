@@ -1,0 +1,57 @@
+---
+/**
+ * SpCatalogueExtract — 目录参数表的 OCR 原文摘录（P3-D2）。
+ * 只在有 spec 行（raw_cell）时渲染；value/min/max 全空 → 不呈现为供货规格。
+ */
+interface Props {
+	spName: string;
+	rows: { raw: string; evidence: string; status: string }[];
+}
+
+const { spName, rows } = Astro.props;
+---
+
+{
+	rows.length > 0 && (
+		<section class="container-fluid mb-48 mt-32 lg:mb-56 lg:mt-40">
+			<details class="rounded-lg border border-blue-light p-16 lg:p-24 [&::-webkit-details-marker]:hidden">
+				<summary class="relative flex w-full cursor-pointer items-center list-none">
+					<h2 class="text-lead mr-16 pr-16 text-blue-dark2 lg:mr-24 lg:pr-24">Catalogue table extract</h2>
+					<span class="text-p-s text-gray-medium">raw OCR cells · unverified</span>
+					<svg class="absolute right-0 transition-all duration-300 rotate-0 w-16 h-16 md:w-24 md:h-24" aria-hidden="true">
+						<use href="/images/sprite.svg#plus"></use>
+					</svg>
+					<svg class="absolute right-0 transition-all duration-150 -rotate-90 w-16 h-16 md:w-24 md:h-24" aria-hidden="true">
+						<use href="/images/sprite.svg#plus"></use>
+					</svg>
+				</summary>
+				<div class="mt-24 overflow-x-auto">
+					<table class="w-full min-w-[720px] border-collapse text-left">
+						<caption class="sr-only">
+							Raw catalogue table cells for {spName} — not verified specifications
+						</caption>
+						<thead>
+							<tr class="border-b border-gray-vlight">
+								<th scope="col" class="py-12 pr-16 text-p-sm font-medium text-gray lg:text-p-s">Raw cell (OCR)</th>
+								<th scope="col" class="py-12 pr-16 text-p-sm font-medium text-gray lg:text-p-s">Evidence</th>
+								<th scope="col" class="py-12 pr-16 text-p-sm font-medium text-gray lg:text-p-s">Status</th>
+							</tr>
+						</thead>
+						<tbody>
+							{rows.map((r) => (
+								<tr class="border-b border-gray-vlight">
+									<td class="py-12 pr-16 text-p-sm text-gray lg:text-p-s">{r.raw || '—'}</td>
+									<td class="py-12 pr-16 text-p-sm text-gray lg:text-p-s">{r.evidence}</td>
+									<td class="py-12 pr-16 text-p-sm text-gray lg:text-p-s">{r.status}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+				<p class="mt-24 text-center text-p text-blue-dark">
+					{rows.length} raw cells · extracted from the catalogue table, not verified as supply dimensions
+				</p>
+			</details>
+		</section>
+	)
+}

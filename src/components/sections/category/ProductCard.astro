@@ -25,13 +25,16 @@
 import type { ProductCardView } from '@data/products';
 import ProductFigure from '@components/ui/ProductFigure.astro';
 
+type CatalogCard = ProductCardView & { kind?: 'family' | 'product' };
+
 interface Props {
-	product: ProductCardView;
+	product: CatalogCard;
 	/** Only the first row is eager-loaded on the reference. */
 	priority?: boolean;
 }
 
 const { product, priority = false } = Astro.props;
+const kindLabel = product.kind === 'family' ? 'Family' : product.kind === 'product' ? 'Product' : '';
 ---
 
 <article class="mb-4 h-full">
@@ -47,6 +50,13 @@ const { product, priority = false } = Astro.props;
 		/>
 
 		<div class="flex flex-1 flex-col p-16 lg:p-20">
+			{
+				kindLabel && (
+					<span class="mb-8 w-fit rounded-full bg-blue/10 px-10 py-4 text-[11px] font-bold uppercase tracking-wide text-blue-dark3">
+						{kindLabel}
+					</span>
+				)
+			}
 			{/*
 				标题预留三行高度（leading-tight = 1.25em，三行 = 3.75em）：
 				① 预留是为了对齐 —— 标题有 1/2/3 行三种情况，不预留的话

@@ -39,7 +39,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 		buttons: [
 			{
 				label: 'View Titanium Washers',
-				href: '/products/washers/plain-washers/',
 				kind: 'link',
 				variant: 'primary',
 			},
@@ -80,42 +79,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that make up a sealed joint',
 		tiles: [
-			{
-				href: '/products/washers/plain-washers/',
-				image: '/images/category/titanium-washers-sealing-square.webp',
-				alt: 'Titanium plain washers stacked on a white background.',
-				label: 'Fasteners',
-				title: 'Titanium Plain Washers',
-				description:
-					'Form A to DIN 125 and ISO 7089 — the element that spreads the load and defines the sealing face under the bolt head.',
-			},
-			{
-				href: '/products/bolts/hexagon-flange-bolts/',
-				image: '/images/category/titanium-bolts-sealing-square.webp',
-				alt: 'Titanium hexagon flange bolts with integrated washer bases.',
-				label: 'Fasteners',
-				title: 'Titanium Flange Bolts',
-				description:
-					'DIN 6921 flange bolts with an integrated washer base — one part, one sealing face, no separate washer to lose.',
-			},
-			{
-				href: '/products/nuts/hex-nut/',
-				image: '/images/category/titanium-nuts-sealing-square.webp',
-				alt: 'Titanium hexagon full nuts in Grade 2 and Grade 5.',
-				label: 'Fasteners',
-				title: 'Titanium Hexagon Nuts',
-				description:
-					'DIN 934 full nuts on the clamped side of the joint, machined from the same heat as the bolt where the lot allows.',
-			},
-			{
-				href: '/products/screws/hex-socket-head-cap-screw/',
-				image: '/images/category/titanium-screws-sealing-square.webp',
-				alt: 'Titanium hexagon socket head cap screws on a white background.',
-				label: 'Fasteners',
-				title: 'Titanium Socket Head Cap Screws',
-				description:
-					'DIN 912 full thread for covers and housings that have to be opened again without damaging the sealing face.',
-			},
 		],
 	},
 	note: {

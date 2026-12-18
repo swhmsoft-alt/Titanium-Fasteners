@@ -138,42 +138,6 @@ export const CATEGORY_DETAIL: CategoryDetailPage = {
 	brands: {
 		heading: 'The titanium parts that carry a permanent joint',
 		tiles: [
-			{
-				href: '/products/bolts/double-end-stud-bolts/',
-				image: '/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp',
-				alt: 'Titanium double end stud bolts for through-bolted sheet joints.',
-				label: 'Fasteners',
-				title: 'Titanium Double End Stud Bolts',
-				description:
-					'DIN 938 and DIN 939 studs — the through-bolt that closes a sheet joint without a thread in the sheet.',
-			},
-			{
-				href: '/products/bolts/hex-socket-head-cap-bolts/',
-				image: '/images/products/TI-HEX-SOCKET-HEAD-CAP-BOLTS-BZ-106-bolts-titanium.webp',
-				alt: 'Titanium hex socket head cap bolts for aerospace and medical assemblies.',
-				label: 'Fasteners',
-				title: 'Titanium Socket Head Cap Bolts',
-				description:
-					'DIN 912 full thread for aerospace and medical assemblies where the head has to sit low.',
-			},
-			{
-				href: '/products/screws/countersunk-head-cap-screws/',
-				image: '/images/products/TI-COUNTERSUNK-HEAD-CAP-SCREWS-BZ-202-screws-titanium.webp',
-				alt: 'Titanium countersunk head cap screws for flush mounting.',
-				label: 'Fasteners',
-				title: 'Titanium Countersunk Head Cap Screws',
-				description:
-					'DIN 7991 90-degree flat head — flush fasteners for skins and panels with a controlled surface profile.',
-			},
-			{
-				href: '/products/nuts/hex-nut/',
-				image: '/images/products/TI-HEX-NUT-BZ-301-nuts-titanium.webp',
-				alt: 'Titanium hexagon full nuts in Grade 2 and Grade 5.',
-				label: 'Fasteners',
-				title: 'Titanium Hexagon Nuts',
-				description:
-					'DIN 934 full nuts on the clamped side of the joint, cut from the same heat as the bolt.',
-			},
 		],
 	},
 	note: {

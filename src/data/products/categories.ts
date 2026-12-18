@@ -9,6 +9,8 @@ export const CATEGORIES: Category[] = [
 	{ id: 'bolts', name: 'Bolts', description: 'Hex head bolts shoulder bolts and studs.', image: '/images/category/titanium-bolts-category-hero.webp', order: '2' },
 	{ id: 'nuts', name: 'Nuts', description: 'Hex nuts flange nuts and lock nuts.', image: '/images/category/titanium-nuts-category-hero.webp', order: '3' },
 	{ id: 'washers', name: 'Washers', description: 'Plain washers spring washers and tab washers.', image: '/images/category/titanium-washers-category-hero.webp', order: '4' },
-	{ id: 'pins', name: 'Pins', description: 'Dowel pins clevis pins and retaining pins.', image: '/images/products/TI-DOUBLE-END-STUD-BOLTS-BZ-110-bolts-titanium.webp', order: '5' },
-	{ id: 'securing', name: 'Securing and Anti-Loosening', description: 'Lock nuts prevailing torque types wedge lock washers and anti-loosening systems.', image: '/images/category/titanium-washers-category-hero.webp', order: '6' }
+	{ id: 'pins', name: 'Pins', description: 'Dowel pins clevis pins and retaining pins.', image: '/images/products/TI-DOUBLE-END-STUDS-product_photo.webp', order: '5' },
+	{ id: 'securing', name: 'Securing and Anti-Loosening', description: 'Lock nuts prevailing torque types wedge lock washers and anti-loosening systems.', image: '/images/category/titanium-washers-category-hero.webp', order: '6' },
+	{ id: 'studs', name: 'Studs & Threaded Rods', description: 'Double end studs and threaded rods (DIN series).', image: '/images/products/TI-DOUBLE-END-STUDS-product_photo.webp', order: '5' },
+	{ id: 'rivets', name: 'Rivets', description: 'Round head and countersunk head rivets.', image: '', order: '6' }
 ];

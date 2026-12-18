@@ -15,22 +15,30 @@
 import ProductCard from './ProductCard.astro';
 import type { FilterGroupView, ProductCardView } from '@data/products';
 
+type CatalogCard = ProductCardView & { kind?: 'family' | 'product' };
+
 interface Props {
-	/** 该页展示的族卡。 */
-	products: ProductCardView[];
+	/** 该页展示的族卡或标准产品卡。 */
+	products: CatalogCard[];
 	/** 左侧筛选栏的维度组。 */
 	filterGroups: FilterGroupView[];
-	/** 产品总数（网格左上角计数）。 */
+	/** 展示项总数（网格左上角计数）。 */
 	productCount: number;
+	/** 总览页同时显示 Family 与 Product 数量；分类页不传。 */
+	counts?: { families: number; products: number };
+	/** 是否启用客户端分页（总览页启用，分类页保持原行为）。 */
+	paginate?: boolean;
+	/** 每页展示项数。 */
+	pageSize?: number;
 }
 
-const { products, filterGroups, productCount } = Astro.props;
+const { products, filterGroups, productCount, counts, paginate = false, pageSize = 0 } = Astro.props;
 
 /** 卡片 → 维度取值表，序列化进 data 属性供客户端筛选用。 */
-const filtersJson = (p: ProductCardView) => JSON.stringify(p.filters);
+const filtersJson = (p: CatalogCard) => JSON.stringify(p.filters);
 ---
 
-<div class="grid gap-32 md:grid-cols-3 lg:grid-cols-4" data-filter-root>
+<div class="grid gap-32 md:grid-cols-3 lg:grid-cols-4" data-filter-root data-page-size={paginate ? pageSize : 0}>
 	<!-- ── Filter rail (column 1) ─────────────────────────────────────── -->
 	<div>
 		{
@@ -72,14 +80,26 @@ const filtersJson = (p: ProductCardView) => JSON.stringify(p.filters);
 
 	<!-- ── Product hits (columns 2-4) ──────────────────────────────────── -->
 	<div class="md:col-span-2 lg:col-span-3">
-		<div class="mb-16 text-h5-s text-blue-dark3 md:mb-32 md:text-h5-l">
-			<span class="font-bold" data-filter-count>{productCount}</span> Products
-		</div>
+		{
+			counts ? (
+				<div class="mb-16 flex flex-wrap items-center gap-x-12 gap-y-4 text-h5-s text-blue-dark3 md:mb-32 md:text-h5-l" aria-live="polite">
+					<span><strong data-filter-family-count>{counts.families}</strong> Families</span>
+					<span aria-hidden="true" class="text-gray-medium">·</span>
+					<span><strong data-filter-product-count>{counts.products}</strong> Products</span>
+					<span aria-hidden="true" class="text-gray-medium">·</span>
+					<span class="text-p-sm font-normal text-gray"><span data-filter-total>{productCount}</span> items</span>
+				</div>
+			) : (
+				<div class="mb-16 text-h5-s text-blue-dark3 md:mb-32 md:text-h5-l">
+					<span class="font-bold" data-filter-count>{productCount}</span> Products
+				</div>
+			)
+		}
 
-		<ol class="ais-InfiniteHits-list grid sm:grid-cols-2 lg:grid-cols-3 gap-16 mb-72" data-filter-list>
+		<ol class="ais-InfiniteHits-list grid sm:grid-cols-2 lg:grid-cols-3 gap-16 mb-32" data-filter-list>
 			{
 				products.map((product, i) => (
-					<li class="ais-InfiniteHits-item w-full" data-filter-item data-filters={filtersJson(product)}>
+					<li class="ais-InfiniteHits-item w-full" data-filter-item data-kind={product.kind ?? 'family'} data-filters={filtersJson(product)}>
 						<ProductCard product={product} priority={i < 3} />
 					</li>
 				))
@@ -87,14 +107,15 @@ const filtersJson = (p: ProductCardView) => JSON.stringify(p.filters);
 		</ol>
 
 		<p class="text-p-sm text-gray" data-filter-empty hidden>
-			No product family matches this combination. Clear a filter — sizes not listed are made to
-			order.
+			No matching family or product. Clear a filter — sizes not listed are made to order.
 		</p>
+
+		<nav class="mt-8 flex flex-wrap items-center gap-8" data-filter-pagination aria-label="Product pagination" hidden></nav>
 	</div>
 </div>
 
 <!--
-	客户端筛选 —— 纯 vanilla，不用框架、不加岛。
+	客户端筛选 + 分页 —— 纯 vanilla，不用框架、不加岛。
 
 	为什么不用 React 岛：左侧筛选栏是**版式**（参考站已验收：col 1 of 4），
 	筛选只是让它动起来。用一个 <script> 就够，引一个岛反而把整页拖进 hydration。
@@ -109,9 +130,18 @@ const filtersJson = (p: ProductCardView) => JSON.stringify(p.filters);
 		const list = root.querySelector('[data-filter-list]');
 		const items = Array.from(root.querySelectorAll<HTMLElement>('[data-filter-item]'));
 		const countEl = root.querySelector<HTMLElement>('[data-filter-count]');
+		const familyCountEl = root.querySelector<HTMLElement>('[data-filter-family-count]');
+		const productCountEl = root.querySelector<HTMLElement>('[data-filter-product-count]');
+		const totalEl = root.querySelector<HTMLElement>('[data-filter-total]');
 		const emptyEl = root.querySelector<HTMLElement>('[data-filter-empty]');
 		const clearBtn = root.querySelector<HTMLButtonElement>('[data-filter-clear]');
+		const paginationEl = root.querySelector<HTMLElement>('[data-filter-pagination]');
 		if (!list || items.length === 0) continue;
+
+		const pageSize = Math.max(0, Number(root.getAttribute('data-page-size') ?? '0') || 0);
+		const initialPage = Math.max(1, Math.floor(Number(new URLSearchParams(window.location.search).get('page') ?? '1')) || 1);
+		let currentPage = initialPage;
+		let matchedItems: HTMLElement[] = items;
 
 		const readUrl = (): Record<string, string[]> => {
 			const q = new URLSearchParams(window.location.search);
@@ -128,12 +158,14 @@ const filtersJson = (p: ProductCardView) => JSON.stringify(p.filters);
 			return sel;
 		};
 
-		const writeUrl = (sel: Record<string, string[]>) => {
+		const writeUrl = (sel: Record<string, string[]>, page: number) => {
 			const q = new URLSearchParams(window.location.search);
 			for (const [id, vals] of Object.entries(sel)) {
 				q.delete(id);
 				if (vals.length) q.set(id, vals.join(','));
 			}
+			if (pageSize > 0 && page > 1) q.set('page', String(page));
+			else q.delete('page');
 			const qs = q.toString();
 			window.history.replaceState(
 				null,
@@ -142,30 +174,79 @@ const filtersJson = (p: ProductCardView) => JSON.stringify(p.filters);
 			);
 		};
 
-		const apply = (sel: Record<string, string[]>) => {
-			let shown = 0;
-			for (const item of items) {
-				const f = JSON.parse(item.getAttribute('data-filters') ?? '{}') as Record<
-					string,
-					string[]
-				>;
-				const hit = Object.entries(sel).every(([id, vals]) => {
+		const renderPagination = (totalPages: number) => {
+			if (!paginationEl) return;
+			paginationEl.replaceChildren();
+			paginationEl.hidden = pageSize === 0 || totalPages <= 1;
+			if (paginationEl.hidden) return;
+
+			const makeButton = (label: string, target: number, disabled: boolean, current = false) => {
+				const button = document.createElement('button');
+				button.type = 'button';
+				button.textContent = label;
+				button.disabled = disabled;
+				button.className = current
+					? 'inline-flex h-40 min-w-40 items-center justify-center rounded border border-blue bg-blue px-12 text-p-sm font-bold text-white'
+					: 'inline-flex h-40 min-w-40 items-center justify-center rounded border border-black/15 bg-white px-12 text-p-sm font-bold text-blue-dark3 transition hover:border-blue disabled:cursor-not-allowed disabled:opacity-40';
+				if (current) button.setAttribute('aria-current', 'page');
+				else button.setAttribute('aria-label', `Go to page ${label}`);
+				button.addEventListener('click', () => {
+					apply(currentSelection, target);
+					writeUrl(currentSelection, currentPage);
+					list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				});
+				paginationEl.appendChild(button);
+			};
+
+			makeButton('Previous', currentPage - 1, currentPage <= 1);
+			for (let page = 1; page <= totalPages; page++) {
+				makeButton(String(page), page, false, page === currentPage);
+			}
+			makeButton('Next', currentPage + 1, currentPage >= totalPages);
+		};
+
+		let currentSelection: Record<string, string[]> = {};
+
+		const apply = (sel: Record<string, string[]>, requestedPage = currentPage) => {
+			matchedItems = items.filter((item) => {
+				const f = JSON.parse(item.getAttribute('data-filters') ?? '{}') as Record<string, string[]>;
+				return Object.entries(sel).every(([id, vals]) => {
 					if (!vals || vals.length === 0) return true;
 					const have = f[id] ?? [];
 					return vals.some((v) => have.includes(v));
 				});
-				item.hidden = !hit;
-				if (hit) shown++;
-			}
+			});
+
+			const totalPages = pageSize > 0 ? Math.max(1, Math.ceil(matchedItems.length / pageSize)) : 1;
+			currentPage = Math.min(Math.max(1, Math.floor(requestedPage) || 1), totalPages);
+			const start = pageSize > 0 ? (currentPage - 1) * pageSize : 0;
+			const end = pageSize > 0 ? start + pageSize : matchedItems.length;
+			const pageItems = new Set(matchedItems.slice(start, end));
+
+			for (const item of items) item.hidden = !pageItems.has(item);
+
+			const shown = matchedItems.length;
 			if (countEl) countEl.textContent = String(shown);
+			if (totalEl) totalEl.textContent = String(shown);
+			if (familyCountEl) {
+				familyCountEl.textContent = String(
+					matchedItems.filter((item) => (item.getAttribute('data-kind') ?? 'family') === 'family').length,
+				);
+			}
+			if (productCountEl) {
+				productCountEl.textContent = String(
+					matchedItems.filter((item) => item.getAttribute('data-kind') === 'product').length,
+				);
+			}
 			if (emptyEl) emptyEl.hidden = shown > 0;
 			const active = Object.values(sel).some((v) => v.length > 0);
 			if (clearBtn) clearBtn.hidden = !active;
+			renderPagination(totalPages);
 		};
 
-		const current = readUrl();
-		apply(current);
-		writeUrl(current);
+		currentSelection = readUrl();
+		apply(currentSelection, initialPage);
+		writeUrl(currentSelection, currentPage);
 
 		root.addEventListener('change', () => {
 			const sel: Record<string, string[]> = {};
@@ -175,8 +256,9 @@ const filtersJson = (p: ProductCardView) => JSON.stringify(p.filters);
 					.filter((cb) => cb.checked)
 					.map((cb) => cb.value);
 			}
-			apply(sel);
-			writeUrl(sel);
+			currentSelection = sel;
+			apply(sel, 1);
+			writeUrl(sel, currentPage);
 		});
 
 		clearBtn?.addEventListener('click', () => {
@@ -187,8 +269,9 @@ const filtersJson = (p: ProductCardView) => JSON.stringify(p.filters);
 			for (const g of root.querySelectorAll<HTMLElement>('[data-filter-group]')) {
 				sel[g.getAttribute('data-filter-group') ?? ''] = [];
 			}
-			apply(sel);
-			writeUrl(sel);
+			currentSelection = sel;
+			apply(sel, 1);
+			writeUrl(sel, currentPage);
 		});
 	}
 </script>

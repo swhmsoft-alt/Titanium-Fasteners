@@ -69,10 +69,6 @@ export const ELECTRIC_VEHICLES: AppPageData = {
 				],
 				cta: { label: 'View cap screw and stud families', familyId: 'hex-socket-head-cap-bolts' },
 				families: [
-					'hex-socket-head-cap-bolts',
-					'double-end-stud-bolts',
-					'hex-nut',
-					'plain-washers',
 				],
 			},
 			{
